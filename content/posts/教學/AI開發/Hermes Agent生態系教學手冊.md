@@ -4,22 +4,23 @@ draft = false
 title = 'Hermes Agent生態系教學手冊'
 tags = ['教學', 'AI開發','指引']
 categories = ['教學']
-lastmod = '2026-11-08T20:00:00+08:00'
+lastmod = '2026-12-28T20:00:00+08:00'
 +++
 
 # Hermes Agent 生態系教學手冊（Enterprise Edition）
 
-> **版本**：基於 Hermes Agent **v0.23.0**（Git tag `v0.23.0`，2026 年 11 月 5 日 — **The Hearth Release**；涵蓋 v0.22.0 The Threshold 與 v0.21.1–v0.22.7 全部補丁）；文件版本 v9.0.0
+> **版本**：基於 Hermes Agent **v1.1.2**（Git tag `v1.1.2`，2026 年 12 月 28 日；涵蓋 **v1.0.0 Olympus**、**v1.1.0 Marquee** 與 v0.23.1 以來的全部補丁）；文件版本 v10.0.0
 > **適用對象**：資深工程師 / 架構師 / DevOps 團隊 / 技術採購與風險評估決策者
 > **軟體授權**：MIT License（Hermes Agent 本體完全開源、免費、可自架；下述訂閱方案僅為選用的 Nous Portal 代管服務，非軟體授權費）
-> **官方網站**：[hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com/)
+> **官方網站**：[hermesagent.com](https://hermesagent.com/)
 > **GitHub**：[github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-> **官方文件**：[hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)
-> **Desktop 下載**：[hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com/)（macOS 13+ Apple Silicon 簽章 DMG／Windows 11 22H2+ MSIX 或 Microsoft Store；官方不提供 Linux 與 Intel macOS 桌面套件）
-> **Skills Hub**：[agentskills.io](https://agentskills.io/) / [skills.sh](https://skills.sh/)
-> **LLM 友善文件**：[llms.txt](https://hermes-agent.nousresearch.com/docs/llms.txt) / [llms-full.txt](https://hermes-agent.nousresearch.com/docs/llms-full.txt)
-> **最後更新**：2026 年 11 月 8 日
-> **資料來源聲明**：本文所有版本資訊、功能敘述均逐條核對 **GitHub Releases API**（v0.21.0 起 18 份 release notes）、**GitHub REST API**（倉庫即時數據）、**v0.23.0 tag 的原始碼與 `website/docs/`（435 頁）**、GitHub Advisory 資料庫；指令、設定鍵與環境變數另以**實際安裝的 v0.23.0** 驗證（真實 argparse 指令樹、`hermes config set` 使用的設定鍵驗證器、官方環境變數參考），方法與結果見[附錄 E](#附錄-e驗證紀錄v900)；價格類數字凡標示「二手來源」者，代表官方定價頁在查證當下回應 HTTP 429，未能以一手頁面直接核實，建議上線前至 [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) 覆核。
+> **官方文件**：[hermesagent.com/docs](https://hermesagent.com/docs/)
+> **Desktop 下載**：[hermesagent.com](https://hermesagent.com/)（macOS 13+ Apple Silicon 簽章 DMG／Windows 11 22H2+ MSIX 或 Microsoft Store；Linux 以 `hermes desktop` 自行建置，AppImage 尚未列於下載頁；不支援 Intel macOS）
+> **Agent Skills 標準**：[agentskills.io](https://agentskills.io/)
+> **LLM 友善文件**：[llms.txt](https://hermesagent.com/docs/llms.txt) / [llms-full.txt](https://hermesagent.com/docs/llms-full.txt)
+> **最後更新**：2026 年 12 月 28 日
+> **從 v0.23 升級者請先讀**：[11.1.17 升級特別注意事項](#11117-v0230--v112-升級特別注意事項目前最新版本)
+> **資料來源聲明**：本文依官方 release notes（v0.23.1–v1.1.2 共 18 份）、v1.1.2 tag 的原始碼與官方文件、GitHub REST API 及 Advisory 資料庫查證；指令、設定鍵與環境變數另以**實際安裝的 v1.1.2** 檢查，API、Webhook 與程式範例則實際執行。方法、結果與**未能驗證的項目**見[附錄 E](#附錄-e驗證紀錄v1000)。標示「二手來源」的價格請至 [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) 覆核。
 
 ---
 
@@ -39,7 +40,7 @@ lastmod = '2026-11-08T20:00:00+08:00'
     - [1.4.3 Persistent Memory（持久記憶）](#143-persistent-memory持久記憶)
     - [1.4.4 Model Agnostic（模型無關）](#144-model-agnostic模型無關)
     - [1.4.5 Voice Mode（語音模式）](#145-voice-mode語音模式)
-    - [1.4.6 Web Dashboard（v0.9.0+）](#146-web-dashboardv090)
+    - [1.4.6 Web Dashboard（v0.9.0+，**現已停用中**）](#146-web-dashboardv090現已停用中)
     - [1.4.7 Transport 架構（v0.11.0+）](#147-transport-架構v0110)
     - [1.4.8 Autonomous Curator（v0.12.0+）](#148-autonomous-curatorv0120)
     - [1.4.9 Multi-agent Kanban（v0.13.0+）](#149-multi-agent-kanbanv0130)
@@ -86,6 +87,13 @@ lastmod = '2026-11-08T20:00:00+08:00'
     - [1.4.50 付費工具標價與花費上限（v0.23.0）](#1450-付費工具標價與花費上限v0230)
     - [1.4.51 可插拔委派策略與子代理即時操控（v0.22.0／v0.23.0）](#1451-可插拔委派策略與子代理即時操控v0220v0230)
     - [1.4.52 精簡技能集與 Cron 控制（v0.23.0）](#1452-精簡技能集與-cron-控制v0230)
+    - [1.4.53 Prompt Cache 生命週期（v1.0.0+）](#1453-prompt-cache-生命週期v100)
+    - [1.4.54 可續跑的子代理（v1.0.0+）](#1454-可續跑的子代理v100)
+    - [1.4.55 背景預先壓縮與離線等待（v1.1.0+）](#1455-背景預先壓縮與離線等待v110)
+    - [1.4.56 影片導演（v1.1.0+）](#1456-影片導演v110)
+    - [1.4.57 Voice Chat 即時語音（v1.1.0+）](#1457-voice-chat-即時語音v110)
+    - [1.4.58 `hermes machines` 與跨機器執行（v1.0.0／v1.1.0）](#1458-hermes-machines-與跨機器執行v100v110)
+    - [1.4.59 主動排程與提示建議（v1.0.0／v1.1.0）](#1459-主動排程與提示建議v100v110)
   - [1.5 本章審查與驗證清單](#15-本章審查與驗證清單)
 - [第二章：整體系統架構](#第二章整體系統架構)
   - [2.1 架構設計概述](#21-架構設計概述)
@@ -106,7 +114,8 @@ lastmod = '2026-11-08T20:00:00+08:00'
   - [3.9 Post-write Delta Lint（自動語法檢查）](#39-post-write-delta-lint自動語法檢查)
   - [3.10 Checkpoints v2（狀態持久化）](#310-checkpoints-v2狀態持久化)
   - [3.11 Recurring Loops（`/loop`）與 Session Heartbeats](#311-recurring-loopsloop與-session-heartbeats)
-  - [3.12 本章審查與驗證清單](#312-本章審查與驗證清單)
+  - [3.12 委派的上限、續跑與結果查核（v1.0.0+）](#312-委派的上限續跑與結果查核v100)
+  - [3.13 本章審查與驗證清單](#313-本章審查與驗證清單)
 - [第四章：安裝與環境建置](#第四章安裝與環境建置)
   - [4.1 系統需求](#41-系統需求)
   - [4.2 快速安裝（Linux / macOS / WSL2）](#42-快速安裝linux--macos--wsl2)
@@ -142,8 +151,9 @@ lastmod = '2026-11-08T20:00:00+08:00'
   - [7.3 CLI 語音互動](#73-cli-語音互動)
   - [7.4 Telegram / Discord 語音互動](#74-telegram--discord-語音互動)
   - [7.5 Discord Voice Channel 即時語音](#75-discord-voice-channel-即時語音)
-  - [7.6 企業語音整合建議](#76-企業語音整合建議)
-  - [7.7 本章審查與驗證清單](#77-本章審查與驗證清單)
+  - [7.6 Voice Chat 即時語音（v1.1.0）](#76-voice-chat-即時語音v110)
+  - [7.7 企業語音整合建議](#77-企業語音整合建議)
+  - [7.8 本章審查與驗證清單](#78-本章審查與驗證清單)
 - [第八章：Web Application 整合](#第八章web-application-整合)
   - [8.1 整合架構設計](#81-整合架構設計)
   - [8.2 FastAPI 後端整合](#82-fastapi-後端整合)
@@ -167,7 +177,8 @@ lastmod = '2026-11-08T20:00:00+08:00'
     - [9.7.6 企業導入前風險檢查清單](#976-企業導入前風險檢查清單)
   - [9.8 Egress 憑證注入代理（iron-proxy）— 沙箱零信任外連](#98-egress-憑證注入代理iron-proxy-沙箱零信任外連)
   - [9.9 v0.22／v0.23 新增的安全與治理議題](#99-v022v023-新增的安全與治理議題)
-  - [9.10 本章審查與驗證清單](#910-本章審查與驗證清單)
+  - [9.10 v1.0／v1.1 新增的安全與治理機制](#910-v10v11-新增的安全與治理機制)
+  - [9.11 本章審查與驗證清單](#911-本章審查與驗證清單)
 - [第十章：部署與維運（DevOps）](#第十章部署與維運devops)
   - [10.1 Docker 部署](#101-docker-部署)
   - [10.2 Kubernetes 部署](#102-kubernetes-部署)
@@ -212,18 +223,29 @@ lastmod = '2026-11-08T20:00:00+08:00'
   - [Q23：升級 v0.21.0 後多出一堆「bot」，這是什麼？有風險嗎？怎麼關掉？（v0.21.0）](#q23升級-v0210-後多出一堆bot這是什麼有風險嗎怎麼關掉v0210)
   - [Q24：`hermes egress`（iron-proxy）和 `hermes proxy` 有什麼不同？](#q24hermes-egressiron-proxy和-hermes-proxy-有什麼不同)
   - [Q25：`/loop`、`/goal`、Cron 三個看起來都是「重複執行」，該用哪個？](#q25loopgoalcron-三個看起來都是重複執行該用哪個)
-  - [Q26：v0.21.0 把委派併發預設值調高了，成本會失控嗎？](#q26v0210-把委派併發預設值調高了成本會失控嗎)
+  - [Q26：委派與 `/goal` 的預設上限一直放寬，成本會失控嗎？（v1.1.0 更新）](#q26委派與-goal-的預設上限一直放寬成本會失控嗎v110-更新)
   - [Q27：Managed Scope 可以當作正式的權限控管邊界嗎？](#q27managed-scope-可以當作正式的權限控管邊界嗎)
   - [Q28：Tool Search 值得開嗎？什麼情況下反而變慢？](#q28tool-search-值得開嗎什麼情況下反而變慢)
   - [Q29：升級到 v0.23.0 後，原本的瀏覽器自動化技能失效了？（v0.23.0）](#q29升級到-v0230-後原本的瀏覽器自動化技能失效了v0230)
   - [Q30：Claude Desktop／IDE 把 Hermes 當成 MCP Server，升級後連不上？（v0.23.0）](#q30claude-desktopide-把-hermes-當成-mcp-server升級後連不上v0230)
   - [Q31：為什麼 `hermes -p coder gateway start` 被拒絕（exit 78）？（v0.22.0）](#q31為什麼-hermes--p-coder-gateway-start-被拒絕exit-78v0220)
-  - [Q32：升級後可以退回 v0.21.x 嗎？（v0.23.0）](#q32升級後可以退回-v021x-嗎v0230)
+  - [Q32：升級後可以退回舊版嗎？](#q32升級後可以退回舊版嗎)
   - [Q33：舊對話在 Webapp 中是唯讀的？（v0.23.0）](#q33舊對話在-webapp-中是唯讀的v0230)
   - [Q34：舊 Session 會不會被自動刪除？（v0.22.0／v0.23.0）](#q34舊-session-會不會被自動刪除v0220v0230)
   - [Q35：外部記憶（Honcho／Mem0／Supermemory）升級後不見了？（v0.22.0）](#q35外部記憶honchomem0supermemory升級後不見了v0220)
   - [Q36：Local Models 要怎麼在無 GPU 的伺服器上用？（v0.22.0）](#q36local-models-要怎麼在無-gpu-的伺服器上用v0220)
   - [Q37：付費 MCP 工具在 Cron 中一直被拒絕？（v0.23.0）](#q37付費-mcp-工具在-cron-中一直被拒絕v0230)
+  - [Q38：升級到 v1.x 後，外部系統送來的 Webhook 全部變成 404？（v1.0.0）](#q38升級到-v1x-後外部系統送來的-webhook-全部變成-404v100)
+  - [Q39：升級後，Agent 執行的腳本讀不到環境變數？（v1.1.0）](#q39升級後agent-執行的腳本讀不到環境變數v110)
+  - [Q40：`hermes skills install` 說來源不支援，或技能被撤銷？（v1.1.0）](#q40hermes-skills-install-說來源不支援或技能被撤銷v110)
+  - [Q41：透過 API 串接時，Agent 每句話都像第一次見面？](#q41透過-api-串接時agent-每句話都像第一次見面)
+  - [Q42：Docker 裡的 `/health` 正常，從主機卻連不上 8642？](#q42docker-裡的-health-正常從主機卻連不上-8642)
+  - [Q43：`docker pull nousresearch/hermes-agent:1.1.2` 找不到映像？](#q43docker-pull-nousresearchhermes-agent112-找不到映像)
+  - [Q44：升級後輸入框自動出現建議句子，會多花錢嗎？（v1.1.0）](#q44升級後輸入框自動出現建議句子會多花錢嗎v110)
+  - [Q45：排程有執行，但結果沒有出現在對話裡？（v1.0.0）](#q45排程有執行但結果沒有出現在對話裡v100)
+  - [Q46：遠端 Agent 要求使用我的電腦，可以按允許嗎？（v1.1.0）](#q46遠端-agent-要求使用我的電腦可以按允許嗎v110)
+  - [Q47：舊的外掛寫法還能用嗎？要不要改成 `hermes_sdk`？（v1.1.0）](#q47舊的外掛寫法還能用嗎要不要改成-hermes_sdkv110)
+  - [Q48：新版 Desktop 介面不習慣，可以換回舊版嗎？（v1.0.0）](#q48新版-desktop-介面不習慣可以換回舊版嗎v100)
   - [本章審查與驗證清單](#本章審查與驗證清單)
 - [第十四章：Hermes Desktop App（v0.16.0+，v0.20.0 起成為完整平台）](#第十四章hermes-desktop-appv0160v0200-起成為完整平台)
   - [14.1 架構概覽](#141-架構概覽)
@@ -232,7 +254,7 @@ lastmod = '2026-11-08T20:00:00+08:00'
   - [14.4 解除安裝](#144-解除安裝)
   - [14.5 企業部署建議](#145-企業部署建議)
   - [14.6 Webapp（v0.23.0）](#146-webappv0230)
-  - [14.7 多 Gateway 連線與 Bot Screen（v0.22.0／v0.23.0）](#147-多-gateway-連線與-bot-screenv0220v0230)
+  - [14.7 新版版面、Machines、Inbox 與檔案版本歷史（v1.0.0–v1.1.2）](#147-新版版面machinesinbox-與檔案版本歷史v100v112)
   - [14.8 本章審查與驗證清單](#148-本章審查與驗證清單)
 - [第十五章：Bot Mode 與多 Agent 群組協作（v0.21.0）](#第十五章bot-mode-與多-agent-群組協作v0210)
   - [15.1 概念定位：bot 即 profile](#151-概念定位bot-即-profile)
@@ -251,6 +273,7 @@ lastmod = '2026-11-08T20:00:00+08:00'
   - [A.5 團隊導入檢查清單](#a5-團隊導入檢查清單)
   - [A.6 升級檢查清單](#a6-升級檢查清單)
   - [A.7 v0.22／v0.23 新增檢查項目](#a7-v022v023-新增檢查項目)
+  - [A.8 v1.0／v1.1 新增檢查項目](#a8-v10v11-新增檢查項目)
 - [附錄 B：指令速查表](#附錄-b指令速查表)
   - [B.1 CLI 指令（依功能分類）](#b1-cli-指令依功能分類)
   - [B.2 對話中斜線指令](#b2-對話中斜線指令)
@@ -263,7 +286,7 @@ lastmod = '2026-11-08T20:00:00+08:00'
   - [D.1 雲端推理 Provider](#d1-雲端推理-provider)
   - [D.2 自架／本地推理後端](#d2-自架本地推理後端)
   - [D.3 第三方 OpenAI 相容端點（經官方文件證實可用）](#d3-第三方-openai-相容端點經官方文件證實可用)
-- [附錄 E：驗證紀錄（v9.0.0）](#附錄-e驗證紀錄v900)
+- [附錄 E：驗證紀錄（v10.0.0）](#附錄-e驗證紀錄v1000)
   - [E.1 版本基準與權威來源](#e1-版本基準與權威來源)
   - [E.2 原稿更正清單](#e2-原稿更正清單)
   - [E.3 實測方法與結果](#e3-實測方法與結果)
@@ -319,24 +342,29 @@ Hermes Agent 是由 **Nous Research** 開發的開源自我改進 AI Agent。Nou
 | v0.21.1–v0.21.5 | 2026.09.07–09.24 | 日期式 tag（`v2026.9.7`／`v2026.9.11`／`v2026.9.14`／`v2026.9.21`／`v2026.9.24`）的累積補丁，供 Docker 映像與 Hermes Cloud 依附；v0.21.2 為「state.db Patch Release」（消除第二寫入者、WAL 卡死、FTS 索引損壞不再中斷對話），v0.21.3 修正遠端 Dashboard Session 過期與 `state.db` 寫入 handle 外洩；完整分類說明延至 v0.22.0 |
 | v0.21.6 | 2026.10.08 | **首個由新「穩定發行管線」產出的版本**：tag 改為 SemVer（`vX.Y.Z`），每次發行只出 tag + GitHub Release + 經測試的 Docker 映像 |
 | v0.21.7 | 2026.10.12 | **原始碼安裝改追蹤已發布 Release**（不再逐 commit 追 `main`）、Desktop 新增「Update channel」切換、推理內容（thinking）在 `--resume` 後可重播 |
-| v0.22.0 | 2026.10.13 | **The Threshold Release**（自 v0.21.0 起約 24,200 commits／6,080 PR／2,520 貢獻者）：首次啟動對話式引導（Onboarding）+ Nous 免費方案、**Connectors**（經 Nous Tool Gateway 在 Linear／Notion 等託管應用內操作）、**一鍵 Local Models**（自動安裝 llama.cpp 並依硬體挑選模型）、**穩定發行通道**（`hermes update --set-channel`）、**簽章 Desktop 套件 + Microsoft Store + 統一套件管理器（PM）**、**Plugin Catalog（600 個人工審核外掛）**、Claude 5.5／GPT-6／Gemini 4 模型波、瀏覽器以密碼管理器登入網站、**Bot Screen**（接手 bot 的桌面處理登入／2FA／CAPTCHA）、**每台機器單一 Gateway／單一 Desktop 後端服務所有 Profile**、子代理即時檢視與導引、16 語系全面翻譯、程式碼瘦身 34%（約 1.06M → 698K 行）。⚠️ 破壞性：Python 3.14、Windows Desktop 僅 MSIX、記憶 Provider 改為 catalog 外掛、移除 `hermes sync` 與 tirith（見 [11.1.16](#11116-v0210--v0230-升級特別注意事項目前最新版本)） |
+| v0.22.0 | 2026.10.13 | **The Threshold Release**（自 v0.21.0 起約 24,200 commits／6,080 PR／2,520 貢獻者）：首次啟動對話式引導（Onboarding）+ Nous 免費方案、**Connectors**（經 Nous Tool Gateway 在 Linear／Notion 等託管應用內操作）、**一鍵 Local Models**（自動安裝 llama.cpp 並依硬體挑選模型）、**穩定發行通道**（`hermes update --set-channel`）、**簽章 Desktop 套件 + Microsoft Store + 統一套件管理器（PM）**、**Plugin Catalog（600 個人工審核外掛）**、Claude 5.5／GPT-6／Gemini 4 模型波、瀏覽器以密碼管理器登入網站、**Bot Screen**（接手 bot 的桌面處理登入／2FA／CAPTCHA）、**每台機器單一 Gateway／單一 Desktop 後端服務所有 Profile**、子代理即時檢視與導引、16 語系全面翻譯、程式碼瘦身 34%（約 1.06M → 698K 行）。⚠️ 破壞性：Python 3.14、Windows Desktop 僅 MSIX、記憶 Provider 改為 catalog 外掛、移除 `hermes sync` 與 tirith（見 [11.1.16](#11116-v0210--v0230-升級特別注意事項)） |
 | v0.22.1–v0.22.7 | 2026.10.14–11.03 | 穩定化補丁：Microsoft Store 修正、Nemotron 3.5 預設參數、Gateway 重開機後 PID 誤判修正（v0.22.2）、筆電上長時間 Local Model 回合不中斷、無依賴 Plugin 略過同意步驟（v0.22.4）；v0.22.3／.5／.6／.7 為累積 rollup（合計約 1,650 PR） |
-| v0.23.0 | 2026.11.05 | **The Hearth Release**（**本手冊基準版本**；自 v0.22.0 起約 10,080 commits／1,950 PR／666 貢獻者）：**Webapp**（由自己的 Gateway 在瀏覽器提供完整 Desktop 工作區，預設關閉）、**單一 Gateway 擁有所有對話**（CLI／TUI／Desktop／ACP／Bot／Cron 都改為用戶端）、終端機內直接顯示圖片、**`/rewind`** 回溯並分岔對話、Desktop 同時連線多台機器、**Group Chats 自主運作**（lead bot／自動路由、房間筆記、Cron 發文、防 bot 互相觸發迴圈）、**Plugin 自動更新** + Catalog 擴充至 1,050+（新增 Verified 層級）、**付費 MCP 工具標價與每對話花費上限**、可插拔委派（`advanced-delegation` 外掛 + `/delegation`）、內建技能 58 → 44 + **`hermes curator lock`**、停止執行中的 Cron。⚠️ 破壞性：舊 `browser_*` 工具全數移除（只剩 `browser_exec`）、`hermes mcp serve` → `hermes mcp-serve`、Desktop 需 macOS 13+／64 位元 Windows |
+| v0.23.0 | 2026.11.05 | **The Hearth Release**（自 v0.22.0 起約 10,080 commits／1,950 PR／666 貢獻者）：**Webapp**（由自己的 Gateway 在瀏覽器提供完整 Desktop 工作區，預設關閉）、**單一 Gateway 擁有所有對話**（CLI／TUI／Desktop／ACP／Bot／Cron 都改為用戶端）、終端機內直接顯示圖片、**`/rewind`** 回溯並分岔對話、Desktop 同時連線多台機器、**Group Chats 自主運作**（lead bot／自動路由、房間筆記、Cron 發文、防 bot 互相觸發迴圈）、**Plugin 自動更新** + Catalog 擴充至 1,050+（新增 Verified 層級）、**付費 MCP 工具標價與每對話花費上限**、可插拔委派（`advanced-delegation` 外掛 + `/delegation`）、內建技能 58 → 44 + **`hermes curator lock`**、停止執行中的 Cron。⚠️ 破壞性：舊 `browser_*` 工具全數移除（只剩 `browser_exec`）、`hermes mcp serve` → `hermes mcp-serve`、Desktop 需 macOS 13+／64 位元 Windows |
+| v0.23.1–v0.23.6 | 2026.11.10–12.02 | 穩定化補丁（11.10／11.16／11.20／11.24／11.28／12.02）。其中兩版含安全修正，**停留在 v0.23 系列者至少要升到 v0.23.4**：v0.23.2 修正 CVE-2026-130164（高），v0.23.4 修正 CVE-2026-153028（中）（見 [9.9.1](#991-公開弱點與修補版本對照)） |
+| v1.0.0 | 2026.12.08 | **The Olympus Release**（自 v0.23.0 起約 22,110 commits／5,345 PR／3,340 議題關閉／約 2,300 貢獻者）：Desktop／Webapp 重新設計（導覽列：Chats／Agents／Connections／Capabilities／Library／Routines）、**遠端或雲端 Agent 可操作使用者的電腦**（逐 Agent 授權）、**快取生命週期**（倒數顯示、閒置保溫、到期前壓縮）、**子代理可續跑**、`/mcp` 單一管理畫面、跨機器群組聊天、**Inbox**、一題式設定、無人值守回合禁止合併／發行／推送 main。⚠️ 破壞性：Webhook V1 簽章停用、多個通訊平台與記憶 Provider 移出核心、斜線指令整併、新安裝預設登入時啟動（見 [11.1.17](#11117-v0230--v112-升級特別注意事項目前最新版本)） |
+| v1.0.1–v1.0.8 | 2026.12.11–12.20 | 穩定化補丁（12.11 同日兩版、12.12、12.14、12.16 同日兩版、12.18、12.20）。v1.0.1 修正 CVE-2026-153026（高：舊 Dashboard 的 Git 檢視路由可被用來覆寫任意檔案） |
+| v1.1.0 | 2026.12.23 | **The Marquee Release**（自 v1.0.0 起約 9,880 commits／2,250 PR／810 議題關閉／850+ 貢獻者）：**影片導演**（FAL 影片模型 21 → 49，參考素材、分鏡、延伸、數位人）、**Plugin SDK（beta）**、**Computer Use 分組動作**、**Voice Chat 即時語音**（四種後端）、**背景預先壓縮**、離線最多等待 6 小時、`hermes machines`、**逐工具權限**、提示建議。⚠️ 破壞性：LSP 預設關閉、外掛每日自動更新、`/goal` 上限改為 250、skills.sh 與 ClawHub 停用、終端機看不到 Hermes 密鑰、`hermes proxy` 需要 token |
+| v1.1.1 | 2026.12.24 | 修正 Hermes Mobile 登入 |
+| v1.1.2 | 2026.12.28 | **本手冊基準版本**（1,128 commits／343 PR）：Desktop 檔案版本歷史、「重複執行剛完成的任務」提議（僅對部分新安裝試行）；官方另列一項已知的瀏覽器版本議題（#177635） |
 
-**核心數據**（截至 2026.11.08，逐條核對 GitHub REST API 一手資料；括號內為 2026.09.01 舊值，便於觀察趨勢）：
+**核心數據**（截至 2026.12.28，取自 GitHub REST API；括號內為 2026.11.08 舊值，便於觀察趨勢）：
 
-- GitHub Stars：**261,617**（239,282）
-- Forks：**58,096**（48,843）
-- Open Issues：**53,675**（38,350；含 Issue 與 PR）
-- Watchers（訂閱者）：**995**（933）
-- 最近推送（`pushed_at`）：**2026-11-08**（開發活躍度極高，主分支 `main`；但一般安裝自 v0.21.7 起只追蹤已發布的 `vX.Y.Z` Release）
+- GitHub Stars：**276,803**（261,617）
+- Forks：**63,635**（58,096）
+- Open Issues：**59,250**（53,675；含 Issue 與 PR）
+- 開發活躍度極高（主分支 `main` 每日更新）；但一般安裝自 v0.21.7 起只追蹤已發布的 `vX.Y.Z` Release
 - 主要語言：**Python** 為主，TypeScript 次之（Desktop／Dashboard），另有 JavaScript／Shell／PowerShell／Nix 等
 - 倉庫主題標籤：`ai`、`ai-agents`、`anthropic`、`chatgpt`、`claude`、`claude-code`、`codex`、`hermes`、`llm`、`nous-research`、`openai`
 - 授權：**MIT License**（可商用，Hermes Agent 軟體本體完全免費）
-- 專案建立日：2025-07-22；累計 Releases：**47 個**（GitHub Releases API 記錄自 v0.2.0 起算，v0.23.0 為最新）
+- 專案建立日：2025-07-22；累計穩定 Releases：**65 個**（GitHub Releases API，不含 canary；v1.1.2 為最新）
 - 程式規模：v0.22.0 官方宣稱「零行為變更」的全面簡化，原始碼由約 1.06M 行降至 698K 行（−34%），`gateway/run.py` 由 34,847 行降至 5,512 行
 
-> ⚠️ **貢獻者人數存在口徑差異，企業評估時建議留意**：Hermes 官方各版本 Release Notes 慣例宣稱「370～760+ 貢獻者」（v0.21.0 宣稱 760+；v0.22.0 更宣稱自 v0.21.0 起約 2,520 人，v0.23.0 為 666 人），但透過 GitHub `/contributors` API 直接查證僅得數百個具名帳號——官方數字額外納入了 commit co-author 掛名與未直接合併之社群 PR 貢獻，兩者衡量口徑不同，非造假亦非錯誤，但代表專案核心可長期維運人力的真實規模，需另行評估。事實上 v0.21.0 官方自行揭露的核心團隊 PR 分布高度集中：`@teknium1` 一人即約 1,340 個 merged PR，其次 `@kshitijk4poor` 374 個、`@OutThisLife` 209 個，其餘核心成員多為兩位數——**Bus Factor 風險並未因總貢獻者數上升而改善**（詳見 9.7 節風險評估）。
+> ⚠️ **貢獻者人數存在口徑差異，企業評估時建議留意**：官方 Release Notes 會宣稱各版本的貢獻者人數（v0.21.0 為 760+、v0.22.0 約 2,520、v0.23.0 為 666、v1.0.0 約 2,300、v1.1.0 為 850+），但 GitHub `/contributors` API 只列得出數百個具名帳號。官方數字另計入 commit co-author 掛名與未直接合併的社群 PR，兩者口徑不同，並非造假；只是專案核心可長期維運的真實人力，需要另行評估。v0.21.0 官方自行揭露的核心團隊 PR 分布高度集中：`@teknium1` 一人約 1,340 個 merged PR，其次 `@kshitijk4poor` 374 個、`@OutThisLife` 209 個，其餘多為兩位數——**Bus Factor 風險並未因總貢獻者數上升而改善**（詳見 9.7 節風險評估）。
 
 ### 1.2 與傳統 AI 的差異
 
@@ -360,22 +388,22 @@ graph LR
 
 | 特性 | 傳統 AI（ChatGPT） | Hermes Agent |
 | ------ | --------------------- | -------------- |
-| 記憶 | 僅單次對話 | 跨對話長期記憶（內建 `MEMORY.md`／`USER.md` + SQLite FTS5 Session 搜尋；外部記憶 Provider 自 v0.22.0 起改由 Plugin Catalog 安裝，ByteRover／RetainDB 仍內建）+ Session Key 隔離 |
+| 記憶 | 僅單次對話 | 跨對話長期記憶（內建 `MEMORY.md`／`USER.md` + SQLite FTS5 Session 搜尋；外部記憶 Provider 全部由 Plugin Catalog 安裝，核心不再內建任何一家）+ Session Key 隔離 |
 | 學習 | 不會學習 | 內建 Learning Loop，自動封裝技能 + Autonomous Curator |
-| 工具使用 | 有限（Plugins/GPTs） | 70+ 內建工具（約 19 個罕用工具改由 Tool Search 延遲載入）+ MCP 擴展（含工具標價與每對話花費上限）+ 1,050+ 人工審核 Catalog 外掛 |
+| 工具使用 | 有限（Plugins/GPTs） | 70+ 內建工具（約 19 個罕用工具改由 Tool Search 延遲載入）+ MCP 擴展（含工具標價與每對話花費上限）+ 3,300+ 項人工審核 Catalog 外掛 |
 | 執行環境 | 雲端沙箱 | 6 種內建終端後端：`local`／`docker`／`ssh`／`modal`／`daytona`／`vercel_sandbox`；Singularity 自 v0.23.0 起移為外掛，另有 bubblewrap 沙箱外掛 |
-| 多平台 | Web UI 為主 | CLI + TUI + Desktop App + Webapp（v0.23.0，瀏覽器版 Desktop 工作區）+ 30+ 通訊平台／連接器（Telegram/Discord/Slack/Matrix/WhatsApp（Baileys＋官方 Cloud API 雙軌）/Signal/Email/SMS/DingTalk/Feishu/WeCom/微信/iMessage（BlueBubbles＋Photon 雙軌）/Mattermost/Home Assistant/QQBot/元寶/Microsoft Teams/Google Chat/LINE/SimpleX Chat/ntfy/Raft/Buzz（Nostr）/A2A/Webhook/API Server 等，另有實驗性 Hermes Relay 連接器框架） |
-| 語音 | 有限 | Voice Mode（STT + TTS）支援 CLI / Telegram / Discord / Discord VC + xAI 語音克隆 |
+| 多平台 | Web UI 為主 | CLI + TUI + Desktop App + Webapp（瀏覽器版 Desktop 工作區）+ Hermes Mobile + 30+ 通訊平台／連接器（飛書、釘釘、企業微信、微信、QQ、元寶自 v1.0.0 起改為外掛；Telegram/Discord/Slack/Matrix/WhatsApp（Baileys＋官方 Cloud API 雙軌）/Signal/Email/SMS/DingTalk/Feishu/WeCom/微信/iMessage（BlueBubbles＋Photon 雙軌）/Mattermost/Home Assistant/QQBot/元寶/Microsoft Teams/Google Chat/LINE/SimpleX Chat/ntfy/Raft/Buzz（Nostr）/A2A/Webhook/API Server 等，另有實驗性 Hermes Relay 連接器框架） |
+| 語音 | 有限 | Voice Mode（STT + TTS）支援 CLI / Telegram / Discord / Discord VC；Voice Chat 即時語音（GPT-Live／Grok Voice／Gemini Live／ElevenLabs，v1.1.0）|
 | 模型綁定 | 固定 | 任意 OpenAI-compatible（200+ 模型）+ Provider 可插拔 ABC |
 | 多 Agent | 無原生支援 | 子代理委派（可即時檢視／導引）、Multi-agent Kanban 持久協作看板、Bot Mode Group Chats、`hermes peer`、A2A v1.0 |
-| 持久目標 | 僅單輪指令 | `/goal` 跨回合持久目標（Ralph Loop） |
+| 持久目標 | 僅單輪指令 | `/goal` 跨回合持久目標（預設上限 250 回合，可加決定性品質閘門） |
 | 國際化 | 僅介面語言 | 16 語系 i18n（中/日/德/西/法/烏/土/韓/義/葡 等） |
 | 授權 | 閉源 | MIT（可商用） |
 | 成本 | 按月訂閱 | 自控（用多少付多少 Token；或以一鍵 Local Models 完全離線、零 API 費用） |
 | Windows 支援 | 原生 | Native Windows 為 Tier 1 平台（`install.ps1`；Desktop 為簽章 MSIX，需 Windows 11 22H2+，另上架 Microsoft Store）+ WSL2 完整支援 |
 | Promptware 防禦 | 無 | Brainworm-class 攻擊阻擋（threat patterns + memory scan + tool-result delimiters） |
 | 秘密管理 | 手動設定 | 可插拔秘密來源：Bitwarden Secrets Manager／1Password（`hermes secrets`）+ 加密瀏覽器憑證庫（`hermes vault`，金鑰可存 OS keychain） |
-| Session 轉移 | 不支援 | `/handoff` 即時 Session 轉移（跨模型/Profile 零掉落） |
+| Session 轉移 | 不支援 | `/handoff <平台>` 把 CLI 對話原封不動移交到通訊平台；同一 Gateway 的所有介面共用同一個 Session |
 
 ### 1.3 Agent vs Workflow vs RPA 比較
 
@@ -391,7 +419,7 @@ graph LR
 
 ### 1.4 核心設計理念
 
-Hermes Agent 的核心設計理念可歸納為四大支柱：
+Hermes Agent 的核心設計理念可歸納為四大支柱：**學習迴圈、技能系統、持久記憶、模型無關**（1.4.1–1.4.4）。1.4.5 起依版本順序介紹建立在這四項之上的功能；各節標題的版本號是**首次引入**的版本，內容則以 v1.1.2 的現況為準。
 
 #### 1.4.1 Learning Loop（學習迴圈）
 
@@ -417,10 +445,10 @@ Agent 在完成複雜任務時，會自動分析過程、提取經驗，並封�
 - Nous Portal、z.ai/GLM、Kimi/Moonshot、MiniMax、Qwen Cloud（原 Alibaba Cloud 更名）、xAI（Grok — **SuperGrok OAuth**、grok-4.3 1M context window）、Ollama
 - NVIDIA NIM（Nemotron）、Arcee AI、Hugging Face、GMI Cloud、Xiaomi MiMo、DeepSeek
 - AWS Bedrock（Native Converse API）、**NovitaAI**（v0.14.0）
-- **`hermes proxy`**（v0.14.0）：OpenAI 相容本地代理，一個訂閱讓所有 Agent 工具（Codex/Aider/Cline/Continue）可用
+- **`hermes proxy`**（v0.14.0）：OpenAI 相容本地代理，讓其他工具共用 Hermes 已登入的上游（目前為 Nous Portal 與 xAI；v1.1.0 起必須帶 token，見 [1.4.13](#1413-hermes-proxy--openai-相容本地代理v0140)）
 - 任何 OpenAI-compatible API 端點
 - 即時切換模型 `/model` 指令，無需修改程式碼
-- xAI (Grok) 支援 Prompt Caching、**跨 Session 1 小時 Claude Prompt Cache**（v0.14.0）
+- **Prompt Caching**：Claude 等模型預設採 `cache_ttl: auto`，依對話節奏自動選 5 分鐘或 1 小時快取（見 [1.4.53](#1453-prompt-cache-生命週期v100)）
 - Fast Mode（`/fast`）：OpenAI Priority Processing + Anthropic Fast Tier
 - **v0.14.0 新增**：OpenRouter Pareto Code Router（`min_coding_score`）、Codex app-server Runtime
 - **v0.15.0 新增**：Microsoft Entra ID auth for Azure Foundry、OpenRouter sticky routing（`session_id`）
@@ -430,7 +458,7 @@ Agent 在完成複雜任務時，會自動分析過程、提取經驗，並封�
 - **OpenRouter Response Caching**：顯式快取控制
 - **Brave Search + DDGS 免費搜尋**（v0.14.0）：免費 Web Search 後端
 
-> **注意**：v0.15.0 起 **移除 Vercel AI Gateway 與 Vercel Sandbox** — 如有使用請遷移至其他 Provider/Terminal Backend。
+> **注意**：Vercel AI Gateway 與 Vercel Sandbox 曾於 v0.15.0 移除，**v0.20.0 以重寫版本回歸**，現為 `ai-gateway` Provider 與 `vercel_sandbox` 終端後端。
 
 #### 1.4.5 Voice Mode（語音模式）
 
@@ -445,7 +473,9 @@ v0.3.0 起新增完整語音互動能力：
 - **xAI `auto_speech_tags` 自然 TTS**（v0.15.0）：更自然的語音合成
 - **Plugin TTS/Transcription Hooks**（v0.15.0）：`register_tts_provider` / `register_transcription_provider` 讓 Plugin 可註冊自訂語音後端
 
-#### 1.4.6 Web Dashboard（v0.9.0+）
+#### 1.4.6 Web Dashboard（v0.9.0+，**現已停用中**）
+
+> ⚠️ **現況（v1.1.2）**：獨立的 Web Dashboard（`hermes dashboard`，連接埠 9119）已標示為 deprecated，執行時會印出停用提示，官方正以 **Webapp**（連接埠 9120，見 [1.4.47](#1447-webapp瀏覽器中的-desktop-工作區v0230)）取代它。新導入請直接採用 Webapp；以下保留作為既有環境的功能對照。
 
 v0.9.0 新增本地 Web Dashboard，可透過瀏覽器管理 Hermes Agent：
 
@@ -522,7 +552,7 @@ v0.13.0 引入持久化多 Agent 協作看板系統，v0.15.0 經歷 104 PR 成�
 - **Worker 任務所有權**：對破壞性工具呼叫強制驗證 Worker 任務所有權
 
 ```yaml
-# ~/.hermes/config.yaml — Kanban 調度設定（鍵名以 v0.23.0 DEFAULT_CONFIG 為準）
+# ~/.hermes/config.yaml — Kanban 調度設定（鍵名以 v1.1.2 DEFAULT_CONFIG 為準）
 kanban:
   dispatch_in_gateway: true        # 由 Gateway 內建調度器派工
   dispatch_interval_seconds: 60    # 調度週期（秒）
@@ -535,27 +565,46 @@ kanban:
 
 #### 1.4.10 Persistent Goals（v0.13.0+）
 
-v0.13.0 引入 `/goal` 指令，讓 Agent 鎖定目標並跨回合追蹤完成度（Ralph Loop）：
+v0.13.0 引入 `/goal` 指令，讓 Agent 鎖定目標，在同一個 Session 內持續推進直到完成（Ralph Loop）：
 
-- **跨回合持久**：目標不會因對話分頁或 Session 邊界而遺失
-- **目標 Turn Budget**：可設定目標允許的最大回合數
-- **Ralph Loop**：以 Agent-as-action-item 概念將學習迴圈提升為一級原語（first-class primitive）
+- **自動續行**：每回合結束後，由輔助模型擔任裁判，判定 `done`／`continue`／`wait`／`needs_user`／`needs_external`／`blocked`；未完成就自動進入下一回合。
+- **回合上限**：預設 **250 回合**（v1.1.0 起；舊版為 20）。這是成本上限，企業應依任務調低 `goals.max_turns`。
+- **品質閘門（Quality Gate）**：`/goal gate add <指令>` 加入「離開碼必須為 0」的決定性檢查。閘門先於裁判執行，未通過就不會問裁判；每個閘門預設重試 3 次、逾時 5 分鐘。
+- **目標隨 Session 保存**：`/resume` 後仍在；設定新目標會取代舊目標。
 
-```bash
-# 使用 /goal 設定持久目標
-> /goal 重構所有 API endpoints 為 RESTful 風格，並撰寫完整測試
-
-# Agent 會持續追蹤進度，跨回合記錄
-# 即使中途切換話題，/goal 會在每次對話開始時提醒目標進度
+```text
+/goal 修正 tests/auth 的所有失敗測試，且不得修改測試檔
+/goal gate add --freeze tests/auth pytest tests/auth -q
+/goal add 為剛修好的錯誤補一個回歸測試
+/goal status
 ```
+
+```yaml
+# ~/.hermes/config.yaml — 企業建議：把回合上限調回可控範圍
+goals:
+  max_turns: 40
+```
+
+> ✅ **如何驗證**：`/goal status` 應顯示「目前回合／上限」；刻意讓測試失敗時，Agent 應收到測試輸出並繼續修正，而不是宣稱完成。`--freeze` 會凍結指定路徑，避免 Agent 以修改測試的方式通過閘門。
+>
+> ⚠️ `/goal gate add` 等於授權在主機上執行 shell 指令。v0.20.1–v0.21.0 允許任何聊天使用者執行它（CVE-2026-144411，高），修正後只有明確設定的 Gateway 管理員可以新增閘門。
 
 #### 1.4.11 Post-write Delta Lint（v0.13.0+）
 
-v0.13.0 為 `write_file` 和 `patch` 工具新增自動語法檢查，v0.14.0 升級為完整 LSP 語義診斷：
+`write_file` 和 `patch` 寫入後會自動檢查，分成兩層：
 
-- **支援語言**：Python、JSON、YAML、TOML（v0.13.0 基礎），**v0.14.0 起支援任何安裝了 Language Server 的語言**（LSP 語義診斷）
-- **增量檢查**：僅檢查變更的部分（delta），效能影響極小
-- **即時回饋**：語法錯誤立即顯示在工具輸出中，Agent 可自動修正
+- **語法檢查（預設開啟）**：Python、JSON、YAML、TOML 等在行程內解析，幾乎零成本，結果放在工具輸出的 `lint` 欄位。
+- **LSP 語義診斷（v0.14.0 起；v1.1.0 起改為預設關閉）**：由真實的 Language Server 找出型別錯誤、未定義名稱與缺少的 import，結果放在 `lsp_diagnostics`，而且只回報**這次編輯新增**的問題。Python 與 TypeScript 預設使用原生檢查器 `ty` 與 `tsrs`，通常 20 毫秒內回覆。
+
+升級到 v1.1 時，設定遷移會把既有的 `lsp.enabled: true` 重設**一次**。需要的團隊請重新開啟：
+
+```bash
+hermes config set lsp.enabled true
+hermes lsp install pyright        # 預設不自動下載；或把 lsp.install_strategy 設為 auto
+hermes lsp status
+```
+
+> ⚠️ 許多 Language Server 會執行專案自帶的程式碼（例如 `cargo check` 的 build script）。Hermes 只在受信任的工作區啟動它們；Cron 與 Kanban 不會自動取得信任，需列入 `lsp.trusted_workspaces`。
 
 #### 1.4.12 i18n 多語言支援（v0.13.0+）
 
@@ -567,20 +616,24 @@ v0.13.0 起引入 i18n，v0.14.0 擴展至 **16 語系**：
 
 #### 1.4.13 `hermes proxy` — OpenAI 相容本地代理（v0.14.0+）
 
-v0.14.0 新增 `hermes proxy` 子指令，讓 Hermes 充當 OpenAI-compatible 本地代理伺服器：
+`hermes proxy` 讓 Hermes 充當 OpenAI-compatible 本地代理，把**已登入的上游**分享給本機其他工具。`hermes proxy providers` 目前列出的上游只有 `nous`（Nous Portal）與 `xai`（SuperGrok OAuth）；舊版文件提到的 Codex 並不在其中。
 
-- **一個訂閱，所有工具可用**：透過 OAuth Provider（xAI SuperGrok、Codex 等）的授權，讓第三方 Agent 工具（Aider、Cline、Continue、Cursor）直接使用 Hermes 的 API Key
-- **零成本跨工具整合**：無需為每個工具分別設定 API Key
-- **安全隔離**：Proxy 在本地執行，API Key 不離開本機
+- **必須帶 token（v1.1.0 起）**：代理會產生專用 token，存放於 `~/.hermes/proxy_token`，也可由環境變數 `HERMES_PROXY_TOKEN` 指定。沒有帶正確 token 的請求會被拒絕。
+- **只服務推論端點**：`/v1/chat/completions`、`/v1/completions`、`/v1/embeddings`、`/v1/models`。
+- **預設只聽本機**：`127.0.0.1:8645`，並檢查 `Host` 與 `Origin` 標頭。
 
 ```bash
-# 啟動 hermes proxy（v0.23.0 為子指令 start；`hermes proxy providers` 列出可用上游）
-hermes proxy start --port 4141
+hermes proxy start                     # 預設 127.0.0.1:8645
+hermes proxy status
 
-# 其他工具指向本地 proxy
-export OPENAI_API_BASE=http://localhost:4141/v1
-aider --model grok-4.3  # 使用 Hermes 的 xAI 授權
+# 其他工具改指向本地代理；從檔案讀 token，不要貼在指令或設定檔中
+export OPENAI_API_BASE=http://127.0.0.1:8645/v1
+export OPENAI_API_KEY="$(cat ~/.hermes/proxy_token)"
 ```
+
+> ✅ **如何驗證**：`curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8645/v1/models` 不帶 token 時應得到 401；加上 `-H "Authorization: Bearer $OPENAI_API_KEY"` 後應為 200。
+>
+> ⚠️ 使用訂閱額度供第三方工具呼叫，是否符合上游服務條款，須由企業自行確認。
 
 #### 1.4.14 PyPI 套件安裝（v0.14.0 起，**v0.20.0 已停用**）
 
@@ -596,18 +649,13 @@ uv tool install hermes-agent
 
 #### 1.4.15 `/handoff` 即時 Session 轉移（v0.14.0+）
 
-v0.14.0 新增 `/handoff` 指令，支援在不同模型或 Profile 之間即時轉移對話，不丟失上下文：
+`/handoff <平台>` 把目前的 **CLI** 對話移交到通訊平台的 home channel（Telegram、Discord、Slack、WhatsApp、Signal、Matrix）。同一個 Session ID、完整的訊息與工具呼叫紀錄都會保留，CLI 在成功後結束並提示如何 `/resume`。
 
-- **跨模型轉移**：從 Claude 切換到 GPT-5.5 時保留完整對話歷史
-- **跨 Profile 轉移**：將任務從個人 Profile 無縫交接至團隊 Profile
-- **零掉落保證**：Session 狀態完整遷移，不漏失任何資訊
-
-```bash
-# 將當前 session 轉移到新 Profile
-> /handoff team-ops
-# 或轉移到不同模型
-> /handoff --model gpt-5.5
+```text
+/handoff telegram
 ```
+
+> ⚠️ **更正**：本指令只接受平台名稱，而且只在傳統 CLI 可用。舊版手冊的 `/handoff team-ops`（轉移到其他 Profile）與 `/handoff --model …`（換模型）都不存在；要換模型請用 `/model`，要交給另一個 Agent 請用 `hermes peer`（[1.4.35](#1435-hermes-peer--跨-gateway-agent-直訊v0210)）或 Bot Mode。
 
 #### 1.4.16 Promptware 防禦（v0.15.0+）
 
@@ -657,7 +705,7 @@ v0.16.0（The Surface Release）推出原生 Electron 桌面應用，提供完�
 
 | 特性 | 說明 |
 | ------ | ------ |
-| 跨平台安裝 | v0.23.0：macOS 13+ Apple Silicon（簽章 + 公證 DMG）、Windows 10/11 64 位元（簽章 MSIX，需 Windows 11 22H2+；或 Microsoft Store）；官方發行流程已停止產出 Linux 桌面套件（Linux 可在 CLI 安裝後執行 `hermes desktop` 自行建置）；NSIS／MSI 安裝程式自 v0.22.0 起停用 |
+| 跨平台安裝 | macOS 13+ Apple Silicon（簽章 + 公證 DMG）、Windows 11 22H2+ x64／ARM64（簽章 MSIX 或 Microsoft Store）、**Linux AppImage**（x86_64 需 glibc 2.35+，arm64 需 2.39+；下載頁尚未列出，見 [4.1](#41-系統需求)）。其他系統可在 CLI 安裝後執行 `hermes desktop` 自行建置 |
 | 應用內自動更新 | 偵測新版本後自動下載並安裝，無需手動介入 |
 | 拖放檔案 & 剪貼簿圖片 | 直接拖入檔案或 Cmd/Ctrl+V 貼入螢幕截圖 |
 | 命令面板 | `Cmd+K` / `Ctrl+K` 快速執行 slash commands、切換模型與 Profile |
@@ -670,20 +718,20 @@ v0.16.0（The Surface Release）推出原生 Electron 桌面應用，提供完�
 
 #### 1.4.20 Background Subagents（v0.17.0+）
 
-v0.17.0 允許以背景模式啟動子代理，不阻塞主對話流程：
+v0.17.0 起子代理可在背景執行。**現況是：頂層對話的 `delegate_task` 一律在背景執行**，不需要（也沒有）`background` 參數；結果會在主對話的回合之間自動送回。
 
 ```python
-# 語法範例
+# Agent 呼叫的工具形式；子代理看不到主對話，必要資訊都要寫進 context
 delegate_task(
-    task="分析所有 PR 的安全風險",
-    background=True  # 背景執行，完成後結果自動回注對話
+    goal="審查 PR #101 的安全風險，列出檔案、行號與嚴重度",
+    context="專案根目錄 /srv/app；只讀不改；測試指令 pytest tests/security -q",
 )
 ```
 
-- **非阻塞**：主 Agent 可繼續處理其他工作
-- **結果回注**：背景子代理完成後自動將結果注入當前對話上下文
-- **進度追蹤**：Desktop App 提供 Subagent watch-windows 即時觀察進度
-- **搭配 Kanban**：背景 Subagent 可作為 Kanban Worker 處理佇列任務
+- **非阻塞**：主 Agent 可繼續處理其他工作。
+- **會同步等待的情況**：一次性執行（`hermes chat -q`）、Cron、Kanban Worker、無狀態 API 請求，以及子代理再往下委派時。
+- **執行收據**：結果附帶 `checks` 紀錄，由 Hermes 依實際工具結果產生，列出子代理跑過哪些測試、離開碼，以及之後檔案是否又被修改。**審查時看 `checks`，不要只看子代理的文字摘要。**
+- **進度追蹤**：CLI 按 `F6`、TUI 按 `Ctrl+T`，Desktop 在輸入框上方顯示 Subagents 區塊。
 
 #### 1.4.21 Image Editing（v0.17.0+）
 
@@ -732,7 +780,7 @@ delegate_task(
 - **超限時回傳現有條目**：工具會回傳 `current_entries`，讓 Agent 以一個批次整理後重試
 - **效能提升**：減少多次往返呼叫，單次 tool call 即完成批次異動
 
-> **實務案例**：某金融團隊將 Hermes Agent 部署在內部 VPS，使用 Anthropic Claude 作為主模型處理程式碼審查，搭配免費的 MiMo v2 Pro（Nous Portal）進行摘要與壓縮，Token 成本降低 60%。
+> **成本控制思路**：主模型負責規劃與審查，摘要、壓縮、標題等輔助工作改用便宜模型（`auxiliary.*`），子代理則用 `delegation.model` 指定。實際節省幅度因工作量而異，請以 `/usage` 或 `hermes insights` 的實測數字為準。
 
 #### 1.4.24 Mixture-of-Agents（MoA）一級模型化（v0.18.0+）
 
@@ -763,14 +811,14 @@ v0.18.0 大幅強化 Learning Loop 的可操作性：
 
 - **契約結構**：Outcome／Verification／Constraints／Boundaries／Stop_when 等欄位明確定義完成標準
 - **證據台帳**：每個 Profile 範疇的標準專案檢查（如測試、Lint）留下可查證紀錄，並可透過 `pre_verify` 掛鉤加入自訂檢查
-- **`verify-on-stop` 預設關閉**：僅文件類編輯自動略過驗證，訊息類介面則直接停用此機制
+- **`verify-on-stop` 預設關閉**：需要時以 `agent.verify_on_stop` 開啟；想要「一定要通過才算完成」，用 1.4.10 的品質閘門更可靠
 - **`/goal wait <pid>`**：可讓持久目標迴圈暫停等待背景程序完成後再繼續
 
 #### 1.4.27 訂閱管理與密碼管理器整合（v0.19.0+）
 
 v0.19.0「The Quicksilver Release」新增終端機內完整訂閱與憑證管理能力：
 
-- **`/subscription` / `/topup`**：直接在 TUI／CLI 查看目前方案與剩餘額度、預覽升降級費用（如「Pay $46.30 並立即升級」）與生效時間，Desktop 版同步提供對應的帳務設定分頁
+- **帳務指令**：v0.19.0 導入時為 `/subscription` 與 `/topup`，v1.0.0 起合併為 **`/billing [topup|upgrade]`**，可查看方案與剩餘額度、預覽升降級費用與生效時間
 - **可插拔 `SecretSource` 介面**：新增 **Bitwarden** 與 **1Password**（`op://` 參照）密鑰來源，可同時啟用多個金鑰庫並定義明確優先序與衝突警告；官方將此定位為整併 11 個相互競爭的社群 PR 而成的統一介面，為未來更多金鑰庫供應商保留擴充點
 
 ```yaml
@@ -814,7 +862,7 @@ v0.20.0「The Herald Release」為 Hermes 補上長年缺口——與其他 Agen
 
 - **逐句串流播放 + Barge-in 插話**：Hermes 隨回應串流逐句朗讀，使用者可隨時開口打斷，Agent 會停止播放、聆聽並得知自己被中途打斷
 - **裝置端喚醒詞**：開放詞彙的自訂喚醒短語（如「Hey Hermes」），偵測完全在裝置端執行、語音不外流；多 Profile 可各自綁定不同喚醒詞
-- **語音全平台覆蓋**：WhatsApp、飛書、釘釘、LINE、QQ、Photon（iMessage）、微信等平台送出的語音訊息均可自動轉錄與回覆，並依平台特性自動選擇編碼與字幕呈現方式
+- **語音全平台覆蓋**：WhatsApp、LINE、Photon（iMessage）及外掛提供的飛書、釘釘、QQ、微信等平台，送出的語音訊息均可自動轉錄與回覆，並依平台特性選擇編碼與字幕呈現方式
 
 #### 1.4.31 簽章式 Outbound Webhook（v0.20.0+）
 
@@ -849,10 +897,10 @@ v0.20.0 起，Hermes Desktop 從「圖形化用戶端」升級為「可擴充的
 /init                 # 掃描專案，自動產生／更新 AGENTS.md
 /diff                 # 顯示 staged / all / session 變更
 /context              # 檢視目前上下文視窗的組成明細
-/focus                # 精簡輸出檢視，隱藏內容可隨時復原
+/verbose              # 切換工具輸出的詳細程度（v1.0.0 起取代 /focus）
 ```
 
-- **中途導引（Mid-turn Redirect）**：Agent 執行中若方向偏離，使用者可直接輸入修正內容，進行中的工作會被保留、原始提示不遺失，Agent 據此course-correct
+- **中途導引（Mid-turn Redirect）**：Agent 執行中若方向偏離，使用者可直接輸入修正內容，進行中的工作會被保留、原始提示不遺失，Agent 會依此調整做法
 - **`hermes import-agent`**：一鍵將既有 Claude Code 或 Codex CLI 設定遷移至 Hermes（v0.23.0 起此指令由官方 `agent-importers` 外掛提供；核心另有 `hermes migrate <openclaw|claude-code|codex|cursor|grok-bot|openbot>`，缺外掛時會自動安裝）
 - **工具呼叫迭代上限提升**：單一任務可用的工具呼叫輪次上限由 90 提升至 500，移除長時間自主執行的人為限制
 
@@ -901,7 +949,7 @@ hermes peer status research-box <run_id>
 - 對進行中的子代理**中途導引**修正方向
 - **提前停止並保留部分結果**（而非整份丟棄）
 - `delegate_task` 支援 **JSON Schema 結構化輸出驗證**，與**逐次委派的成本追蹤**
-- ⚠️ **預設值提高**：迭代上限 250、並行子代理 10 個——效能提升的同時**成本上限也同步放大**，企業應主動設限（見 [11.1.15](#11115-v0210-升級特別注意事項)）
+- ⚠️ **沒有預設步數上限**：v0.21.0 時為 250 次迭代，v1.0.0 起 `delegation.max_iterations` 預設**不設限**（卡住的子代理改由閒置偵測停止），並行子代理預設 10 個。企業應主動設限（見 [3.12](#312-委派的上限續跑與結果查核v100)）
 
 #### 1.4.38 MCP Command Center 與 `hermes://` Deep Link（v0.21.0+）
 
@@ -928,8 +976,8 @@ Desktop 內建瀏覽器不再只是檢視器，而是 Agent 可直接操作的�
 
 - **狀態列即時指標**：cache-hit %、延遲、tokens／sec，各欄位可獨立開關
 - **全域緊急停止**：一鍵中止所有進行中的工作
-- **審批規則試算**：以 dry-run 方式測試審批規則會給出什麼判決，不必真的執行危險指令（v0.21.0 時名為 `hermes approval-check`，v0.23.0 為 `hermes approvals test "<指令>"`；`hermes approvals suggest` 可依歷史紀錄建議允許清單）
-- **Terminal Pets（Petdex）**：`/pet`／`/hatch` 陪伴型終端寵物（趣味功能，企業環境可停用）
+- **審批規則試算**：以 dry-run 方式測試審批規則會給出什麼判決，不必真的執行危險指令（`hermes approvals test "<指令>"`，或以 `--tool`／`--args` 試算逐工具規則；`hermes approvals suggest` 可依歷史紀錄建議允許清單）
+- **Terminal Pets（Petdex）**：`/pet`（孵化改為 `/pet hatch <描述>`）陪伴型終端寵物（趣味功能，企業環境可停用）
 - **Ctrl+C 中斷修正**：移除 Kitty keyboard protocol，修正部分終端機無法中斷的問題
 
 #### 1.4.41 `model_overrides` — 免等改版的模型參數覆寫（v0.21.0+）
@@ -975,7 +1023,7 @@ hermes update --channel main           # 僅此次對 main 執行，不保存選
 
 #### 1.4.43 首次啟動引導、免費方案與 Connectors（v0.22.0+）
 
-- **對話式 Onboarding**：在從未使用過 Hermes 的電腦上開啟 Desktop，會以簡短的設定對話取代設定畫面：一次一張卡片，詢問名字、主題色、版面、要連接的應用與外掛，最後推薦最多四個起手任務。這段引導使用免費試用模型執行。
+- **首次設定**：v0.22.0 導入對話式引導；v1.0.0 重新設計後，Desktop 改為步驟式設定（外觀、選用統計、模型連線），完成後才開啟一般對話；CLI 的 `hermes setup` 在全新安裝時**只問一題**「要用什麼來驅動 Hermes？」，其餘套用建議預設值。
 - **Connectors**：Agent 可以透過 Nous Tool Gateway 直接在 Linear、Notion、Gmail 等託管應用內操作。第一次使用時在瀏覽器登入一次，同一回合內即可使用該應用的工具；不需要先有 Nous 帳號，Hermes 會建立只限 Connectors 的免費身分。
 - **同一應用多個帳號**：可連接多個帳號（例如 Gmail `home` 與 `work`）。帳號名稱為 1–32 個小寫英數字或 `-`。**沒有預設帳號**：有兩個以上具名帳號時，每個工具呼叫都必須帶 `connector_alias`。Agent 永遠不會自行移除帳號。
 
@@ -1013,11 +1061,11 @@ model:
 - **v0.22.0**：每台機器只執行**一個**訊息 Gateway 與**一個** Desktop 後端，服務所有 Profile，不再一個 Profile 一個行程。各 Profile 仍保有自己的憑證、允許清單、Cron 與 Session；新建 Profile 不需重啟就能上線。`hermes update` 會在不衝突時自動把舊的 per-profile Gateway 併入。
 - **v0.23.0**：過去 CLI、TUI、Desktop、編輯器（ACP）、訊息 bot 與 Cron 可能各自對同一個對話執行一份 Agent，導致訊息重複寫入或遺失。現在每台機器的 Gateway **擁有所有 Session**，其他介面一律以用戶端身分連上：在任何地方開啟的對話都是同一個對話、同一個佇列。
 
-> ⚠️ **升級後不可回退**：新版 Gateway 一旦寫入 `state.db`，舊版本就無法再使用該資料庫。若要回退，只能還原升級前的快照或完整備份（詳見 [11.1.16](#11116-v0210--v0230-升級特別注意事項目前最新版本)）。
+> ⚠️ **升級後不可回退**：新版 Gateway 一旦寫入 `state.db`，舊版本就無法再使用該資料庫。若要回退，只能還原升級前的快照或完整備份（詳見 [11.1.16](#11116-v0210--v0230-升級特別注意事項)）。
 
 #### 1.4.46 Plugin Catalog 與自動更新（v0.22.0／v0.23.0）
 
-Plugin Catalog 是**人工審核**的外掛目錄：v0.22.0 推出時有 600 項，v0.23.0 擴充至 1,050+ 項，並新增 **Verified** 層級，標示由該廠商自行開發的外掛（層級為 Official／Verified／Community）。
+Plugin Catalog 是**人工審核**的外掛目錄：v0.22.0 推出時有 600 項，v0.23.0 為 1,050+ 項，**v1.1.2 的原始碼樹中有 3,300+ 項**（Official 29／Verified 23／其餘為 Community，本手冊實際計數）。**Verified** 表示外掛由該廠商自行開發。
 
 - 每個項目都釘選**經審核的 commit SHA**；作者推送新程式碼**不會**改變 Catalog 安裝的內容。
 - 審核時會執行與安裝程式相同的安全掃描：判定為 `dangerous` 的項目不會收錄。
@@ -1028,24 +1076,23 @@ Plugin Catalog 是**人工審核**的外掛目錄：v0.22.0 推出時有 600 項
 hermes plugins search memory               # 搜尋 Catalog
 hermes plugins install honcho              # 安裝前會顯示宣告的工具／hooks／所需環境變數
 hermes plugins enable honcho
-hermes plugins update                      # v0.23.0：一次更新全部；會破壞設定的更新會被擱置
-hermes plugins auto-update on              # 選擇性開啟自動更新（Catalog 與 git 外掛）
+hermes plugins update                      # 一次更新全部；會破壞設定的更新會被擱置
+hermes plugins auto-update off             # v1.1.0 起預設每日自動更新；正式環境建議關閉
 ```
 
 > ⚠️ Catalog 審核是**單一時間點**的人工審閱，不是安全稽核；Desktop 外掛（`desktop/plugin.js`）在 App 內**無沙箱**執行，權限等同 App 本身。企業應另建允許清單（見 6.9 節）。
 
 #### 1.4.47 Webapp：瀏覽器中的 Desktop 工作區（v0.23.0）
 
-Gateway 可以把完整的 Desktop 工作區（對話、Group Chats、外掛、設定、檔案樹、Git 檢視、終端機）提供給一般瀏覽器使用。**預設關閉**；它與 Web Dashboard 是兩回事。
+Gateway 可以把完整的 Desktop 工作區（對話、Group Chats、外掛、設定、檔案樹、Git 檢視、終端機）提供給一般瀏覽器使用。**預設關閉**，連接埠為 9120。它是舊 Web Dashboard（9119）的官方接替者。
 
 ```bash
-hermes config set webapp.enabled true
-hermes gateway restart
-hermes webapp                 # 建置前端（必要時）、啟動 Gateway，並開啟一次性登入連結（60 秒內有效）
+# 一個指令完成：必要時啟用 webapp.enabled、建置前端、啟動 Gateway，並開啟一次性登入連結（60 秒內有效）
+hermes webapp
 hermes webapp --status        # 檢查 Gateway 是否正在提供 Webapp，以及無法提供的原因
 ```
 
-> ⚠️ **資安等級**：登入 Webapp 的使用者**可以用執行 Hermes 的 OS 帳號執行任意指令**。若要從其他機器存取，必須把 `webapp.host` 設為非 loopback 位址並啟用 Dashboard 登入閘門（區網／VPN 用帳密，對外網路用 OAuth/OIDC）；官方建議優先使用 SSH tunnel、Tailscale 或其他 VPN。詳見 [14.6 節](#146-webappv0230)。
+> ⚠️ **資安等級**：登入 Webapp 的使用者**可以用執行 Hermes 的 OS 帳號執行任意指令**。從其他機器存取時必須先設定登入提供者，否則 Gateway 會拒絕對外服務；官方建議保持 `webapp.host` 為 `127.0.0.1`，前面放 Tailscale Serve、Cloudflare Tunnel 或 TLS 反向代理，並以 Nous OAuth 或 OIDC 登入。帳密登入只適合離線或隔離區網，**不要把 9120 直接對外開放**。詳見 [14.6 節](#146-webappv0230)。
 
 #### 1.4.48 對話回溯 `/rewind` 與終端機圖片（v0.23.0）
 
@@ -1109,7 +1156,7 @@ delegation:
 
 #### 1.4.52 精簡技能集與 Cron 控制（v0.23.0）
 
-- **內建技能 58 → 44**：Word、PowerPoint、Excel 合併為單一 `microsoft-office` 技能。舊副本會留在磁碟上，直到手動移除。
+- **內建技能 58 → 44（v1.1.2 為 43）**：Word、PowerPoint、Excel 合併為單一 `microsoft-office` 技能；Google Workspace 於 v1.1.0 改為選用。舊副本會留在磁碟上，直到手動移除。
 - **`hermes curator lock <skill>`**：禁止 Agent 改寫該技能（即使在 YOLO 模式下）。
 - **停止執行中的 Cron**：`hermes cron cancel <job>` 只停止**目前這一次**執行，`remove` 才會刪除整個工作。可用 `--grace-minutes` 設定每個工作在 Hermes 關機期間錯過的排程該如何補跑（`0` 表示不補跑）。
 
@@ -1119,19 +1166,99 @@ hermes cron cancel nightly-triage
 hermes cron edit market-open --grace-minutes 0
 ```
 
+#### 1.4.53 Prompt Cache 生命週期（v1.0.0+）
+
+長對話的成本主要來自「重送歷史」。快取命中時，輸入只需付約一成的價格；快取過期則整段歷史要以原價重送。v1.0.0 起，Hermes 會主動管理快取的整個壽命：
+
+| 階段 | Hermes 的動作 |
+| --- | --- |
+| 對話進行中 | 採 `cache_ttl: auto`：人類對話先用 5 分鐘層級 |
+| 短暫離開 | 最多送 3 次閒置保溫請求，5 分鐘層級可撐約 17 分鐘 |
+| 快取即將過期 | 趁快取仍有效時先壓縮對話，避免之後整段重送 |
+| 第一次過期後再發言 | 該對話改用 1 小時層級 |
+| 子代理、Cron、一次性執行 | 固定使用 5 分鐘層級 |
+
+`/context` 會顯示「保證仍有效到幾點」，狀態列與 `/usage` 也有倒數。
+
+```yaml
+# ~/.hermes/config.yaml
+prompt_caching:
+  cache_ttl: auto      # auto | 5m | 1h | off；其他任何值一律視為 5m
+```
+
+> ⚠️ 1 小時層級的寫入價是輸入價的 2 倍（5 分鐘為 1.25 倍）。只有當回合間隔經常超過 5 分鐘時才划算，不要全面改成 `1h`。
+>
+> ✅ **如何驗證**：連續發送兩則訊息後執行 `/usage`，第二則應出現 cache read；`/context` 應顯示 `Prompt cache: warm until …`。
+
+#### 1.4.54 可續跑的子代理（v1.0.0+）
+
+子代理完成或中斷後，主 Agent 可以用 `delegate_task(action="continue", subagent_id="…")` 接續同一個子代理，保留它已讀過的內容，而不是從零開始。保留期限與數量由 `delegation.resumable_ttl_hours`（48）與 `delegation.max_resumable`（32）控制。Gateway 重啟後**自動**續跑則需另外開啟 `delegation.auto_resume`，因為它會花費 token，而且中斷前的外部副作用可能已經發生。細節見 [3.12](#312-委派的上限續跑與結果查核v100)。
+
+#### 1.4.55 背景預先壓縮與離線等待（v1.1.0+）
+
+- **預先壓縮**：接近壓縮門檻時，Hermes 會先在背景寫好摘要（`compression.prepare_ahead: true`）。官方數字是壓縮時的停頓由 10–40 秒降到約 0.1 秒。
+- **離線等待**：網路中斷時，進行中的回合最多等待 `agent.offline_wait_minutes`（預設 360 分鐘），恢復連線後接續，而不是直接失敗。
+
+> 💡 審查長時間任務的紀錄時，「中間停了數小時」可能只是離線等待，不一定是當機；請對照 `hermes logs` 的時間戳記。
+
+#### 1.4.56 影片導演（v1.1.0+）
+
+影片生成由「一段提示產生一支影片」擴充為可控制的製作流程：參考圖片／影片／聲音、首尾影格、分鏡（部分模型最多 6 個鏡頭）、延伸既有影片，以及讓人像照片說話的數位人。功能預設關閉，需在 `hermes tools` 開啟 Video Generation，並具備付費 Nous 方案或 `FAL_KEY`。
+
+| 審查重點 | 原因 |
+| --- | --- |
+| 模型名稱必須存在 | v1.1.0 起，未知的 FAL 模型會直接報錯；`config.yaml` 的 `video_gen.model` 優先於環境變數 `FAL_VIDEO_MODEL` |
+| 素材不得含機密 | 上傳的參考素材會產生**公開連結**，約保留 24 小時 |
+| 肖像與聲音授權 | 數位人與聲音參考涉及真人權利，須先取得書面同意 |
+| 逐次計費 | 先以最短秒數與最低解析度試做，確認構圖後再出成品 |
+
+#### 1.4.57 Voice Chat 即時語音（v1.1.0+）
+
+Voice Chat 直接使用語音對語音模型，後端有 GPT-Live、Grok Voice、Gemini Live 與 ElevenLabs。官方量測第一句回應約 1.2–2.2 秒，傳統「轉錄 → 推論 → 合成」流程則為 8.8–12.5 秒。設定與驗證見 [7.6 節](#76-voice-chat-即時語音v110)。
+
+#### 1.4.58 `hermes machines` 與跨機器執行（v1.0.0／v1.1.0）
+
+`hermes machines` 登錄可由 Agent 透過 SSH 使用的其他機器；Desktop 則可讓遠端或雲端的 Agent 操作**使用者眼前這台電腦**。兩者都是逐 Agent 授權。
+
+```bash
+hermes machines add gpu-box deploy@192.0.2.50 --description "GPU 建置機：只跑測試"
+hermes machines test                 # 檢查連線並更新硬體資訊
+hermes machines deny gpu-box         # 收回授權，保留登錄
+hermes machines list
+```
+
+> ⚠️ 這等於把 SSH 權限交給 Agent。請使用專用低權限帳號，並先讀 [9.10.4](#9104-遠端-agent-操作本機與-ssh-機器)。
+
+#### 1.4.59 主動排程與提示建議（v1.0.0／v1.1.0）
+
+- **主動排程（`cron.proactive`，預設開啟）**：對話中提到期限、行程或值得追蹤的事情時，Hermes 會提議建立排程。只會傳訊息給自己的工作以卡片確認；會對外發送、執行腳本或能寫入的工作，**每次**都要個別核准，而且不受 `approvals.mode` 或 YOLO 影響。
+- **例外**：在沒有人能回答卡片的地方（`hermes chat -q`、API Server、Kanban Worker），排程會**直接儲存**。
+- **提示建議（`display.prompt_suggestions`，預設開啟）**：回覆後以淡色文字猜測下一句，按 `Tab` 帶入。每回合多一次模型請求（重用快取），連續 20 次未採用後會降低頻率。
+
+```yaml
+# ~/.hermes/config.yaml — 企業建議：由人決定排程與額外請求
+cron:
+  proactive: false
+display:
+  prompt_suggestions: false
+```
+
+> ✅ **如何驗證**：關閉後開新對話，說「下週三要交報告」，Hermes 不應主動提出排程；改說「請在下週二提醒我」，仍應建立提醒。
+
 ### 1.5 本章審查與驗證清單
 
 本章是功能與版本總覽。審查 AI 依本章產出的「功能導入評估」或「版本差異說明」時，請逐項核對：
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | 版本基準正確 | `gh api repos/NousResearch/hermes-agent/releases/latest --jq .tag_name` | 與文件宣稱的基準版本一致（本手冊為 `v0.23.0`） |
+| 1 | 版本基準正確 | `gh api repos/NousResearch/hermes-agent/releases/latest --jq .tag_name` | 與文件宣稱的基準版本一致（本手冊為 `v1.1.2`） |
 | 2 | 實際安裝版本 | `hermes --version` | 顯示 `vX.Y.Z`；若為 `vunknown`，代表非官方 git checkout 安裝 |
 | 3 | 指令確實存在 | `hermes <指令> --help` | 不出現「is not a `hermes` command」；本章提到的 `hermes approval-check`、`hermes claw migrate` 等舊指令應改為 `hermes approvals test`、`hermes migrate openclaw` |
-| 4 | 設定鍵有效 | `hermes config set <key> <value>` 後看是否出現 unknown-key 提示；或使用本手冊附錄 E 的 `check_doc.py` | 無「not a recognized config key」提示 |
+| 4 | 設定鍵有效 | `hermes config set <key> <value>` 後看是否出現 unknown-key 提示 | 無「not a recognized config key」提示 |
 | 5 | 外掛提供的功能已安裝 | `hermes plugins list` | `advanced-delegation`、`agent-importers`、記憶 Provider 等外掛已安裝**且已啟用** |
-| 6 | 破壞性變更已涵蓋 | 對照 [11.1.16](#11116-v0210--v0230-升級特別注意事項目前最新版本) 的清單 | 提及瀏覽器工具時使用 `browser_exec`；提及 MCP Server 模式時使用 `hermes mcp-serve` |
+| 6 | 破壞性變更已涵蓋 | 對照 [11.1.17](#11117-v0230--v112-升級特別注意事項目前最新版本) 的清單 | 斜線指令為整併後的寫法；Webhook 使用 V2 簽章；提及瀏覽器工具時使用 `browser_exec` |
 | 7 | 數據附帶查證日期 | 檢查 Stars／貢獻者等數字旁是否有日期與來源 | 有日期與來源；官方宣稱的貢獻者人數與 API 實測口徑不同時，應加以註明 |
+| 8 | 預設值未沿用舊版 | 對照 1.4.10、1.4.11、1.4.37、1.4.46 | `/goal` 上限 250、LSP 關閉、子代理不設步數上限、外掛每日自動更新；若文件寫 20／開啟／250／手動，代表引用了舊版 |
 
 ---
 
@@ -1139,29 +1266,31 @@ hermes cron edit market-open --grace-minutes 0
 
 ### 2.1 架構設計概述
 
-Hermes Agent 採用分層架構：從使用者介面一路往下到資料層，每一層都可以替換或擴充。v0.22.0 與 v0.23.0 對架構做了兩項根本調整，企業部署設計必須以此為前提：
+Hermes Agent 採用分層架構：從使用者介面一路往下到資料層，每一層都可以替換或擴充。v0.22.0 到 v1.1.0 對架構做了四項根本調整，企業部署設計必須以此為前提：
 
 1. **每台主機只有一個 Gateway**（v0.22.0）：單一 Gateway 行程同時服務該主機上的所有 Profile。各 Profile 的憑證、允許清單、Cron 與 Session 仍彼此隔離，但不再各自擁有一個 Gateway 行程。
 2. **Gateway 擁有所有對話**（v0.23.0）：CLI、TUI、Desktop、Webapp、編輯器（ACP）、訊息 bot、API Server 與 Cron 全部改為 Gateway 的**用戶端**。Agent 的執行、審批等待、工具呼叫與 Session 儲存都集中在 Gateway 內，同一個對話在任何介面看到的都是同一份歷史、同一個佇列。
+3. **執行位置與 Agent 所在機器分離**（v1.0.0）：Agent 仍在它的 Gateway 上推論，但檔案、終端機與桌面操作可以指定在使用者的電腦或已登錄的 SSH 機器上執行，且逐 Agent 授權。
+4. **密鑰與執行環境隔離**（v1.1.0）：Agent 的終端機預設**看不到** Hermes 本身、外掛與 MCP 標頭使用的密鑰；需要時以 `terminal.env_passthrough` 逐一放行。
 
 ### 2.2 分層架構圖
 
-以下為 v0.23.0 的邏輯架構。實線表示同步呼叫，虛線表示選用或外掛提供的元件。
+以下為 v1.1.2 的邏輯架構。實線表示同步呼叫，虛線表示選用或外掛提供的元件。
 
 ```mermaid
 graph TB
     subgraph CLIENTS["用戶端層（全部連到同一個 Gateway）"]
         CLI["CLI／TUI<br/>hermes、hermes --tui"]
         DESK["Hermes Desktop<br/>Electron，可同時連多台主機"]
-        WEBAPP["Webapp<br/>瀏覽器版 Desktop 工作區（預設關閉）"]
+        WEBAPP["Webapp／Hermes Mobile<br/>經 9120 連接埠（預設關閉）"]
         ACPC["ACP 編輯器<br/>VS Code／JetBrains／Zed"]
         MSG["訊息平台 Adapter<br/>Telegram／Slack／Teams／Discord 等 30+"]
         API["API Server<br/>OpenAI 相容 REST／SSE"]
-        DASH["Web Dashboard<br/>管理介面"]
+        DASH["Web Dashboard<br/>已停用中，由 Webapp 取代"]
     end
 
     subgraph GWL["Gateway 層（每台主機一個，擁有所有 Session）"]
-        GW["Gateway<br/>認證／路由／審批等待／配送台帳"]
+        GW["Gateway<br/>認證／路由／審批等待／配送台帳／Inbox"]
         MUX["Profile 多工<br/>default、team-dev、team-ops…"]
         CRON["Cron 排程器<br/>Blueprints、/loop"]
     end
@@ -1169,8 +1298,8 @@ graph TB
     subgraph AGL["Agent 層"]
         CORE["Agent Loop<br/>Prompt 建構／Provider 解析／工具分派"]
         SUB["子代理<br/>delegate_task，可即時導引"]
-        SKILL["技能引擎<br/>44 內建 + Curator"]
-        PLUG["Plugin 系統<br/>hooks／middleware／Provider／Desktop SDK"]
+        SKILL["技能引擎<br/>43 內建 + Curator"]
+        PLUG["Plugin 系統<br/>hermes_sdk／hooks／Provider／Desktop SDK"]
     end
 
     subgraph TL["工具層"]
@@ -1180,6 +1309,7 @@ graph TB
         MCP["MCP Servers<br/>trust／tool_costs／spend_limit"]
         TGW["Nous Tool Gateway<br/>Connectors、雲端瀏覽器"]
         LOCALRT["Local Runtime<br/>受管理的 llama.cpp"]
+        REMOTE["授權的其他機器<br/>使用者電腦、SSH machines"]
     end
 
     subgraph DL["資料層（皆在 HERMES_HOME 之下）"]
@@ -1211,6 +1341,7 @@ graph TB
     CORE -.-> TGW
     CORE --> EXT
     CORE -.-> LOCALRT
+    CORE -.-> REMOTE
     PLUG -.-> MEMP
     GW --> STATE
     SUB --> KB
@@ -1226,10 +1357,11 @@ graph TB
 
 | 組件 | 說明 | 連線方式 |
 | ------ | ------ | ---------- |
-| Terminal CLI / TUI | 完整 TUI（v0.11.0 Ink 重寫），支援多行編輯、斜線指令自動完成、串流工具輸出、OSC-52 剪貼簿、LaTeX 渲染、**v0.23.0 終端機內圖片顯示與 `/rewind`**；`hermes --native` 讓終端機自行處理捲動與搜尋 | 本機 Gateway 用戶端 |
-| Hermes Desktop | Electron 原生桌面；v0.23.0 起可同時保持多個 Gateway（本機、SSH、遠端）連線，切換即時 | Gateway 用戶端（本機或遠端） |
-| **Webapp**（v0.23.0） | 由 Gateway 直接在瀏覽器提供完整 Desktop 工作區，**預設關閉**；非 loopback 存取必須啟用登入閘門 | HTTP(S)，預設 `127.0.0.1:9120` |
-| Web Dashboard | React SPA 管理介面：設定、Session、Skills、Gateway 管理、Plugin 擴充 Tab | HTTP（localhost 或經登入閘門） |
+| Terminal CLI / TUI | 完整 TUI（v0.11.0 Ink 重寫），支援多行編輯、斜線指令自動完成、串流工具輸出、OSC-52 剪貼簿、LaTeX 渲染、終端機內圖片顯示、`/rewind`（或連按兩次 `Esc`）與 `/mcp` 管理畫面 | 本機 Gateway 用戶端 |
+| Hermes Desktop | Electron 原生桌面；可同時保持多個 Gateway（本機、SSH、遠端、Hermes Cloud）連線；v1.0.0 起採新版導覽列版面 | Gateway 用戶端（本機或遠端） |
+| **Webapp** | 由 Gateway 直接在瀏覽器提供完整 Desktop 工作區，**預設關閉**；非 loopback 存取必須設定登入提供者 | HTTP(S)，預設 `127.0.0.1:9120` |
+| Hermes Mobile | 原生手機 App，連到同一個 Webapp 連接埠（經 Tailscale Serve、Cloudflare Tunnel 或 Hermes Cloud） | 同 Webapp |
+| Web Dashboard | 舊版管理介面，**已標示停用**（`hermes dashboard` 會印出提示），由 Webapp 接替 | HTTP `9119`（localhost 或經登入閘門） |
 | Telegram Bot | 群組/私訊/Forum Topic、語音轉文字、Emoji 審批按鈕、Webhook Mode | Telegram Bot API |
 | Discord Bot | 原生 Slash Commands、頻道控制、Interactive Model Picker、Voice Channel | Discord Gateway |
 | Slack Bot | Thread 自動回覆、mrkdwn 格式、互動審批按鈕、Multi-Workspace OAuth | Slack Events API |
@@ -1237,18 +1369,18 @@ graph TB
 | Signal | 全 MEDIA 標籤交付（圖片/語音/影片） | signal-cli |
 | Matrix | Tier 1 支援：Reactions、Read Receipts、E2EE、Room Management、CJK 輸入 | Matrix Client |
 | Mattermost | 檔案附件交付、訊息串接 | Mattermost API |
-| Feishu（飛書） | 互動卡片審批按鈕、ACL 控制、自動重連 | Feishu Open API |
-| DingTalk（釘釘） | 企業機器人整合 | DingTalk API |
-| WeCom（企業微信） | 企業應用整合、Callback Mode | WeCom API |
-| WeChat（微信） | Native WeChat via iLink Bot API、Streaming Cursor、Media Upload | WeChat API |
-| iMessage via Photon Spectrum | 無需 Mac relay；以內建 Photon 平台外掛提供，`hermes photon setup --phone +886…` 設定、`hermes photon status` 檢查（v0.17.0 第 24 平台） | Photon Spectrum API |
-| QQBot | QQ 官方 API v2、QR 掃碼設定、Streaming Cursor、DM/Group 管控 | QQ Official API |
+| Feishu（飛書）🔌 | 互動卡片審批按鈕、ACL 控制、自動重連；`hermes plugins install feishu` | Feishu Open API |
+| DingTalk（釘釘）🔌 | 企業機器人整合；`hermes plugins install dingtalk`（Hermes Labs，**官方不提供支援**） | DingTalk API |
+| WeCom（企業微信）🔌 | 企業應用整合、Callback Mode；`hermes plugins install wecom`（Hermes Labs，**官方不提供支援**） | WeCom API |
+| WeChat（微信）🔌 | 經 iLink Bot API、Media Upload；官方外掛 | WeChat API |
+| iMessage via Photon Spectrum | 無需 Mac relay；以內建 Photon 平台外掛提供，`hermes photon setup --phone +886…` 設定、`hermes photon status` 檢查；v1.1.0 起需要 Node.js 24+ | Photon Spectrum API |
+| QQBot 🔌 | QQ 官方 API v2、QR 掃碼設定、DM／群組管控；官方外掛 | QQ Official API |
 | Email | 電子郵件收發整合 | SMTP/IMAP |
 | SMS | 簡訊通知交付 | Twilio / SMS API |
-| Home Assistant | 智慧家庭整合、語音助理 | Home Assistant API |
-| Webhook | 通用 Webhook 接收/推送、Direct-Delivery Mode（v0.11.0） | HTTP Webhook |
+| Home Assistant 🔌 | 智慧家庭整合；`homeassistant` Catalog 外掛 | Home Assistant API |
+| Webhook | 通用 Webhook 接收/推送、Direct-Delivery Mode；v1.0.0 起只接受含時間戳記的 V2 簽章（見 [9.10.6](#9106-webhook-v2-簽章驗證)） | HTTP，預設連接埠 `8644` |
 | Web API | REST + SSE 串流，可做自訂前端 | HTTP/SSE |
-| **Tencent 元寶** | 騰訊元寶平台整合（v0.12.0 第 18 平台） | Pluggable Gateway |
+| **Tencent 元寶** 🔌 | 騰訊元寶平台整合（Hermes Labs，**官方不提供支援**） | 外掛 |
 | **Microsoft Teams** | Teams 對話整合（v0.12.0 第 19 平台）、Sidebar + Threading + 群聊回退 | Pluggable Gateway |
 | **Google Chat** | Google Chat 整合（v0.13.0 第 20 平台）+ 通用 `env_enablement_fn` / `cron_deliver_env_var` Platform-Plugin Hooks | Pluggable Gateway |
 | **LINE** | LINE Messaging API 整合（v0.14.0 第 21 平台） | Pluggable Gateway |
@@ -1260,7 +1392,9 @@ graph TB
 | **A2A（Agent-to-Agent）** | 對外發布 Agent Card 供其他 A2A 相容 Agent 探索與呼叫，純外掛實作零核心異動（v0.20.0，見 1.4.29 節） | JSON-RPC 1.0 + SSE |
 | **Hermes Relay**（實驗性） | 非獨立平台，而是前置 Discord/Telegram/Slack/WhatsApp 等多個外部連接器的能力協商框架 | 依連接器而定 |
 
-> **平台總數說明**：官方文件現列出 **30+ 個訊息平台／連接器**（含 API Server 與 Webhook）；各平台支援的能力矩陣（工具／語音／圖片／檔案／討論串／已讀回條／串流）不盡相同，完整逐平台對照請見官方 `/docs/user-guide/messaging/` 各子頁面。
+> **🔌 = v1.0.0 起移出核心的外掛平台**。既有使用者升級時，飛書、微信與 QQ 會自動安裝對應外掛；**釘釘、企業微信與元寶不會**，只在 `.env` 中設定過的環境會看到提示，必須自行安裝，否則 bot 會停止回應。Labs 外掛沒有官方支援承諾，企業若以它們為主要通道，應視為供應風險。
+>
+> **平台總數說明**：官方文件列出 **30+ 個訊息平台／連接器**（含 API Server 與 Webhook）；各平台支援的能力（語音／圖片／檔案／討論串／串流）不盡相同，請見官方 [Messaging 文件](https://hermesagent.com/docs/user-guide/messaging)的能力矩陣。
 
 #### 2.3.2 API Gateway Layer（閘道層）
 
@@ -1269,24 +1403,25 @@ Gateway 是 Hermes 的訊息路由與 Session 擁有者，負責：
 - **Session 所有權**（v0.23.0）：每台主機一個 Gateway，擁有該主機上**所有** Session 的執行、審批等待與儲存；其他介面只是附加上來的檢視者。所有檢視者都關閉後，執行與待審批項目仍會在 Gateway 內繼續存在。
 - **Profile 多工**（v0.22.0，`gateway.multiplex_profiles: true`）：單一 Gateway 服務所有 Profile。以 HTTP 進來的平台（Webhook、API Server）透過 `/p/<profile>/` URL 前綴區分 Profile。具名 Profile 預設**不能**自行啟動 Gateway（`hermes -p coder gateway start` 會以 exit 78 拒絕）。
 - **認證與授權**：DM Pairing、`allowed_users` 白名單；`gateway.allow_all_users` 預設為 `false`。
-- **Platform Allowlists**（v0.13.0）：`allowed_channels`／`allowed_chats`／`allowed_rooms`，適用於 Slack、Telegram、Mattermost、Matrix、DingTalk。
+- **Platform Allowlists**（v0.13.0）：`allowed_channels`／`allowed_chats`／`allowed_rooms`，適用於 Slack、Telegram、Mattermost、Matrix 等平台。
 - **配送保證台帳**（v0.19.0，`gateway.delivery_ledger: true`）：Gateway 若在「產生回應」與「平台確認送達」之間當機，重啟後會自動補送。
 - **Bot 迴圈防護**（`gateway.bot_loop_guard`）：預設在 300 秒內超過 20 個事件或 4 次轉發即冷卻 600 秒，防止 bot 之間互相觸發。
 - **Scale-to-zero + Drain 協調**（v0.18.0）：代管 Gateway 閒置時自動休眠；重啟或遷移前會先排空進行中的對話。
 - **Profile-based 路由**（v0.19.0，`gateway.profile_routes`）：單一共用 Bot Token 可依 Guild／頻道／討論串路由到不同 Profile。
 - **智慧審批**（v0.19.0）：由獨立的 LLM 審查者判斷被標記的指令，成為危險指令的預設判斷機制。
 - **看門狗**：`gateway.loop_watchdog` 與 `startup_watchdog` 偵測事件迴圈卡住或啟動逾時；`restart_loop_guard` 與 `respawn_storm` 防止反覆崩潰重啟。
+- **無人值守限制**（v1.0.0）：沒有人類發話的回合（Cron、Kanban 喚醒、背景通知）若遇到需要審批的指令，依 `approvals.unattended_mode`（預設 `deny`）處理，而且**不能**自行合併 PR、以 `gh api` 寫入、發行 Release 或推送 `main`／`master`；推送工作分支仍可。
 
 #### 2.3.3 Agent Layer（代理層）
 
 | 組件 | 職責 |
 | ------ | ------ |
 | Agent Loop | 核心循環：組合 System Prompt → 解析 Provider（`chat_completions`／`codex_responses`／`anthropic_messages` 三種 API 模式）→ 工具分派 → 評估 → 回應 |
-| 子代理 | 隔離的子代理，支援平行與背景派工；v0.22.0 起可在 CLI（`F6`）／TUI（`Ctrl+T`）／Desktop 即時檢視、導引（Steer）與停止 |
+| 子代理 | 隔離的子代理，支援平行與背景派工；可即時檢視、導引（Steer）與停止，v1.0.0 起當機或中斷後可續跑（見 [3.12](#312-委派的上限續跑與結果查核v100)） |
 | 委派策略 | `delegation.backend`：`default`，或由 `advanced-delegation` 外掛提供的 `model_map`／`profile_routes`（v0.23.0） |
 | 技能引擎 | 載入技能、在複雜任務後自動建立新技能、以 `/learn` 手動萃取；由 Curator 定期維護（v0.23.0 新增 `lock`） |
 | MoA | Mixture-of-Agents：多個參考模型平行推理，聚合器即時串流合成（v0.18.0 起為一級模型） |
-| Plugin 系統 | 透過 hooks、middleware、Provider Profile、Desktop SDK slot 等公開介面擴充；Catalog 規則禁止外掛在執行期覆寫 Hermes 核心 |
+| Plugin 系統 | v1.1.0 起以 `hermes_sdk`（beta）撰寫；舊的 `register(ctx)` 仍可用但已不建議用於新外掛。Catalog 規則禁止外掛在執行期覆寫 Hermes 核心 |
 
 #### 2.3.4 Memory Layer（記憶層）
 
@@ -1294,35 +1429,35 @@ Gateway 是 Hermes 的訊息路由與 Session 擁有者，負責：
 | ------ | ------ | ------ |
 | 內建持久記憶 | `MEMORY.md`（`memory.memory_char_limit`，預設 2,200 字元）／`USER.md`（`memory.user_char_limit`，預設 1,375 字元） | 持久化知識與使用者偏好，不依賴外部服務。採「凍結快照」：本次對話寫入的內容，下次對話才會載入 System Prompt |
 | Context Window | 模型的上下文視窗 | 當次對話；可用 `/compress` 手動壓縮，也有自動壓縮 |
-| Session Search | SQLite FTS5（無 LLM，約 20ms；`sessions.cjk_fts: true` 支援中日韓） | 跨對話搜尋；v0.15.0 重建後速度大幅提升 |
-| 外部記憶 Provider | **v0.22.0 起由 Plugin Catalog 安裝**：Honcho、Supermemory、Hindsight、Mem0、OpenViking、Holographic 等；ByteRover、RetainDB 仍為內建 | 語義搜尋、知識圖譜等進階場景；同時只能啟用一個（`memory.provider`），詳見 3.3 節 |
+| Session Search | SQLite FTS5（無 LLM，約 20ms；中日韓文字內建支援，舊的 `sessions.cjk_fts` 開關已移除） | 跨對話搜尋；v0.15.0 重建後速度大幅提升 |
+| 外部記憶 Provider | **全部由 Plugin Catalog 安裝**：Honcho、Supermemory、Hindsight、Mem0、OpenViking、Holographic 等；ByteRover、RetainDB 自 v1.0.0 起移為 Hermes Labs 外掛 | 語義搜尋、知識圖譜等進階場景；同時只能啟用一個（`memory.provider`），詳見 3.3 節 |
 | 寫入審批 | `memory.write_approval`（預設 `false`） | v0.21.0 起，`AGENTS.md`、技能與記憶的寫入一律需要審批；可另外對記憶寫入加開審批 |
 
 #### 2.3.5 Tool Layer（工具層）
 
-Hermes 內建 **70+ 工具**，依 `tools/registry.py` 自我註冊。v0.22.0 起約 19 個罕用工具改由 **Tool Search** 延遲載入（Agent 需要時才搜尋並載入），每次呼叫送出的工具 Schema 因此大約減半。下表列出 v0.23.0 的**真實工具名稱**，可用 `hermes tools` 或官方 Tools Reference 核對：
+Hermes 內建 **70+ 工具**，依 `tools/registry.py` 自我註冊。v0.22.0 起約 19 個罕用工具改由 **Tool Search** 延遲載入（Agent 需要時才搜尋並載入），每次呼叫送出的工具 Schema 因此大約減半。下表列出 v1.1.2 的**真實工具名稱**，可用 `hermes tools` 或官方 Tools Reference 核對：
 
 | 類別（Toolset） | 主要工具 | 說明 |
 | ------ | ------ | ------ |
-| `terminal` | `terminal`、`process_manage`、`read_terminal`、`close_terminal` | 6 種內建後端：`local`／`docker`／`ssh`／`modal`／`daytona`／`vercel_sandbox`；Singularity 與 bubblewrap 沙箱為外掛 |
+| `terminal` | `terminal`、`process_manage` | 6 種內建後端：`local`／`docker`／`ssh`／`modal`／`daytona`／`vercel_sandbox`；Singularity 與 bubblewrap 沙箱為外掛。`read_terminal`、`close_terminal` 屬於 Desktop 專用的 `desktop_ui` |
 | `code_execution` | `execute_code` | 在沙箱中執行 Python 腳本，可透過 RPC 一次呼叫多個工具 |
-| `file` | `read_file`、`write_file`、`patch`、`search_files` | 寫入後 Delta Lint 與 LSP 語義診斷；v0.23.0 開啟 LSP 時 `patch`／`write_file` 可在毫秒內回應 |
+| `file` | `read_file`、`write_file`、`patch`、`search_files` | 寫入後自動語法檢查；LSP 語義診斷自 v1.1.0 起需自行開啟 |
 | `browser` | `browser_exec`、`browser_cdp`、`browser_dialog`、`browser_vault` | **v0.23.0 只剩 `browser_exec`** 一個主要驅動工具（browser-harness／CDP）；舊的 `browser_navigate`／`browser_click` 等 10 個工具已移除，Camofox 改為外掛 |
 | `web` | `web_search`、`web_extract` | SearXNG、Brave、DDGS、Firecrawl 或 Nous Tool Gateway 等後端 |
 | `x_search` | `x_search` | X（Twitter）搜尋 |
 | `connections` | `manage_connections` | Connectors（v0.22.0）帳號管理 |
 | `cronjob` | `cronjob_manage` | 排程管理（舊名 `cronjob`，仍相容） |
-| `delegation` | `delegate_task` | 委派子代理；可指定 JSON Schema 驗證輸出 |
+| `delegation` | `delegate_task` | 委派、續跑（`action="continue"`）與停止子代理；可用 `output_schema` 驗證輸出 |
 | `todo` | `todo_list` | 任務清單（舊名 `todo`，仍相容） |
 | `memory`／`session_search`／`skills` | `memory`、`session_search`、`skill_manage`、`skill_view`、`skills_list` | 記憶、跨對話搜尋、技能管理 |
-| `vision`／`image_gen`／`video`／`video_gen` | `vision_analyze`、`image_generate`、`video_analyze`、`video_generate` | 多模態 |
+| `vision`／`image_gen`／`video`／`video_gen` | `vision_analyze`、`image_generate`、`video_analyze`、`video_generate` | 多模態；影片生成預設關閉 |
 | `tts` | `text_to_speech` | 預設 Provider 為 `edge` |
-| `computer_use` | `computer_use` | 以 `cua-driver` 驅動桌面 |
-| `kanban` | `kanban_show`、`kanban_complete`、`kanban_block`… | 看板 Worker 用工具 |
+| `computer_use` | `computer_use` | 以 `cua-driver` 驅動桌面；v1.1.0 起一次呼叫可包含最多 16 個連續動作 |
+| `kanban` | `kanban_show`、`kanban_complete`、`kanban_block`、`kanban_request_review`… | 看板 Worker 用工具 |
 | `clarify` | `clarify` | 向使用者提問（Telegram／Discord 有原生按鈕） |
 | MCP | 動態註冊 | `mcp_servers.<name>`；可宣告 `trust`、`tool_costs`、`spend_limit` |
 
-> ⚠️ **審查重點**：AI 產生的技能、提示或 `toolsets` 清單若仍出現 `browser_navigate`、`execute_command`、`cron_add`、`voice_synthesize` 等名稱，在 v0.23.0 中**不存在或已移除**，必須改成上表的名稱。
+> ⚠️ **審查重點**：AI 產生的技能、提示或 `toolsets` 清單若仍出現 `browser_navigate`、`execute_command`、`cron_add`、`voice_synthesize` 等名稱，在 v1.1.2 中**不存在或已移除**，必須改成上表的名稱。
 
 #### 2.3.6 Data Layer（資料層）
 
@@ -1372,18 +1507,18 @@ sequenceDiagram
 
 - **隔離性**：每個子代理都有獨立的 Context Window，不會污染主 Agent。
 - **摘要回傳**：子代理的結果以摘要回傳（`delegation.max_summary_chars`，預設 24,000 字元），不會把整段過程塞進主 Agent 的上下文。
-- **並行與深度上限**：`delegation.max_concurrent_children` 預設 10，`max_spawn_depth` 預設 1（子代理不能再生子代理），`max_iterations` 預設 250。
+- **並行與深度上限**：`delegation.max_concurrent_children` 預設 10，`max_spawn_depth` 預設 1（子代理不能再生子代理），`max_iterations` 自 v1.0.0 起預設**不設限**。
 - **Credential 共享**：預設共享主 Agent 的 Credential Pool；使用 `profile_routes` 時改用目標 Profile 的憑證。
 - **可觀測**：每個委派都會寫入即時逐字稿 `<HERMES_HOME>/cache/delegation/live/<delegation_id>/task-<n>.log`，可用 `tail -f` 追蹤。
 
 ### 2.5 高可用與擴展性設計
 
-v0.23.0 的擴展單位是「**主機**」，而不是「行程」。每台主機有一個 Gateway，擁有該主機 `HERMES_HOME` 中的 `state.db`。因此正確的擴展方式是**依團隊或用途分片到多台主機**，而**不是**在共享資料庫前放負載平衡器、同時跑多個副本。
+Hermes 的擴展單位是「**主機**」，而不是「行程」。每台主機有一個 Gateway，擁有該主機 `HERMES_HOME` 中的 `state.db`。因此正確的擴展方式是**依團隊或用途分片到多台主機**，而**不是**在共享資料庫前放負載平衡器、同時跑多個副本。
 
 ```mermaid
 graph TB
     subgraph EDGE["入口層"]
-        RP["反向代理／零信任存取<br/>TLS + SSO（Dashboard／Webapp 登入閘門）"]
+        RP["反向代理／零信任存取<br/>TLS + SSO（Webapp 登入閘門）"]
         CHAT["訊息平台<br/>每個 Bot Token 只綁定一台主機"]
     end
 
@@ -1432,13 +1567,15 @@ graph TB
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | 每台主機只有一個 Gateway | `hermes gateway status`；`hermes -p <profile> gateway start` | 只有一個 Gateway 行程；具名 Profile 自行啟動會以 exit 78 被拒絕（除非刻意設定 `gateway.standalone: true`） |
+| 1 | 每台主機只有一個 Gateway | `hermes gateway status`；`hermes -p <profile> gateway start` | 只有一個 Gateway 行程；具名 Profile 自行啟動會以 exit 78 被拒絕 |
 | 2 | Profile 多工已啟用 | `hermes config get gateway.multiplex_profiles` | `true` |
 | 3 | `state.db` 位於本機磁碟 | `hermes config path` 找出 `HERMES_HOME`，再以 `df -T <路徑>`（Linux）檢查檔案系統類型 | ext4／xfs／apfs／NTFS 等本機檔案系統；若為 nfs／cifs，`database.journal_mode` 必須為 `delete` |
 | 4 | 資料庫健康 | `hermes doctor` | 沒有 WAL／journal mode 相關錯誤 |
 | 5 | 工具名稱為現行名稱 | `hermes tools`；搜尋技能與提示中的 `browser_navigate`、`execute_command` 等舊名 | 只出現 2.3.5 表列的名稱 |
 | 6 | 架構文件沒有多副本共享狀態 | 人工審查 AI 產出的部署圖 | 沒有「LB → 多個 Hermes → 共享 DB」的設計；K8s 為 `replicas: 1` + `Recreate` |
 | 7 | 委派上限已評估 | `hermes config get delegation.max_concurrent_children` | 依成本政策調整（預設 10）；正式環境建議明確寫入設定，而不是依賴預設值 |
+| 8 | 外掛平台已安裝 | `hermes plugins list` | 使用飛書、釘釘、企業微信、微信、QQ、元寶或 Home Assistant 時，對應外掛為 enabled，且實際送一則訊息能得到回覆 |
+| 9 | 終端機看不到密鑰 | 請 Agent 執行 `env \| cut -d= -f1`（只列變數名稱） | 沒有 Provider 金鑰的變數名稱；例外項目都列在 `terminal.env_passthrough` 並有核准紀錄 |
 
 ---
 
@@ -1570,19 +1707,20 @@ metadata:
 - 執行 `mvn -q dependency:tree` 的結果與報告列出的依賴版本一致。
 ```
 
-> ✅ **如何驗證技能格式**：`hermes skills inspect spring-security-audit` 可以顯示解析後的中繼資料；frontmatter 格式錯誤時，技能不會出現在 `hermes skills list` 中。技能宣告的 `config` 會存在 `config.yaml` 的 `skills.config` 下，`hermes config migrate` 會詢問尚未設定的值。
+> ✅ **如何驗證技能格式**：把技能放進目錄後執行 `hermes skills list`，格式正確的技能會列出；frontmatter 錯誤時不會出現。在對話中輸入 `/spring-security-audit`，應載入該技能。技能宣告的 `config` 會存在 `config.yaml` 的 `skills.config` 下，`hermes config migrate` 會詢問尚未設定的值。
 
 #### 3.2.3 技能管理指令
 
 | 指令 | 說明 |
 | ------ | ------ |
 | `/skills` | 列出所有可用技能 |
-| `/<skill-name>` | 執行特定技能，支援堆疊（如 `/github /test-driven-development`，兩者皆為 v0.23.0 內建技能） |
+| `/<skill-name>` | 執行特定技能，支援堆疊（如 `/github /test-driven-development`，兩者皆為內建技能） |
 | `/learn <對象>`（v0.18.0） | 將目錄／URL／剛示範的操作萃取為可重用 Skill，依 `CONTRIBUTING.md` 標準撰寫 |
 | `hermes skills browse\|search\|install\|inspect\|list` | 瀏覽、搜尋、安裝、檢視、列出技能 |
 | `hermes skills check\|update\|uninstall` | 檢查更新、更新、解除安裝 |
 | `hermes skills opt-out\|opt-in` | 停止／恢復在此 Profile 播種內建技能（寫入 `.no-bundled-skills` 標記；`opt-out --remove` 只刪除未修改過的內建技能） |
 | `hermes skills tap add owner/repo` | 新增自訂 GitHub Tap 作為技能來源 |
+| `hermes skills trust\|untrust [路徑]` | 信任／取消信任專案內的技能；未信任的專案技能不會載入 |
 | `hermes bundles list\|show\|create\|delete` | 管理 Skill Bundle（一個 Slash Command 載入多個技能） |
 | `hermes curator status\|run\|pause\|resume\|pin\|unpin\|lock\|unlock` | 技能庫維護（見 3.7 節；`lock` 為 v0.23.0 新增，禁止 Agent 改寫） |
 | 自動建立 | Agent 複雜任務完成後自動封裝 |
@@ -1591,22 +1729,38 @@ metadata:
 
 #### 3.2.4 Skills Hub 生態系
 
-Hermes 支援 [agentskills.io](https://agentskills.io/) 開放標準，技能可在社群間分享與下載，每個技能都有版本控制、使用統計和評分。技能發現來源已從單一 Hub 擴展為多來源生態系：
+Hermes 支援 [agentskills.io](https://agentskills.io/) 開放標準。技能可以來自多個來源，但**來源清單在 v1.1.0 大幅收斂**：
 
 | 來源 | 說明 |
 | ------ | ------ |
-| 官方內建 | `official/security/1password` 等隨版本附帶的官方技能 |
-| **skills.sh**（Vercel） | 公開技能目錄 |
-| `/.well-known/skills/index.json` | 標準化端點，任何網域皆可託管自己的技能索引 |
-| **ClawHub / LobeHub / browse.sh** | 社群技能託管平台 |
+| 官方選用技能 | `official/security/1password` 等，隨版本附帶、預設不安裝（v1.1.2 共 142 項） |
+| 直接 GitHub 路徑 | `owner/repo/<技能路徑>`，**現在的主要安裝方式** |
+| `/.well-known/skills/index.json` | 標準化端點，任何網域皆可託管自己的技能索引（`well-known:<URL>`） |
+| LobeHub 等 | Hermes 仍支援的外部註冊處 |
+| ~~skills.sh~~、~~ClawHub~~ | **v1.1.0 起停用**：搜尋、安裝、檢視與更新都會被拒絕；已安裝的技能仍可使用，但不再有更新 |
 | 自訂 GitHub Tap | `hermes skills tap add owner/repo`，預設讀取 `skills/` 子目錄 |
 | 直接 SKILL.md URL | 單一技能檔案直接安裝 |
+
+```bash
+# 原本在 skills.sh 上的技能：找出它的 GitHub 倉庫，改用倉庫路徑安裝
+hermes skills inspect vercel-labs/agent-skills/vercel-react-best-practices   # 先看內容
+hermes skills install vercel-labs/agent-skills/vercel-react-best-practices
+hermes skills audit                                                          # 重新掃描所有 Hub 技能
+```
+
+**技能撤銷（v1.1.0）**：Nous 維護一份撤銷清單。被撤銷的技能**無法安裝也無法載入，`--force` 也不能略過**，已安裝者會收到通知。處理步驟：
+
+1. `hermes skills uninstall <名稱>` 移除技能。移除**不會**復原它已經做過的事。
+2. 通知若註明「已遭入侵（compromised）」，把該技能可能接觸到的金鑰與密碼視為外洩，**從另一台乾淨的裝置**輪替。
+3. 檢查該技能的 `scripts/` 與近期 Session，確認是否有對外連線或檔案變更。
+
+> ⚠️ `hermes skills install --yes` 不再覆蓋本地同名技能；確定要取代時需另加 `--force`。CI 腳本若依賴舊行為，升級後會失敗。
 
 **v0.17.0 Skills Hub Browser 重做**（v0.20.0 起支援 Connected Hubs 多來源並存）：
 
 - **Connected Hubs**：可連接多個 Hub 來源（官方 + 企業內部 + 第三方）
 - **Featured Section**：精選推薦技能展示區
-- **安全掃描**：安裝前自動掃描技能是否含資料外洩／提示注入／破壞性操作模式（`--force` 可覆寫非危險性發現）
+- **安全掃描**：安裝前自動掃描技能是否含資料外洩／提示注入／破壞性操作模式（`--force` 只能覆寫非危險性發現，對撤銷清單無效）
 - **完整預覽**：安裝前可預覽技能完整內容（描述 / 程式碼 / 依賴 / 評分）
 
 ### 3.3 Memory System（記憶系統）
@@ -1654,7 +1808,7 @@ graph LR
 
 外部記憶為**單選式外掛**（每個 Profile 只能啟用一種，設定於 `memory.provider`），與內建 `MEMORY.md`／`USER.md` 並存互補。**v0.22.0 起，多數 Provider 已移出 Hermes 核心，改由各維護者透過 Plugin Catalog 發布**；`hermes update` 會自動替已設定這些 Provider 的 Profile 安裝對應外掛，名稱、設定與資料目錄都不變。
 
-| Provider | 安裝方式（v0.23.0） | 儲存位置 | 費用模式 | 特點 | 工具數 |
+| Provider | 安裝方式 | 儲存位置 | 費用模式 | 特點 | 工具數 |
 | ---------- | ------ | ------ | ------ | ------ | ------ |
 | 內建 | 無需安裝 | 本地檔案 | 免費 | `MEMORY.md` + `USER.md`，零依賴，2,200／1,375 字元上限 | - |
 | Honcho | `hermes plugins install honcho`（Plastic Labs 維護） | 雲端或自架 | 自架免費／雲端付費 | 辯證式使用者建模、Session 範圍上下文注入 | 5 |
@@ -1663,13 +1817,13 @@ graph LR
 | Hindsight | `hermes plugins install hindsight` | 雲端或本地 | 本地免費、雲端付費 | 知識圖譜、`reflect` 跨記憶合成 | 3 |
 | OpenViking | `hermes plugins install openviking` + 自架伺服器 | 自架 | 免費（AGPL-3.0） | 檔案系統式階層、分層載入 | 6 |
 | Holographic | `hermes plugins install holographic` | 本地 SQLite | 免費 | HRR 代數、信任評分 | 2 |
-| RetainDB | 內建（相依 `requests`） | 雲端 | $20／月 | Vector + BM25 + 重排序、差量壓縮 | 10 |
-| ByteRover | 內建（需 `brv` CLI） | 本地預設／可選雲端 | 本地免費、雲端付費 | 壓縮前萃取、階層知識樹 | 3 |
+| RetainDB | `hermes plugins install retaindb`（Hermes Labs，無官方支援） | 雲端 | 付費 | Vector + BM25 + 重排序、差量壓縮 | 10 |
+| ByteRover | `hermes plugins install byterover`（Hermes Labs，無官方支援；需 `brv` CLI） | 本地預設／可選雲端 | 本地免費、雲端付費 | 壓縮前萃取、階層知識樹 | 3 |
 | Memori | 外部套件 `hermes-memori` | Memori Cloud | 免費／付費 | 工具感知記憶、結構化回想 | 5 |
 
-> ⚠️ **待確認事項**：官方 Memory Providers 文件一方面說 RetainDB 與 ByteRover「仍隨 Hermes 內建」，另一方面又說它們「於 2026-10-15 移出核心，獨立倉庫目前無人維護」。v0.23.0 原始碼的 `plugins/memory/` 中**仍包含**這兩者。企業若選用，應把「上游無人維護」列為風險（見附錄 E.4）。
+> ✅ **前版待確認事項已釐清**：v1.0.0 起，RetainDB 與 ByteRover 已從核心移除（v1.1.2 原始碼的 `plugins/memory/` 只剩共用程式），改為 Hermes Labs 外掛。Labs 外掛**沒有官方維護承諾**，不建議作為企業唯一的記憶後端。
 
-> **選型建議**：個人／小型團隊優先使用內建方案（零依賴、零成本）；需要跨 Session 使用者建模選 Honcho；企業多租戶場景優先 Supermemory 或 RetainDB；重視資料主權可完全自架的選 OpenViking（AGPL-3.0）或 Holographic（純本地 SQLite，無任何外部依賴）；已通過 SOC 2 稽核要求的環境可考慮 ByteRover。
+> **選型建議**：個人／小型團隊優先使用內建方案（零依賴、零成本）；需要跨 Session 使用者建模選 Honcho；企業多租戶場景可評估 Supermemory；重視資料主權、需完全自架的選 OpenViking（AGPL-3.0，注意授權義務）或 Holographic（純本地 SQLite，無外部依賴）。任何雲端 Provider 都會把對話衍生的內容送出，導入前須完成委外資料處理評估。
 
 #### 3.3.2 記憶設定範例
 
@@ -1681,7 +1835,7 @@ hermes memory status        # 確認目前啟用的 Provider
 ```
 
 ```yaml
-# ~/.hermes/config.yaml — 記憶相關設定（鍵名以 v0.23.0 DEFAULT_CONFIG 為準）
+# ~/.hermes/config.yaml — 記憶相關設定（鍵名以 v1.1.2 DEFAULT_CONFIG 為準）
 memory:
   memory_enabled: true        # false 會移除 memory 工具
   user_profile_enabled: true
@@ -1715,7 +1869,7 @@ v0.17.0 引入的 `memory` 工具批次操作，允許在單次工具呼叫中�
 - **容量檢查看最終結果**：字元上限只檢查整批套用後的結果。新增內容會超限時，工具會回傳 `current_entries` 並要求 Agent 以**一個**批次先刪減再新增。
 - **寫入審批**：`memory.write_approval: true` 時，非互動介面的寫入會被暫存，需以 `/memory pending`、`/memory approve all` 核准。
 
-> ⚠️ **更正**：舊版文件使用的 `{"action": "add", "key": ..., "value": ...}` 格式**不存在**；記憶項目沒有 key，是以內容子字串比對。
+> ⚠️ **更正**：舊版文件使用的 `{"action": "add", "key": ..., "value": ...}` 格式**不存在**；記憶項目沒有 key，是以內容子字串比對。早期版本的 `replace` 動作也已移除（它會覆蓋整個條目，誤刪其他事實），呼叫時會得到改用 `patch` 的錯誤訊息。
 
 ### 3.4 Planning / Execution Flow
 
@@ -1765,47 +1919,51 @@ hermes tools disable delegation      # 停用委派工具集
 hermes tools list --platform telegram   # 檢視特定平台的工具集設定
 ```
 
-下表為 v0.23.0 的核心 Toolset 與真實工具名稱（完整清單見官方 Toolsets Reference）：
+下表為 v1.1.2 的核心 Toolset 與真實工具名稱（完整清單見官方 Toolsets Reference）：
 
 | Toolset | 包含工具 | 備註 |
 | --------- | --------- | ---------- |
-| `terminal` | `terminal`、`process_manage`、`read_terminal`、`close_terminal` | `process` 已更名為 `process_manage`（舊名仍相容） |
-| `file` | `read_file`、`write_file`、`patch`、`search_files` | 寫入後自動 Lint／LSP 診斷 |
+| `terminal` | `terminal`、`process_manage` | `process` 已更名為 `process_manage`（舊名仍相容） |
+| `search` | `web_search` | 只允許搜尋、不允許擷取網頁內容時使用 |
+| `file` | `read_file`、`write_file`、`patch`、`search_files` | 寫入後自動語法檢查；LSP 需另外開啟 |
 | `code_execution` | `execute_code` | 以 Python 腳本批次呼叫工具 |
 | `web` | `web_search`、`web_extract` | |
-| `browser` | `browser_exec`、`browser_cdp`、`browser_dialog`、`browser_vault` | **v0.23.0 移除舊的 10 個 `browser_*` 工具** |
+| `browser` | `browser_exec`、`browser_cdp`、`browser_dialog`、`browser_vault` | 舊的 10 個 `browser_*` 工具已於 v0.23.0 移除 |
 | `delegation` | `delegate_task` | |
 | `cronjob` | `cronjob_manage` | 舊名 `cronjob` 仍相容 |
 | `todo` | `todo_list` | 舊名 `todo` 仍相容 |
 | `memory`／`session_search`／`skills` | `memory`、`session_search`、`skill_manage`、`skill_view`、`skills_list` | |
 | `connections` | `manage_connections` | Connectors 與本機 MCP 目錄 |
-| `kanban` | `kanban_show`、`kanban_complete`、`kanban_block`、`kanban_heartbeat` 等 | 供看板 Worker 使用 |
+| `kanban` | `kanban_show`、`kanban_complete`、`kanban_block`、`kanban_request_review`、`kanban_heartbeat` 等 | 供看板 Worker 使用 |
 | `vision`／`image_gen` | `vision_analyze`、`image_generate` | |
 | `video`／`video_gen` | `video_analyze`、`video_generate` | |
 | `tts` | `text_to_speech` | 語音輸入（STT）由語音模式處理，不是工具 |
 | `computer_use` | `computer_use` | |
+| `desktop_ui` | `read_terminal`、`close_terminal`、`desktop_preview`、`drive_preview` 等 | 只在 Desktop 內可用 |
 | `clarify` | `clarify` | |
 | 組合型 | `coding`、`debugging` 等 | 由多個 Toolset 組成的套組，例如 `coding` = file + terminal + web + skills + browser + … |
 
-> ⚠️ **更正**：舊版文件中的 `core`、`cron`、`code`、`voice`、`automation` 等 Toolset 名稱，以及 `execute_command`、`browser_navigate`、`cron_add`、`voice_synthesize`、`blueprint_create` 等工具名稱，在 v0.23.0 中都不存在。Automation Blueprints 是以 `/blueprint` 斜線指令操作，不是工具。
+> ⚠️ **更正**：舊版文件中的 `core`、`cron`、`code`、`voice`、`automation` 等 Toolset 名稱，以及 `execute_command`、`browser_navigate`、`cron_add`、`voice_synthesize`、`blueprint_create` 等工具名稱，在 v1.1.2 中都不存在。Automation Blueprints 是以 `/blueprint` 斜線指令操作，不是工具。
 
 #### 3.5.2 MCP（Model Context Protocol）擴展
 
 ```yaml
 # ~/.hermes/config.yaml — MCP 伺服器定義在頂層 mcp_servers（以伺服器名稱為鍵的 map）
 mcp_servers:
-  github:
+  linear:
+    url: "https://mcp.linear.app/mcp"     # 遠端伺服器，瀏覽器 OAuth
+    auth: oauth
+    trust: untrusted                       # 具寫入能力的呼叫都要審批
+  project-files:
     command: "npx"
-    args: ["-y", "@modelcontextprotocol/server-github"]
-    env:
-      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
-    trust: untrusted            # 具寫入能力的呼叫都要審批
-  postgres:
-    command: "npx"
-    args: ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly@db:5432/app"]
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "/srv/project"]
 ```
 
-> ⚠️ **更正**：舊版文件使用的 `mcp: servers: [- name: …]` 清單格式**不是**有效設定（`mcp` 區塊只放全域選項）。伺服器一律寫在 `mcp_servers.<名稱>` 下；也可以用 `hermes mcp add` 或 `hermes mcp install <目錄名稱>` 產生。
+> ⚠️ **更正（供應鏈）**：前版範例使用的 `@modelcontextprotocol/server-github` 與 `server-postgres` 已被上游標示為「Archived and unmaintained; no security guarantees」（2026-12-28 查 npm registry），請勿用於新專案。GitHub 整合改用內建 `github` 技能搭配 `gh` CLI；資料庫請選擇仍在維護的伺服器，並使用唯讀帳號。導入任何 MCP 套件前，先以 `npm view <套件> deprecated` 檢查維護狀態，並在 `args` 中釘選版本。
+
+> ⚠️ **更正**：舊版文件使用的 `mcp: servers: [- name: …]` 清單格式**不是**有效設定（`mcp` 區塊只放全域選項）。伺服器一律寫在 `mcp_servers.<名稱>` 下，也可以用 `hermes mcp add` 產生。
+>
+> **v1.0.0 起的管理方式**：`/mcp`（或不帶參數的 `hermes mcp`）開啟單一管理畫面，集中處理瀏覽目錄、新增、登入、測試與啟停。舊的 `hermes mcp catalog` 與 `hermes mcp install` 已移除；腳本請改用 `hermes mcp add <名稱> --url … ` 與 `hermes mcp test <名稱>`。
 
 **安全特性**：
 
@@ -1818,7 +1976,8 @@ mcp_servers:
 - **長連線 Keepalive**（v0.13.0）：`_wait_for_lifecycle_event` 定期心跳，防止連線超時
 - **TOCTOU 修正**（v0.13.0）：MCP OAuth 憑證儲存的時間競爭視窗已關閉
 - **mTLS 支援**（v0.15.0）：MCP 伺服器支援雙向 TLS 認證
-- **Nous 核准 MCP 目錄**（v0.15.0）：`hermes mcp` 互動式 picker，一鍵安裝核准的 MCP 伺服器
+- **Nous 核准 MCP 目錄**（v0.15.0）：由 `/mcp` 或 `hermes mcp` 的管理畫面瀏覽與安裝
+- **逐工具權限**（v1.1.0）：以 `approvals.tools` 對個別 MCP 工具設定 allow／ask／deny（見 [9.10.1](#9101-逐工具權限-approvalstools)）
 - **Sampling 支援**：MCP 伺服器可透過 `sampling/createMessage` 向 Hermes 請求 LLM 推論，並可依伺服器設定模型覆寫、Token 上限、速率限制與工具迴圈深度
 - **HTTP Transport 免子行程**：除 stdio 本地子行程外，亦支援直連遠端 HTTP 端點的 MCP 伺服器，免本地啟動子行程
 
@@ -1849,11 +2008,11 @@ mcp_servers:
 >
 > ⚠️ **安全提醒**：雲端後端（Daytona／Modal／Vercel Sandbox／Singularity）**略過危險指令審批檢查**，官方文件明確說明其安全模型改為「沙箱本身即邊界」——選用這些後端前，務必確認沙箱之網路存取、憑證掛載範圍已依 9.1 節原則收斂。
 
-**瀏覽器來源**（v0.23.0）：工具一律是 `browser_exec`，「瀏覽器從哪裡來」則是另一個選擇：
+**瀏覽器來源**：工具一律是 `browser_exec`，「瀏覽器從哪裡來」則是另一個選擇：
 
 | 來源 | 說明 | 適用場景 |
 | ------ | ------ | ---------- |
-| 本機 Chromium（預設） | Hermes 啟動自己封裝的 Chromium（Chrome for Testing），headless，每個 Session 一個 | 一般網頁操作，免 API Key |
+| 本機 Chromium（預設） | Hermes 啟動自己管理的 Chromium（Chrome for Testing），headless，每個 Session 一個。v1.0.0 起 Desktop 套件不再內含，首次使用瀏覽器時下載約 200 MB；離線環境請先執行 `hermes pm install chromium` | 一般網頁操作，免 API Key |
 | 雲端瀏覽器 | Nous 訂閱、Browserbase、Browser Use、Firecrawl 或瀏覽器 Provider 外掛 | 免本機安裝、需要雲端 IP |
 | Lightpanda | 輕量 headless 引擎（`browser.engine: lightpanda`） | 小型機器上的文字型瀏覽 |
 | 自己的瀏覽器 | `/browser connect` 附加到執行中的 Chrome／Brave／Edge | 需要人機共視 |
@@ -1861,7 +2020,7 @@ mcp_servers:
 | Camofox | 反偵測 Firefox，**v0.23.0 起為外掛**（曾使用者自動安裝） | 需要反偵測的場景 |
 
 ```yaml
-# ~/.hermes/config.yaml — Docker 終端後端（v0.23.0 為扁平鍵 terminal.docker_*）
+# ~/.hermes/config.yaml — Docker 終端後端（扁平鍵 terminal.docker_*）
 terminal:
   backend: docker
   docker_image: "python:3.13-slim"
@@ -1916,12 +2075,12 @@ Hermes 的 `/model` 指令支援即時切換模型與 Provider（v0.5.0 引入�
 
 ```text
 # 對話中切換（格式為 /model [provider:]model）
-/model anthropic:claude-sonnet-5-5
+/model anthropic:claude-sonnet-5-6
 /model openrouter:deepseek/deepseek-v4-pro
-/model nous:nvidia/nemotron-3-ultra:free   # Nous Portal 免費層
+/model nous:nvidia/nemotron-3-ultra:free   # Nous Portal 免費層（可用性會變動）
 /model vertex:gemini-4-argon
 /model xai:grok-4.5
-/model claude-opus-5-5 --reasoning high   # v0.22.0：選模型時一併指定推理強度
+/model claude-opus-5-6 --reasoning high    # 選模型時一併指定推理強度
 /model custom:local:qwen                   # 具名自訂 Provider
 /model @preset/my-team                     # OpenRouter 帳號預設組合
 
@@ -1944,11 +2103,11 @@ hermes moa configure      # 設定參考模型 + 聚合器
 # ~/.hermes/config.yaml — 主模型 + 依序備援 + 輔助任務模型
 model:
   provider: anthropic
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
 
 fallback_providers:              # 依序嘗試；每一項都必須同時有 provider 與 model
   - provider: openrouter
-    model: anthropic/claude-sonnet-5.5
+    model: anthropic/claude-sonnet-5.6
   - provider: nous
     model: nvidia/nemotron-3-ultra:free
 
@@ -1969,11 +2128,12 @@ hermes fallback add          # 互動式新增備援 Provider
 hermes fallback list
 hermes auth add openrouter --api-key "$OPENROUTER_API_KEY"   # 加入 Credential Pool
 hermes auth list
+hermes fallback check --live # v1.0.0：對每個備援送出一次極短請求，確認真的可用（會產生少量費用）
 ```
 
 > ⚠️ **更正**：舊版文件的 `providers.primary`／`providers.fallback` 結構與頂層 `auxiliary.provider`／`auxiliary.model` 都不是有效設定。`providers:` 用來定義**自訂端點**（如 `providers.llamacpp.base_url`），備援要用 `fallback_providers`，輔助模型要用 `auxiliary.<任務>`（`compression`、`vision`、`title_generation`、`curator` 等 20 餘種）。
 >
-> **觸發條件**：429 限流與 500／502／503 錯誤會在重試用盡後切換；401／403 認證失敗則**立即**切換。若限流回應帶有重設時間，主 Provider 會被暫停到該時間為止；否則採 60 秒到 4 小時的指數退避。
+> **觸發條件**：429 限流與 500／502／503 錯誤會在重試用盡後切換；401／403 認證失敗則**立即**切換。若限流回應帶有重設時間，該金鑰會暫停到那個時間；**沒有**時間資訊的一般限流，v1.0.0 起只暫停 30 秒，重複發生才依序延長為 2 分鐘、5 分鐘。切換當下所有介面都會立刻顯示提示與原因。
 
 #### 3.6.2 Model Routing 策略
 
@@ -2053,7 +2213,7 @@ hermes curator run --dry-run          # 預覽本次會做的變更，不寫入
 hermes curator run                    # 手動執行（同步）
 hermes curator status                 # 狀態與排程
 hermes curator usage --sort activity   # 依使用頻率列出技能（activity|recent|name）
-hermes curator lock release-checklist # v0.23.0：禁止 Agent 改寫此技能
+hermes curator lock release-checklist # 禁止 Agent 改寫此技能
 hermes curator rollback --list        # 列出可回復的備份
 ls ~/.hermes/logs/curator/            # 每次執行一個時間戳目錄，內含 run.json 與 REPORT.md
 ```
@@ -2061,7 +2221,7 @@ ls ~/.hermes/logs/curator/            # 每次執行一個時間戳目錄，內�
 #### 3.7.4 設定檔
 
 ```yaml
-# ~/.hermes/config.yaml — Curator 設定在頂層 curator（鍵名以 v0.23.0 DEFAULT_CONFIG 為準）
+# ~/.hermes/config.yaml — Curator 設定在頂層 curator（鍵名以 v1.1.2 DEFAULT_CONFIG 為準）
 curator:
   enabled: true
   interval_hours: 168        # 執行間隔（預設 7 天）
@@ -2088,72 +2248,92 @@ v0.17.0 大幅降低 Curator 運行成本：
 - **LLM Consolidation 改為 Opt-in**：需要 AI 判斷的合併/精煉操作改為 `curator.consolidate: true` 才啟用
 - **影響**：絕大多數用戶的 Curator 運行零 Token 成本
 
-> **企業建議**：大型團隊建議將 Curator 間隔設為 3-5 天，並監控 `REPORT.md` 確保重要技能不被意外修剪。可透過 `pinned` 標記保護關鍵技能。對於需要智慧合併的場景，設定 `consolidate: true` 並指定低成本模型。
+> **企業建議**：監控 `REPORT.md`，確保重要技能不被意外歸檔；關鍵技能以 `hermes curator pin` 保護，並以 `lock` 防止改寫。對於需要智慧合併的場景，設定 `consolidate: true` 並指定低成本模型。
 
 ### 3.8 Persistent Goals 與 Ralph Loop
 
-v0.13.0 引入的 `/goal` 指令，是 Agent 自主性的重要里程碑。Agent 不再僅回應單次對話，而是能鎖定長期目標並跨回合追蹤進度。
+`/goal` 讓 Agent 鎖定一個目標，在**同一個 Session** 內自動續行，直到目標達成、使用者停止或回合上限用盡。它不會建立看板任務，也不會把工作分派給其他 Agent；需要多任務、相依關係或多 Agent 時請用 Kanban。
 
 #### 3.8.1 運作原理
 
 ```mermaid
 graph TD
-    USER["使用者設定 /goal"] --> LOCK["Agent 鎖定目標"]
-    LOCK --> PLAN["制定執行計畫"]
-    PLAN --> EXEC["執行步驟"]
-    EXEC --> EVAL{"已完成?"}
-    EVAL -->|否| TRACK["追蹤進度<br/>(跨回合持久)"]
-    TRACK --> REMIND["新對話開始時<br/>提醒目標進度"]
-    REMIND --> EXEC
-    EVAL -->|是| COMPLETE["標記目標完成"]
-    
-    RESTART["Session 中斷 /<br/>Gateway 重啟"] -.->|自動恢復| TRACK
+    USER["使用者設定 /goal"] --> EXEC["Agent 執行一個回合"]
+    EXEC --> GATE{"品質閘門<br/>（shell 指令 exit 0）"}
+    GATE -->|"未通過（最多重試 3 次）"| FIX["把失敗輸出交給 Agent"]
+    FIX --> EXEC
+    GATE -->|"通過或未設定"| JUDGE{"輔助模型裁判"}
+    JUDGE -->|continue| BUDGET{"未達回合上限？<br/>預設 250"}
+    BUDGET -->|是| EXEC
+    BUDGET -->|否| PAUSE["暫停，等待使用者"]
+    JUDGE -->|"needs_user／needs_external／blocked"| PAUSE
+    JUDGE -->|wait| WAIT["等待背景程序"]
+    WAIT --> EXEC
+    JUDGE -->|done| COMPLETE["目標完成"]
+    PAUSE -.->|"/goal resume"| EXEC
 ```
 
 #### 3.8.2 核心特性
 
 | 特性 | 說明 |
 | ------ | ------ |
-| **跨回合持久** | 目標不因對話分頁、Session 邊界、Gateway 重啟而遺失 |
-| **Turn Budget** | 可設定目標允許的最大回合數，防止 Agent 無限循環 |
-| **Ralph Loop** | 將 learning loop 提升為一級原語（first-class primitive） |
-| **進度追蹤** | 每次對話開始時自動提醒目標狀態與剩餘步驟 |
+| **跨回合持久** | 目標、契約、閘門都存在 Session 中，`/resume`、壓縮與 Gateway 重啟後仍在 |
+| **回合上限** | `goals.max_turns` 預設 250（v1.1.0 前為 20）；用盡後自動暫停 |
+| **完成契約** | 目標後附上 `verify:`、`constraints:`、`boundaries:`、`stop when:`，裁判只在看到具體證據時才判定完成；`/goal draft` 可代為草擬 |
+| **品質閘門** | 決定性檢查，不依賴模型判斷；`--freeze` 可凍結測試檔，避免 Agent 修改測試來過關 |
+| **追加條件** | `/goal add <條件>`、`/goal subgoals`、`/goal remove <N>`（v1.0.0 起取代 `/subgoal`） |
 
 #### 3.8.3 使用範例
 
-```bash
-# 設定一個跨回合持久目標
-> /goal 將整個後端 API 從 REST 遷移到 GraphQL，包括 schema 設計、resolver 實作、測試覆蓋
+```text
+/goal 將 auth 服務由 session cookie 改為 JWT
+verify: pytest tests/auth 全數通過
+constraints: /login 的回應格式不變
+boundaries: 只能修改 services/auth 與其測試
+stop when: 需要變更資料庫 schema
 
-# Agent 會自動拆解為多個子任務，持續追蹤
-# 即使切換話題或重啟 Gateway，目標仍然有效
-
-# 查看當前目標狀態
-> /goal status
-
-# 清除目標
-> /goal clear
+/goal gate add --freeze tests/auth pytest tests/auth -q
+/goal show        # 檢視契約
+/goal status      # 目前回合數與狀態
+/goal pause       # 暫停；/goal resume 20 以新的 20 回合繼續
+/goal clear       # 清除目標
 ```
+
+> **人工審查重點**：目標宣稱完成時，(1) 自己執行一次閘門指令；(2) `git diff --stat` 確認變更沒有超出 `boundaries`；(3) 檢查測試檔是否被修改；(4) 以 `/usage` 對照花費是否合理。
 
 ### 3.9 Post-write Delta Lint（自動語法檢查）
 
-v0.13.0 為 `write_file` 和 `patch` 工具新增即時增量語法檢查機制。Agent 寫入檔案時自動驗證語法正確性，錯誤在當下浮出而非向下游傳遞。
+`write_file` 與 `patch` 每次成功寫入後都會檢查結果，讓錯誤當下浮出，而不是等到建置才發現。檢查分兩層，結果放在工具輸出的不同欄位。
 
 #### 3.9.1 支援格式
 
-| 格式 | 檢查範圍 | 說明 |
-| ------ | ---------- | ------ |
-| **Python** | AST 語法驗證 | 透過內建 linter 檢查語法樹 |
-| **JSON** | 結構驗證 | 確保有效 JSON 格式 |
-| **YAML** | 結構驗證 | 確保有效 YAML 格式 |
-| **TOML** | 結構驗證 | 確保有效 TOML 格式 |
+| 層級 | 欄位 | 範圍 | v1.1.2 預設 |
+| ------ | ------ | ---------- | ------ |
+| 語法檢查 | `lint` | Python（AST）、JSON、YAML、TOML 等，在行程內解析 | 開啟 |
+| 語義診斷（LSP） | `lsp_diagnostics` | 型別錯誤、未定義名稱、缺少 import；`ty`、`tsrs`、gopls、rust-analyzer、clangd 等約 25 種 | **關閉**（v1.1.0 起） |
 
 #### 3.9.2 運作方式
 
-- **增量檢查（Delta）**：僅檢查寫入變更的部分，不影響效能
-- **即時回饋**：語法錯誤立即顯示在工具輸出中
-- **自動修正**：Agent 可根據 lint 結果自動修正錯誤
-- **In-proc 執行**：linter 在 Agent Process 內執行，無需外部工具
+- **只回報新增問題（Delta）**：與編輯前的診斷相比，只留下這次編輯造成的錯誤。
+- **不拖慢寫入**：約 80 毫秒內沒有結果就先返回，稍後附在下一個工具結果中。
+- **只在受信任的 Git 工作區執行**：Language Server 可能執行專案自帶程式碼，剛 clone 的倉庫預設不受信任。
+- **失敗不影響寫入**：Language Server 遺失或當機時，自動退回只有語法檢查。
+
+```yaml
+# ~/.hermes/config.yaml — 需要語義診斷的開發團隊
+lsp:
+  enabled: true
+  install_strategy: manual       # 企業建議維持 manual，由管理者預先安裝
+  trusted_workspaces:
+    - /srv/repos/payment-api     # Cron 與 Kanban 需要明確列出
+```
+
+```bash
+hermes lsp status                # 確認 Language Server 已安裝
+hermes lsp install gopls         # 需要時才安裝
+```
+
+> ✅ **如何驗證**：在受信任的 Git 倉庫中，請 Agent 寫入一段呼叫不存在函式的 Python。`lint` 應為 ok，`lsp_diagnostics` 則應指出未定義名稱；關閉 LSP 時只會有前者。**審查 AI 產出時，不能把「lint 通過」當成「編譯通過」**，仍須執行專案本身的建置與測試。
 
 ### 3.10 Checkpoints v2（狀態持久化）
 
@@ -2165,7 +2345,9 @@ v0.13.0 完全重寫狀態持久化系統，解決舊版 Checkpoint 機制的三
 | 磁碟空間無限膨脹 | 真正的修剪（Real pruning）+ 磁碟護欄（Disk guardrails） |
 | 跨 Session 狀態遺失 | 完整的 Session 恢復機制 |
 
-**企業建議**：升級到 v0.13.0 後，建議執行一次完整的 Checkpoint 清理以釋放舊版孤立資源。
+**使用方式**：Checkpoint 需要先開啟（Desktop：Settings → Safety → Checkpoints）。`/rollback` 列出並還原；v1.1.2 起，Desktop 可對單一檔案開啟 **Version history**，預覽、比對並只還原該檔，不影響對話與其他檔案（見 [14.7](#147-新版版面machinesinbox-與檔案版本歷史v100v112)）。
+
+> ⚠️ Checkpoint 只涵蓋 Hermes 檔案工具造成的變更，**不能取代 Git**。開始大型修改前仍應先 commit。
 
 ### 3.11 Recurring Loops（`/loop`）與 Session Heartbeats
 
@@ -2186,10 +2368,14 @@ Hermes 提供三種「讓 Agent 持續工作」的機制，三者**觸發來源�
 #### 3.11.2 `/loop` 語法與設定
 
 ```text
-/loop [interval] <prompt> [--times N] [--until <condition>]
+/loop [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>]
+/loop status | pause | resume | stop
+
+/loop 5m 檢查部署狀態，上線後告訴我 --times 20
+/loop 10m 檢查佇列深度 --until 佇列深度為 0
 ```
 
-每一次觸發都是一次**完整的 Agent 輪次**——會重新讀取當前狀態後回報，而非重播舊結果。省略 `interval` 時 Agent 自行決定節奏（self-paced）。另有狀態查詢、暫停、恢復、停止等子操作。
+每一次觸發都是一次**完整的 Agent 輪次**：重新讀取目前狀態後回報，而非重播舊結果。**第一次會立即執行**，加上 `--later` 才會先等一個間隔。省略 `interval` 時採自我調速：從 1 分鐘開始，回覆內容沒有變化就逐步拉長到 15 分鐘，一有變化立刻回到 1 分鐘。
 
 ```yaml
 # ~/.hermes/config.yaml
@@ -2199,26 +2385,89 @@ loops:
   max_ticks: 100                # 總次數上限，防止無限消耗 Token
 ```
 
-> ⚠️ **成本護欄**：`max_ticks` 是防止失控的最後一道防線，企業環境**不建議調高**。輪詢外部狀態時，間隔應貼合該狀態實際的變化速度——監控一個需時 8 分鐘的 CI 流程，一次 480 秒的檢查遠優於八次 60 秒的檢查。
+> ⚠️ **成本護欄**：`max_ticks` 是防止失控的最後一道防線，企業環境**不建議調高**，也應限制使用 `--forever`（它會取消這個上限）。輪詢外部狀態時，間隔應貼合該狀態實際的變化速度：監控一個需時 8 分鐘的 CI 流程，一次 8 分鐘的檢查遠優於八次 1 分鐘的檢查。
 
 #### 3.11.3 Session Heartbeats
 
-`/heartbeat every <interval> <prompt>`（簡寫 `/hb`）為**閒置時的週期性提示**：與 `/loop` 不同，它只在 Session 處於閒置狀態時觸發，適合「有空就順手檢查一下」類型的背景關注，而不會與使用者正在進行的工作競爭。
+> **已併入 `/loop`（v1.0.0）**：`/heartbeat`（簡寫 `/hb`）不再執行任何動作，輸入後只會提示新寫法。
 
-### 3.12 本章審查與驗證清單
+| 舊寫法 | 新寫法 |
+| --- | --- |
+| `/heartbeat every 30m 檢查信箱` | `/loop 30m 檢查信箱 --forever --later` |
+
+兩者差異在於 `/loop` 預設立即執行第一次，並受 `loops.max_ticks` 限制；要保留原本「等一個間隔才開始、持續不停」的行為，需加上 `--later --forever`。若工作應在離開電腦後繼續執行，請改用 Cron。
+
+### 3.12 委派的上限、續跑與結果查核（v1.0.0+）
+
+v1.0.0 取消了子代理的步數上限，並讓中斷的子代理可以續跑。能力提升的同時，控制成本與查核結果的責任也回到使用者身上。
+
+#### 3.12.1 設定上限
+
+```yaml
+# ~/.hermes/config.yaml — 企業建議值
+delegation:
+  max_iterations: 60             # 預設 null（不設限）
+  max_concurrent_children: 4     # 預設 10
+  max_spawn_depth: 1             # 子代理不得再委派
+  oneshot_max_children: 2        # hermes chat -q 一次最多產生的子代理
+  resumable_ttl_hours: 48        # 中斷的子代理可續跑的時限
+  auto_resume: false             # 維持關閉：重啟後不自動花費 token
+```
+
+達到 `max_iterations` 的子代理會以 `exit_reason: max_iterations`、`truncated: true` 返回，**這不是完成**，主 Agent 與審查者都必須區分。
+
+#### 3.12.2 續跑與停止
+
+```python
+# 接續先前的子代理：它保留已讀過的內容
+delegate_task(action="continue", subagent_id="sa-0-1a2b3c4d", message="補上 token 過期的測試")
+
+# 停止不再需要的子代理
+delegate_task(action="stop", subagent_id="sa-0-1a2b3c4d")
+```
+
+| 中斷原因 | 可否續跑 | 處理方式 |
+| --- | --- | --- |
+| Gateway 重啟、當機、用量上限 | 可（48 小時內） | `action="continue"`；先確認中斷前的外部副作用 |
+| 使用者或主 Agent 主動停止 | 不會自動續跑 | 需要時手動 `continue` |
+| 額度不足、認證失敗、模型不存在 | 先修正原因 | 修正後再續跑或重新派工 |
+
+> ⚠️ Hermes 無法證明中斷前的外部動作（寄信、部署、呼叫 API）是否已經發生。續跑前先檢查外部系統，避免重複執行。
+
+#### 3.12.3 用 `checks` 查核結果
+
+子代理的文字摘要是**自述**；`checks` 則由 Hermes 依實際工具結果產生。
+
+| 欄位 | 意義 | 可以信任的條件 |
+| --- | --- | --- |
+| `runs[].passed` | 測試或 lint 是否通過 | 為 `true`；`null` 代表無法確認（例如 `pytest \| tail`、`\|\| true`） |
+| `runs[].current` | 檢查是否在最後一次修改檔案之後執行 | 為 `true`；`false` 表示之後又改過檔案 |
+| `files_changed` | 以檔案工具寫入的路徑 | 不含 `sed -i`、`git stash` 等 shell 變更，須另以 `git diff` 確認 |
+
+**審查流程**：
+
+1. `passed` 與 `current` 是否皆為 `true`？否則自行重跑。
+2. `git diff --stat` 是否與 `files_changed` 一致？多出來的檔案要逐一說明。
+3. 摘要宣稱的項目是否都有對應的檢查？「所有測試通過」但 `runs` 為空時，視為未驗證。
+4. 若兩個以上的子代理在同一個工作區平行修改，彼此的檢查都不算最新，必須在合併後重跑一次。
+
+### 3.13 本章審查與驗證清單
 
 審查 AI 依本章產出的技能、設定或架構說明時，請逐項核對：
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | 技能檔案格式 | `hermes skills inspect <name>`；`hermes skills list` | 技能會出現在清單中；`SKILL.md` 有 `name`／`description` frontmatter |
-| 2 | 技能沒有危險內容 | `hermes skills audit`；檢查 `~/.hermes/skills/.hub/lock.json` 的 findings | 沒有 `dangerous` 判定；外部來源都有雜湊與來源 URL |
+| 1 | 技能檔案格式 | `hermes skills list` | 技能會出現在清單中；`SKILL.md` 有 `name`／`description` frontmatter |
+| 2 | 技能沒有危險內容，也未被撤銷 | `hermes skills audit`；檢查 `~/.hermes/skills/.hub/lock.json` 的 findings | 沒有 `dangerous` 判定或撤銷通知；外部來源都有雜湊與來源 URL，且不是 skills.sh／ClawHub |
 | 3 | 記憶 Provider 已安裝且啟用 | `hermes plugins list`、`hermes memory status` | `memory.provider` 指名的外掛為 enabled；status 顯示同一個 Provider |
 | 4 | 工具與 Toolset 名稱為現行名稱 | `hermes tools list`；在技能與提示中搜尋 `browser_navigate`、`execute_command`、`cron_add` | 只出現 3.5.1 表列名稱 |
 | 5 | MCP 設定位置正確 | `hermes mcp list`；`hermes config get mcp_servers` | 伺服器位於 `mcp_servers.<名稱>`，不是 `mcp.servers` |
-| 6 | 備援設定可運作 | `hermes fallback list`；暫時把主 Provider 金鑰改為無效值，送出一則訊息 | 回覆來自 `fallback_providers` 的第一項；恢復金鑰後回到主 Provider |
+| 6 | 備援設定可運作 | `hermes fallback list`、`hermes fallback check --live` | 每一項都回報可用；切換時介面會顯示原因 |
 | 7 | Curator 不會改寫關鍵技能 | `hermes curator run --dry-run`；對關鍵技能執行 `hermes curator lock <name>` | dry-run 清單不含被鎖定的技能；`~/.hermes/logs/curator/<時間戳>/REPORT.md` 可供稽核 |
-| 8 | 所有 YAML 範例都是有效設定鍵 | 對每個鍵執行 `hermes config set <key> <value>`，或使用附錄 E 的 `check_doc.py` | 沒有「not a recognized config key」提示 |
+| 8 | 所有 YAML 範例都是有效設定鍵 | 對每個鍵執行 `hermes config set <key> <value>` | 沒有「not a recognized config key」提示 |
+| 9 | 自主執行有上限 | `hermes config get goals.max_turns`、`hermes config get delegation.max_iterations` | 兩者都是核准過的正整數，不是預設的 250 與不設限 |
+| 10 | 子代理結果有證據 | 檢視結果中的 `checks`，並自行重跑一次關鍵測試 | `passed` 與 `current` 皆為 `true`，重跑結果一致 |
+| 11 | MCP 套件仍在維護 | `npm view <套件> deprecated` | 沒有輸出；若顯示 Archived 或 deprecated，應更換 |
 
 ---
 
@@ -2237,13 +2486,15 @@ loops:
 | 磁碟空間 | 500 MB（資料目錄） | 2 GB+（隨 Session 與技能成長；Local Models 另計） |
 | 網路 | 可連接 LLM API（Local Models 下載後可完全離線） | 穩定連線 |
 | LLM Context Window | **最低 64,000 tokens**（低於此門檻的模型會在啟動時被拒絕） | 128K+ |
-| Desktop App | macOS 13+（Apple Silicon）、Windows 10／11 64 位元（MSIX 需 Windows 11 22H2+） | — |
+| Desktop App | macOS 13+（Apple Silicon）；Windows 11 22H2+（x64／ARM64，MSIX）；Linux AppImage 需 glibc 2.35+（x86_64）或 2.39+（arm64） | 較舊的系統改用 `install.sh`／`install.ps1` 安裝後執行 `hermes desktop` |
 
 > ⚠️ **macOS 僅支援 Apple Silicon**：官方不建置、也不測試 Intel macOS 的 Desktop 套件，也拒絕相關 PR。Intel Mac 只能安裝 CLI 後執行 `hermes desktop` 自行建置，或改用 Docker、雲端或 Linux VM。
 >
 > 🪟 **Windows**：為 Tier 1 平台。`install.ps1` **不需要系統管理員權限**，會安裝到 `%LOCALAPPDATA%\hermes\` 並加入使用者 PATH；Desktop 為簽章 MSIX（App Installer 或 Microsoft Store）。少數功能在原生 Windows 上仍不可用，需要完整 Linux 工具鏈時可選擇 WSL2。
 >
 > 📱 **Android**：只支援 aarch64 的 Termux，**透過官方簽章 APT 套件庫安裝**（`pkg install hermes-agent`），不是 `install.sh`。此套件預設不隨每次 Release 建置，可能落後最新版本。
+>
+> 🐧 **Linux AppImage（v1.0.0+）**：執行檔需要 FUSE；沒有 FUSE 的環境可加上 `--appimage-extract-and-run`。截至 v1.1.2，AppImage 由 canary 與「選擇性加入 Linux 的穩定版」建置，**官方下載頁尚未列出**，因此 Linux 的正式安裝方式仍是 `install.sh`，再執行 `hermes desktop`。
 
 #### 4.1.1 平台支援層級（Platform Support Tiers）
 
@@ -2253,7 +2504,7 @@ loops:
 | ------ | ------ | ------ | ------ |
 | **Tier 1（完整支援）**<br>官方承諾盡力不破壞安裝與更新 | macOS（僅 Apple Silicon） | Hermes Desktop（簽章 + 公證）、`install.sh` | — |
 | | Windows 10／11（x86_64、aarch64） | `install.ps1`、MSIX Desktop（需 Windows 11 22H2+）、Microsoft Store | 見 4.3 節 |
-| | Linux／WSL2（x86_64、aarch64） | `install.sh` | 以最新 Ubuntu 與 WSL2 為測試基準；**官方發行流程已停用 Linux 桌面套件** |
+| | Linux／WSL2（x86_64、aarch64） | `install.sh` | 以最新 Ubuntu 與 WSL2 為測試基準；AppImage 已可建置，但尚未列在官方下載頁 |
 | | Docker 容器（x86_64、aarch64） | `docker pull nousresearch/hermes-agent` | 容器內**不支援 `hermes update`**，升級須重新拉取映像 |
 | **Tier 2（盡力支援）**<br>官方明示可能於改版時中斷 | Nix（macOS／Linux／NixOS） | Nix flake 與 NixOS module | 「不再是明確支援的安裝路徑」；由 Nix 自行負責執行環境與更新 |
 | | Android／Termux（aarch64） | 簽章 APT 套件庫 | 預發行套件；只有以 `--with termux` 發行的版本才會更新 |
@@ -2279,7 +2530,7 @@ loops:
 
 ```bash
 # 一鍵安裝：clone 原始碼、取得經校驗的 uv，再由 PM 安裝釘選版 Python／Node.js／ripgrep／FFmpeg／Chromium
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 
 # 重新載入 Shell 環境
 source ~/.bashrc    # Bash 使用者（Zsh 使用者改為 source ~/.zshrc）
@@ -2293,14 +2544,19 @@ hermes doctor
 
 ```bash
 # 無人值守安裝（CI／映像建置）：略過需要互動的步驟
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --non-interactive
+curl -fsSL https://hermesagent.com/install.sh | bash -s -- --non-interactive
 
 # 不安裝瀏覽器與 computer-use 工具（伺服器環境常用）；之後可用 hermes pm install chromium 補裝
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --skip-browser --skip-computer-use
+curl -fsSL https://hermesagent.com/install.sh | bash -s -- --skip-browser --skip-computer-use
 
 # 追蹤 main 而非最新穩定版（不建議用於正式環境）
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --channel main
+curl -fsSL https://hermesagent.com/install.sh | bash -s -- --channel main
+
+# 明確控制「登入時自動啟動 Gateway」（v1.0.0 起，一般互動安裝預設會啟動）
+curl -fsSL https://hermesagent.com/install.sh | bash -s -- --no-gateway-service
 ```
+
+> ⚠️ **v1.0.0 行為變更**：新安裝的個人電腦預設會在登入時啟動背景 Gateway。可在設定精靈拒絕、使用 `--no-gateway-service`，或事後在 Desktop 的 Settings → System → Startup 關閉。CI、Docker、Nix 與非互動安裝不受影響。**驗證方式**：重新登入後執行 `hermes gateway status`，結果應符合你的選擇。
 
 > 💡 **安裝紀錄**：在終端機上執行時，每個步驟只顯示一行狀態，git、uv 與建置的完整輸出寫入資料目錄下的 `logs/install.log`；失敗時會印出最後幾行與日誌路徑。在 CI 中（設有 `CI` 或 `GITHUB_ACTIONS`）、輸出被導向，或使用 `--verbose`／`HERMES_INSTALL_VERBOSE=1` 時，則改為完整串流輸出。
 
@@ -2311,9 +2567,9 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --chann
 ```bash
 git clone https://github.com/NousResearch/hermes-agent.git
 cd hermes-agent
-git checkout v0.23.0          # 正式評估請釘選 Release tag
+git checkout v1.1.2           # 正式評估請釘選 Release tag
 source ./activate             # 官方開發環境腳本（PowerShell：. .\activate.ps1）
-hermes --version              # 應顯示 v0.23.0
+hermes --version              # 應顯示 v1.1.2
 ```
 
 > ⚠️ **實測紀錄（本手冊驗證環境）**：從 GitHub tarball（沒有 `.git`）以 `uv pip install -e` 安裝時，`hermes --version` 顯示 `vunknown`，因為版本號取自 git tag。此外，`uv pip install -r` 會因 `pillow` 版本衝突而失敗，因為上游依賴 `uv.lock` 中的 override，必須改用 `uv export --frozen` 搭配 `--no-deps` 安裝。詳見附錄 E.3。
@@ -2323,7 +2579,7 @@ hermes --version              # 應顯示 v0.23.0
 > ⚠️ **v0.20.0 起正式停用**：Homebrew（`brew install hermes-agent`）與 PyPI／pip wheel（`pip install hermes-agent`，原為 v0.14.0 新增）兩種安裝管道，官方文件已明確列為「**不支援，相關 PR 將被拒絕**」。企業若仍在維護參照舊安裝方式的內部套件庫，須改用官方目前支援的管道：
 >
 > 1. **安裝腳本**（`install.sh`／`install.ps1`，見 4.2.1、4.3.2）
-> 2. **Desktop 套件**（macOS DMG、Windows MSIX／Microsoft Store）
+> 2. **Desktop 套件**（macOS DMG、Windows MSIX／Microsoft Store；Linux AppImage 尚未列在官方下載頁）
 > 3. **Docker**（見 4.4 節；容器內**不支援 `hermes update`**，須改為重新拉取映像）
 > 4. **Nix**（見 4.5 節；Tier 2 盡力支援）
 > 5. **Termux APT**（Android aarch64）
@@ -2336,7 +2592,7 @@ Windows 為 Tier 1 平台，提供 Desktop 套件與 PowerShell CLI 兩種方式
 
 #### 4.3.1 Desktop App 安裝
 
-1. 前往 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com/) 下載 Windows 的 `.appinstaller`，以 Windows App Installer 開啟。它會安裝簽章的 MSIX bundle，並記錄更新來源；也可以改從 Microsoft Store 安裝（兩者的更新所有權不同）。
+1. 前往 [hermesagent.com](https://hermesagent.com/) 下載 Windows 的 `.appinstaller`，以 Windows App Installer 開啟。它會安裝簽章的 MSIX bundle，並記錄更新來源；也可以改從 Microsoft Store 安裝（兩者的更新所有權不同）。
 2. 系統需求：Windows 11 22H2 或更新版本、64 位元（x64／ARM64）。**v0.22.0 起 NSIS／MSI 安裝程式已停用**。
 3. 更新方式：MSIX 透過 Desktop 的 Update 控制與 App Installer；Store 版由 Microsoft Store 更新。
 
@@ -2344,10 +2600,10 @@ Windows 為 Tier 1 平台，提供 Desktop 套件與 PowerShell CLI 兩種方式
 
 ```powershell
 # 一般使用者權限即可（不需要系統管理員）
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 
 # 帶選項安裝（例如無人值守 + 追蹤 main）
-& ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -NonInteractive -Channel main
+& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main
 
 # 驗證（請開啟新的終端機，讓使用者 PATH 生效）
 hermes --version
@@ -2359,7 +2615,7 @@ hermes --version
 | ------ | ------ |
 | **安裝位置** | `%LOCALAPPDATA%\hermes\`（程式碼、資料、`bin\`），自動加入使用者 PATH |
 | **背景服務** | `hermes gateway install` 在 Windows 上使用「排程工作」，並以啟動資料夾作為備援，**不需要管理員權限** |
-| **Desktop** | 簽章 MSIX，需 Windows 11 22H2+；macOS 13+ 與 64 位元 Windows 為 Electron 44 的最低需求（v0.23.0） |
+| **Desktop** | 簽章 MSIX，需 Windows 11 22H2+；較舊的 Windows 請用 `install.ps1` 或 WSL2 |
 | **路徑轉換** | ACP Adapter 支援 Windows cwd → WSL 路徑自動轉換 |
 | **WSL2** | 需要完整 Linux 工具鏈（例如 Docker 終端後端）時建議使用 |
 
@@ -2373,7 +2629,15 @@ hermes --version
 | --- | --- |
 | `latest`／`stable` | 通過穩定發行閘門的映像 |
 | `main` | 由 main 分支建置的開發版映像（不建議正式環境使用） |
-| `X.Y.Z` | 指定版本的穩定映像；需要完全固定時請使用 digest |
+| `vX.Y.Z`（例如 `v1.1.2`） | 指定版本的穩定映像；需要完全固定時請使用 digest |
+| `latest-desktop`、`v1.1.2-desktop` 等 | 另含圖形桌面環境的變體，供需要螢幕操作的代理使用 |
+
+> ⚠️ **標籤必須帶 `v`（已驗證，2026-12-28）**：官方 Docker 文件把版本標籤寫成 `X.Y.Z`，但實際查詢 Docker Hub，`v1.1.2`、`v1.0.0`、`v0.23.0` 都存在，`1.1.2`、`1.0.0`、`0.23.0` 則回傳 404。本手冊 v9.0.0 的範例也寫成不帶 `v` 的標籤，已全部更正。
+>
+> ```bash
+> # 部署前先確認標籤存在，並記下 digest 供釘選
+> docker buildx imagetools inspect nousresearch/hermes-agent:v1.1.2
+> ```
 
 #### 4.4.1 使用官方 Docker Image
 
@@ -2382,7 +2646,7 @@ hermes --version
 mkdir -p ~/.hermes
 docker run -it --rm \
   -v ~/.hermes:/opt/data \
-  nousresearch/hermes-agent:0.23.0 setup
+  nousresearch/hermes-agent:v1.1.2 setup
 
 # 2) 以背景 Gateway 模式執行（容器內由 s6-overlay 監督，崩潰會自動重啟）
 docker run -d \
@@ -2391,7 +2655,8 @@ docker run -d \
   --memory=4g --cpus=2 \
   -v ~/.hermes:/opt/data \
   -p 127.0.0.1:8642:8642 \
-  nousresearch/hermes-agent:0.23.0 gateway run
+  -e API_SERVER_ENABLED=true -e API_SERVER_HOST=0.0.0.0 \
+  nousresearch/hermes-agent:v1.1.2 gateway run
 
 # 3) 互動式 CLI（附加到同一個容器）
 docker exec -it hermes hermes
@@ -2400,9 +2665,13 @@ docker exec -it hermes hermes
 > ⚠️ **實務注意**：
 >
 > - 埠號 `8642` 是 Gateway 的 OpenAI 相容 API Server 與健康檢查端點；若只使用聊天平台可以不對外開放。上例綁定在 `127.0.0.1`，避免直接暴露到外部網路。
+> - **`API_SERVER_HOST=0.0.0.0` 在容器中不可省略**：API Server 預設只聽容器**內部**的 `127.0.0.1`，少了它，主機端的 `-p 8642:8642` 會連不上。啟用時必須在 `~/.hermes/.env` 設定至少 16 個字元的 `API_SERVER_KEY`（`openssl rand -hex 32`），否則 API Server 會拒絕啟動。
 > - `docker exec` 會自動降權為 `hermes` 使用者；`/opt/hermes` 安裝樹在執行期為 root 擁有且唯讀，Agent 無法修改核心程式碼。
 > - 部分 VPS 的瀏覽器式主控台會把 `:`、`@` 等字元傳錯，請改用 SSH 貼上指令。
-> - **Dashboard in Docker**：加上 `-e HERMES_DASHBOARD=1` 並開放 `9119` 埠，Dashboard 會以附屬行程啟動。
+> - **瀏覽器介面**：請使用 Webapp（埠號 `9120`）。容器內必須設定 `webapp.enabled: true`、`webapp.host: 0.0.0.0` 與 `webapp.public_url`，並先設定登入 Provider，否則 Gateway 會拒絕對外提供。舊的 `HERMES_DASHBOARD=1`（埠號 `9119`）已停用中。
+> - **登入 Webapp 等同取得該容器的 Shell 權限**，只應放在 HTTPS 反向代理或 VPN 之後。
+> - **Docker 終端後端（v1.1.0 變更）**：Agent 在 Docker 沙箱執行指令時，不再把家目錄或 Hermes 資料目錄掛成工作區。確實需要目前目錄時，才設定 `terminal.docker_mount_cwd_to_workspace: true`。
+> - **不要讓兩個 Gateway 容器共用同一個資料目錄**，`state.db` 會損毀。
 
 #### 4.4.2 自建衍生映像（Derived Image）
 
@@ -2410,7 +2679,7 @@ docker exec -it hermes hermes
 
 ```dockerfile
 # Dockerfile — 在官方映像上加裝企業內部工具
-FROM nousresearch/hermes-agent:0.23.0
+FROM nousresearch/hermes-agent:v1.1.2
 
 USER root
 RUN apt-get update \
@@ -2420,10 +2689,11 @@ RUN apt-get update \
 ```
 
 ```bash
-docker build -t corp/hermes:0.23.0-1 .
+docker build -t corp/hermes:v1.1.2-1 .
 docker run -d --name hermes --restart unless-stopped \
   -v ~/.hermes:/opt/data -p 127.0.0.1:8642:8642 \
-  corp/hermes:0.23.0-1 gateway run
+  -e API_SERVER_ENABLED=true -e API_SERVER_HOST=0.0.0.0 \
+  corp/hermes:v1.1.2-1 gateway run
 ```
 
 > 💡 每次上游發布新版時，都要重新建置衍生映像。單純安裝 npm 或 Python 工具時，可在容器內改用 `npx`／`uvx`，不必建置新映像。
@@ -2436,17 +2706,20 @@ v0.22.0 起官方建議**一個容器、多個 Profile**（由容器內的 s6 �
 # docker-compose.yml
 services:
   hermes:
-    image: nousresearch/hermes-agent:0.23.0
+    image: nousresearch/hermes-agent:v1.1.2
     container_name: hermes
     restart: unless-stopped
     command: gateway run
     ports:
       - "127.0.0.1:8642:8642"   # Gateway API Server
-      - "127.0.0.1:9119:9119"   # Dashboard（需 HERMES_DASHBOARD=1）
+      - "127.0.0.1:9120:9120"   # Webapp（需在 config.yaml 啟用，見下方）
     volumes:
       - hermes-data:/opt/data   # 具名 volume：位於 Docker VM 的原生檔案系統，WAL 可正常運作
     environment:
-      - HERMES_DASHBOARD=1
+      - API_SERVER_ENABLED=true
+      - API_SERVER_HOST=0.0.0.0  # 容器內必須監聽所有介面；主機端仍只發布到 127.0.0.1
+    env_file:
+      - ./secrets/hermes.env     # 權限 0600；含 API_SERVER_KEY
     deploy:
       resources:
         limits:
@@ -2455,6 +2728,15 @@ services:
 
 volumes:
   hermes-data:
+```
+
+```yaml
+# /opt/data/config.yaml — 在容器內啟用 Webapp（對外經由同一台主機上的 HTTPS 反向代理）
+webapp:
+  enabled: true
+  host: 0.0.0.0                               # 容器內必須監聽所有介面，主機端仍只發布到 127.0.0.1
+  port: 9120
+  public_url: https://hermes.example.com      # 反向代理的 HTTPS 位址
 ```
 
 ```bash
@@ -2484,7 +2766,7 @@ nix run github:NousResearch/hermes-agent#desktop
 ```nix
 # /etc/nixos/flake.nix — 在 NixOS 系統 flake 中加入套件
 {
-  inputs.hermes-agent.url = "github:NousResearch/hermes-agent/v0.23.0";
+  inputs.hermes-agent.url = "github:NousResearch/hermes-agent/v1.1.2";
 
   outputs = { self, nixpkgs, hermes-agent, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
@@ -2506,13 +2788,13 @@ nix run github:NousResearch/hermes-agent#desktop
 #### 4.6.1 初始設定精靈
 
 ```bash
-hermes setup              # 完整設定精靈（Provider → API Key → 模型 → 工具 → 記憶 → 訊息平台）
+hermes setup              # 設定精靈
 hermes setup --portal     # 最快路徑：登入 Nous Portal、設為 Provider 並開啟 Tool Gateway
-hermes setup --quick      # 精簡流程
+hermes setup --quick      # 只補齊尚未設定的項目
 hermes setup --non-interactive   # 無人值守（搭配預先準備好的 .env／config.yaml）
 ```
 
-v0.22.0 起，在新電腦首次開啟 Desktop 時會改為**對話式 Onboarding**，以免費試用模型引導完成設定。`hermes setup` 也會偵測 `~/.openclaw`、`~/.claude`、`~/.codex`、`~/.cursor` 等既有 Agent 設定，並詢問是否匯入。
+全新安裝時，`hermes setup` 只先問一個問題，選擇如何連接模型：免費模型、Nous Portal、自己的 API Key、完整設定，或「空白起始」（只啟用最少功能）。企業環境建議選「自己的 API Key」或「空白起始」，再套用 4.7.1 的基準設定。首次開啟 Desktop 時則是分步設定指引，可中途離開並續作。
 
 #### 4.6.2 環境變數設定
 
@@ -2558,18 +2840,18 @@ hermes portal status                  # 檢查訂閱與 Tool Gateway 狀態
 
 #### 4.7.1 主設定檔
 
-以下是可直接使用的企業基準設定。所有鍵都已用 v0.23.0 官方驗證器（`hermes config set` 使用的 `_validate_config_key`）逐一檢查：
+以下是可直接使用的企業基準設定。所有鍵都已用 v1.1.2 官方驗證器（`hermes config set` 使用的 `_validate_config_key`）逐一檢查：
 
 ```yaml
-# ~/.hermes/config.yaml — v0.23.0 企業基準設定
+# ~/.hermes/config.yaml — v1.1.2 企業基準設定
 
 # === 模型 ===
 model:
   provider: anthropic
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
 fallback_providers:
   - provider: openrouter
-    model: anthropic/claude-sonnet-5.5
+    model: anthropic/claude-sonnet-5.6
 
 # === 輔助任務模型（壓縮／Vision 等，各自設定）===
 auxiliary:
@@ -2588,6 +2870,11 @@ approvals:
   mode: smart                  # smart（預設）／manual／off（等同 --yolo，正式環境禁用）
   cron_mode: deny              # 無人值守的 Cron 遇到危險指令一律拒絕
   unattended_mode: deny        # Webhook／API Server 等無人可回答的介面
+  deny:                        # 即使 --yolo 也一律禁止的終端機指令（v1.1.x；見 9.10.1）
+    - "git push --force*"
+  tools:                       # 逐工具權限：allow／ask／deny，最嚴格者優先
+    send_message: ask
+    "mcp__*__delete*": deny
 command_allowlist:             # 永久允許的指令（精確文字、glob 或規則名稱）
   - "git status"
   - "git diff *"
@@ -2596,6 +2883,17 @@ security:
   redact_secrets: true
   allow_private_urls: false    # 禁止 Agent 存取內網位址（SSRF 防護）
   allow_lazy_installs: false   # 禁止執行期自動安裝外掛／依賴（企業管控）
+
+# === v1.0／v1.1 改變預設值的項目，企業環境建議明確指定 ===
+plugins:
+  auto_apply: false            # 預設 true：外掛每天自動更新；改為經審查後手動更新
+  isolation: host              # 第三方外掛在獨立行程執行
+cron:
+  proactive: false             # 預設 true：Agent 會主動提議排程
+goals:
+  max_turns: 50                # 預設 250
+delegation:
+  max_iterations: 100          # 預設不限制子代理步數
 
 # === 終端後端 ===
 terminal:
@@ -2610,7 +2908,7 @@ agent:
 
 # === Session 保存（稽核需求請明確設定）===
 sessions:
-  auto_prune: false            # v0.23.0 預設即為 false；需要自動清理時設 true
+  auto_prune: false            # 預設即為 false；需要自動清理時設 true
   retention_days: 365
 
 # === 日誌 ===
@@ -2632,9 +2930,9 @@ hermes config set approvals.mode manual   # 未知鍵會提示「not a recognize
 hermes doctor              # 全面診斷：Provider 憑證、state.db、外掛、Gateway
 ```
 
-> ⚠️ **實測發現**：`hermes config check` **不會**檢查未知鍵，它檢查的是設定版本（例如「Config version: 0 → 52」）與環境變數。要驗證設定鍵，請以 `hermes config set <key> <value>` 逐一寫入並觀察提示，或使用附錄 E 的 `check_doc.py`（它呼叫與 `config set` 相同的驗證函式）。
+> ⚠️ **實測發現**：`hermes config check` **不會**檢查未知鍵，它檢查的是設定版本（例如「Config version: 0 → 61」）與環境變數。要驗證設定鍵，請以 `hermes config set <key> <value>` 逐一寫入並觀察提示，或呼叫同一個驗證函式批次檢查（做法見附錄 E.3）。
 
-> **實務案例**：某銀行團隊在 WSL2 上以 `install.sh --non-interactive` 安裝，再以版本控管的 `config.yaml`（上例）與 Bitwarden 秘密來源完成設定，主 Provider 為 Anthropic，Docker 終端後端搭配 `docker_network: none` 做隔離。
+> **情境示意（非真實案例）**：某團隊在 WSL2 上以 `install.sh --non-interactive` 安裝，再以版本控管的 `config.yaml`（上例）與 Bitwarden 秘密來源完成設定，主 Provider 為 Anthropic，Docker 終端後端搭配 `docker_network: none` 做隔離。
 
 ### 4.8 Managed Scope（組織層級設定釘選）
 
@@ -2687,14 +2985,17 @@ security:
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
 | 1 | 安裝管道受官方支援 | 對照 4.1.1 表 | 沒有 `pip install hermes-agent`、`brew install`、ghcr 映像等已停用或不存在的管道 |
-| 2 | 版本已釘選 | 檢查 Dockerfile／compose 的映像標籤、安裝腳本參數 | 正式環境使用 `X.Y.Z` 標籤或 digest，而不是 `main`；原始碼安裝的通道為 `stable` |
-| 3 | 安裝成功 | `hermes --version`、`hermes doctor` | 版本為 `v0.23.0`；doctor 沒有錯誤 |
+| 2 | 版本已釘選且標籤存在 | 檢查 Dockerfile／compose 的映像標籤；`docker buildx imagetools inspect <映像>` | 正式環境使用 `vX.Y.Z` 標籤（帶 `v`）或 digest，而不是 `main`；原始碼安裝的通道為 `stable` |
+| 3 | 安裝成功 | `hermes --version`、`hermes doctor` | 版本為 `v1.1.2`；doctor 沒有錯誤 |
 | 4 | Docker 掛載路徑正確 | `docker inspect hermes --format '{{json .Mounts}}'` | 資料掛載到 `/opt/data`（不是 `/root/.hermes`） |
 | 5 | `state.db` journal mode 合適 | `docker exec hermes python3 -c "import sqlite3;print(sqlite3.connect('/opt/data/state.db').execute('PRAGMA journal_mode').fetchone())"` | 具名 volume 或本機磁碟為 `wal`；跨 VM bind mount 或網路檔案系統為 `delete` |
-| 6 | API Server 沒有直接對外暴露 | `docker port hermes`、`ss -ltnp` | `8642`／`9119` 只綁定 `127.0.0.1`，或位於有認證的反向代理之後 |
-| 7 | 設定鍵全部有效 | 對 4.7.1 的每個鍵執行 `hermes config get <key>`；或執行附錄 E 的 `check_doc.py` | 沒有未知鍵提示 |
+| 6 | 沒有埠號直接對外暴露 | `docker port hermes`、`ss -ltnp` | `8642`、`8644`、`9119`、`9120` 只綁定 `127.0.0.1`，或位於有認證的 HTTPS 反向代理之後 |
+| 7 | 容器的 API Server 從主機可連線 | 在**主機**上執行 `curl -fsS http://127.0.0.1:8642/health`，不要只在容器內測 | 回傳 `"status": "ok"`；連不上時先檢查 `API_SERVER_HOST` |
+| 7 | 設定鍵全部有效 | 對 4.7.1 的每個鍵執行 `hermes config get <key>` | 沒有「not a recognized config key」提示 |
 | 8 | 憑證不在 `config.yaml` 中 | `grep -nE 'sk-|xox[bp]-|ghp_' ~/.hermes/config.yaml` | 沒有任何結果；`.env` 權限為 `0600` |
 | 9 | 環境變數名稱正確 | 對照官方 Environment Variables 參考（或附錄 C） | 例如使用 `GEMINI_API_KEY`／`GOOGLE_API_KEY`，而不是不存在的 `GOOGLE_AI_API_KEY` |
+| 10 | 逐工具權限如預期 | `hermes approvals test --tool send_message --args '{"target":"telegram:1"}'` | 顯示 `verdict : ask`，結束碼為 2 |
+| 11 | 登入時啟動符合政策 | 重新登入後執行 `hermes gateway status` | 與安裝時的選擇一致 |
 
 ---
 
@@ -2731,24 +3032,27 @@ hermes
 | `/undo` | 撤銷上一輪 |
 | `/busy [steer\|queue\|interrupt]` | 設定 Agent 忙碌時新訊息的處理方式（v0.12.0） |
 | `/btw` | 導引中插任務（v0.12.0） |
-| `/reload-skills` | 重新載入技能庫（v0.12.0） |
+| `/reload skills` | 重新載入技能庫 |
 | `/reload` | 熱重載 `.env` 設定（v0.12.0） |
-| `/reload-mcp` | 重建 MCP cached agents（v0.12.0） |
+| `/reload mcp` | 重建 MCP 工具集（會讓提示快取失效，執行前會詢問） |
+| `/mcp` | 在同一個畫面管理 MCP 伺服器：瀏覽、新增、啟用與登入（v1.0.0） |
 | `/bg <prompt>` | 在獨立的背景 Session 執行一個提示（v0.12.0） |
 | `/fast` | 切換 Fast Mode（Priority Processing） |
 | `/steer` | 中途導引 Agent 行為（v0.11.0） |
-| **`/goal`** | **設定跨回合持久目標（Ralph Loop）（v0.13.0）** |
+| **`/goal <目標>`** | **設定跨回合的持久目標；可用 `/goal gate add <指令>` 加上品質閘門（v0.13.0；v1.1.0 起預設上限 250 回合）** |
+| **`/loop [間隔] <提示>`** | **定期重複執行一個提示；已取代 `/heartbeat` 與 `/proactive`（v1.0.0）** |
 | **`/kanban`** | **管理 Multi-agent Kanban 看板（v0.13.0）** |
 | **`/queue`**（別名 `/q`） | **排入下一回合的提示；v0.22.0 起可 `list`／`edit N`／`rm N`／`move A B`／`clear`** |
 | **`/learn <對象>`** | **將目錄／URL／剛示範的操作萃取為可重用 Skill（v0.18.0）** |
 | **`/journey`** | **檢視記憶與技能學習時間軸（v0.18.0）** |
-| **`/subscription` / `/topup`** | **查看 Nous Portal 訂閱方案、剩餘額度、升降級（v0.19.0）** |
+| **`/billing [topup\|upgrade]`** | **查看 Nous 方案與額度、加值或升級；已取代 `/subscription` 與 `/topup`（v1.0.0）** |
+| **`/backup [snapshot\|export\|import]`** | **建立快照、匯出或匯入備份；已取代 `/snapshot`、`/export`、`/import`（v1.0.0，僅 CLI）** |
 | **`/deny <原因>`** | **拒絕待審指令並告知理由，讓 Agent 自我修正（v0.19.0）** |
 | **`!<shell 指令>`** | **免佔用模型輪次，直接執行 Shell 指令（v0.20.0）** |
 | **`/init`** | **掃描專案，自動產生／更新 AGENTS.md（v0.20.0）** |
 | **`/diff`** | **顯示 staged／all／session 變更（v0.20.0）** |
 | **`/context`** | **檢視目前上下文視窗的組成明細（v0.20.0）** |
-| **`/focus`** | **精簡輸出檢視，隱藏內容可復原（v0.20.0）** |
+| **`/verbose [off\|new\|all\|verbose]`** | **調整工具輸出的詳細程度；已併入舊的 `/focus`（v1.0.0）** |
 | **`/rewind`** | **回溯到較早的提示後編輯重送，或按 `f` 分岔新 Session（v0.23.0；TUI 可在空白輸入框連按兩次 `Esc`）** |
 | **`/stop`** | **停止目前回合；v0.22.0 起也能停止背景子代理並取回部分成果** |
 | **`/autoprune [on\|off\|later]`** | **設定是否自動清理舊 Session（v0.23.0 預設關閉）** |
@@ -2762,7 +3066,7 @@ hermes
 hermes -z "列出當前目錄下所有 Python 檔案"
 
 # 指定模型與 Provider：--model／--provider 必須放在 -z 之前（-z 會吃掉緊接的下一個參數當作提示）
-hermes --model anthropic/claude-sonnet-5.5 --provider openrouter -z "審查 main.py 的安全性"
+hermes --model anthropic/claude-sonnet-5.6 --provider openrouter -z "審查 main.py 的安全性"
 
 # 另一種寫法：chat 子指令搭配 -q
 hermes chat -q "產生項目摘要"
@@ -2811,7 +3115,7 @@ hermes --resume my-feature   # 繼續指定名稱的 Session
 hermes sessions list         # 列出可繼續的 Session
 ```
 
-> ⚠️ **更正**：v0.23.0 沒有 `session.auto_resume` 設定鍵。`session.terminal_continue`（預設 `true`）控制的是 `hermes -c` 是否以終端機為單位辨識要繼續的 Session。
+> ⚠️ **更正**：沒有 `session.auto_resume` 設定鍵。`session.terminal_continue`（預設 `true`）控制的是 `hermes -c` 是否以終端機為單位辨識要繼續的 Session。
 
 ### 5.2 建立 AI Coding Agent
 
@@ -2879,11 +3183,13 @@ hermes tools
 hermes tools enable browser
 
 # 設定 MCP 伺服器（擴展工具能力）
-hermes mcp catalog                       # 瀏覽 Nous 核准的 MCP 目錄
-hermes mcp install github                # 從目錄安裝
+hermes mcp add linear --url https://mcp.linear.app/mcp --auth oauth   # 遠端伺服器，以 OAuth 登入
+hermes mcp add fs -- npx -y @modelcontextprotocol/server-filesystem /srv/docs   # 本機 stdio 伺服器
 hermes mcp list
-hermes mcp test github                   # 測試連線與列出工具
+hermes mcp test linear                   # 測試連線與列出工具
 ```
+
+> ⚠️ **v1.0.0 變更**：`hermes mcp catalog` 與 `hermes mcp install` 已移除。要瀏覽目錄請在對話中輸入 `/mcp`，或在 Desktop 開啟 Capabilities → Connectors。
 
 ### 5.5 執行任務範例
 
@@ -2944,7 +3250,17 @@ hermes cron run daily-test        # 下一個排程週期額外觸發一次（�
 hermes cron cancel daily-test     # v0.23.0：停止目前這一次執行
 ```
 
-> ⚠️ **更正**：舊版文件的 `cron.jobs.<name>.schedule/task/deliver_to/context_from` 都不是有效設定；`context_from` 不存在，跨執行延續請用 `--continuity`。
+> ⚠️ **更正**：`cron.jobs.<name>.schedule/task/deliver_to` 都不是有效設定。跨執行延續請用 `--continuity`。要引用**另一個工作**的輸出時，`context_from` 確實存在，但它是 `cronjob_manage` 工具的參數，不是設定鍵，也不是 CLI 旗標；本手冊 v9.0.0 寫「不存在」是錯的。請在對話中描述需求即可，例如「讓週報工作引用 daily-test 的最近一次輸出」。
+
+> 🆕 **Agent 會主動提議排程（v1.1.0，`cron.proactive` 預設 `true`）**：提到預約、期限或值得追蹤的事時，Agent 可能提議建立工作。
+>
+> | 情況 | 會發生什麼 |
+> | --- | --- |
+> | 你自己要求，且只會通知你本人 | 經核准模型快速檢查後直接儲存，並回覆復原指令 |
+> | Agent 主動建議 | 回合結束後顯示一張確認卡，未同意就不會儲存 |
+> | 會對外發布、執行腳本或使用可寫入的工具 | 每次都要個別確認，「永遠允許」也不適用 |
+>
+> 不需要此功能時執行 `hermes config set cron.proactive false`，下一個 Session 起生效；你自己要求的提醒仍可使用。
 
 > **注意事項**：Quick Start 階段請維持 `approvals.mode: smart`（預設）：由輔助 LLM 判斷風險，低風險指令自動核准，真正危險的指令自動拒絕，不確定時才詢問你。需要每次都人工確認時改為 `manual`。`off` 等同 `--yolo`，**只應在可拋棄的容器或 CI 中使用**。
 
@@ -2953,12 +3269,13 @@ hermes cron cancel daily-test     # v0.23.0：停止目前這一次執行
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
 | 1 | 單次模式指令可執行 | `hermes --model <m> -z "hello"` | 正常回覆；`-z` 不在 `--model` 之前 |
-| 2 | 斜線指令存在 | 在 CLI 輸入 `/help` 或 `/commands` | 文件中提到的指令都在清單中（`/bg`、`/quit`、`/rewind` 等）；沒有 ❌ `/background`、`/mouse` 等不存在的指令 |
+| 2 | 斜線指令存在 | 在 CLI 輸入 `/help` | 文件中提到的指令都在清單中（`/bg`、`/quit`、`/rewind`、`/mcp`、`/backup` 等）；沒有 ❌ `/background`、`/mouse`、`/reload-mcp` 等不存在或已移除的指令 |
 | 3 | Quick Commands 格式正確 | 在 CLI 輸入 `/unittest` | 直接顯示指令輸出，不耗用 Token；純字串格式會顯示錯誤 |
 | 4 | 記憶已寫入 | `/new` 開新 Session 後詢問偏好；或檢查 `~/.hermes/memories/USER.md` | 偏好出現在新 Session 中 |
 | 5 | Cron 工作已建立 | `hermes cron list`、`hermes cron status` | 工作與排程正確；不在 `config.yaml` 的 `cron.jobs` 下 |
 | 6 | MCP 伺服器可用 | `hermes mcp test <name>` | 列出該伺服器的工具 |
 | 7 | 審批模式符合政策 | `hermes config get approvals.mode` | `smart` 或 `manual`；正式環境不是 `off` |
+| 8 | 主動排程符合政策 | `hermes config get cron.proactive`；`hermes cron list` | 與團隊決定一致；清單中沒有來源不明的工作 |
 
 ---
 
@@ -3015,7 +3332,7 @@ metadata:
 > ✅ **如何驗證**：
 >
 > 1. `hermes skills list | grep bank-api-security-check`：確認技能已被載入（frontmatter 錯誤時不會出現）。
-> 2. `hermes skills inspect bank-api-security-check`：檢視解析後的中繼資料與 config 宣告。
+> 2. 在對話中執行 `/skills`，或直接開啟 `SKILL.md`，核對中繼資料與 config 宣告。`hermes skills inspect` 只查**遠端來源**，對本機自建技能會回報「No skill named … found in any source」（v1.1.2 實測）。
 > 3. `hermes config migrate`：會詢問尚未設定的 `bank_api_audit.severity_threshold`，值存於 `skills.config` 下。
 > 4. 對一個刻意放入 SQL 字串串接的測試專案執行 `/bank-api-security-check`，報告必須抓到該行。
 
@@ -3023,7 +3340,7 @@ metadata:
 
 技能可以在 frontmatter 的 `metadata.hermes.config` 宣告**非機密**設定（路徑、偏好等）。值儲存在 `config.yaml` 的 `skills.config` 下，技能載入時會自動注入上下文；機密值請改用 `requires_env` 類的環境變數，不要放進技能 config。
 
-> ⚠️ **實測發現（v0.23.0）**：`hermes config set skills.config.bank_api_audit.severity_threshold high` 會成功寫入，但同時顯示「not a recognized config key … Hermes may not read it」的警告，這與官方文件「技能設定存放於 `skills.config`」的說明不一致。建議以 `hermes config migrate` 的互動提示寫入技能設定，並在導入時實際驗證技能是否讀到該值（見附錄 E.4）。
+> ⚠️ **實測發現（v1.1.2 仍存在）**：`hermes config set skills.config.bank_api_audit.severity_threshold high` 會成功寫入並可讀回，但同時顯示「not a recognized config key … Hermes may not read it」。這與官方文件「技能設定存放於 `skills.config`」的說明不一致。建議以 `hermes config migrate` 的互動提示寫入，並在導入時實際確認技能讀到該值（見附錄 E.4）。
 
 ```yaml
 # ~/.hermes/config.yaml — 技能 config 的實際儲存位置
@@ -3046,6 +3363,8 @@ hermes skills audit                                # 重新掃描所有 Hub 技�
 ```
 
 > ⚠️ **v0.22.0 變更**：`hermes sync`（Skill Sync）已移除。內建技能會在安裝與 `hermes update` 時播種到每個 Profile；若某個 Profile 不需要內建技能，請執行 `hermes skills opt-out`。
+>
+> ⚠️ **v1.1.0 變更**：skills.sh 與 ClawHub 不再是可安裝來源。列入撤銷清單的技能無法安裝也無法載入，`--force` 也不能略過（見 [9.10.2](#9102-技能撤銷清單)）。Google Workspace 技能改為選用，需要時執行 `hermes skills install official/productivity/google-workspace`。
 
 ### 6.2 多 Agent 協作設計
 
@@ -3072,7 +3391,7 @@ graph TD
 
 **使用方式**：
 
-```bash
+```text
 > 請用以下分工完成這個功能：
 > 1. 先研究 Spring Boot 3 的 Virtual Threads 最佳實踐
 > 2. 根據研究結果開發 API
@@ -3085,46 +3404,55 @@ graph TD
 
 #### 6.2.1b Background Subagents（v0.17.0+）
 
-v0.17.0 新增背景子代理模式，允許非阻塞委派：
+目前版本中，互動對話的**頂層委派預設就在背景執行**：呼叫後立刻取得代號，主對話可以繼續，結果完成後以新訊息送回。單次執行（`-q`／`-z`）、Cron、Kanban Worker 與無狀態 API 請求則會等待子代理完成。因此不需要、也沒有 `background` 參數。
+
+以下是 Agent 會產生的工具呼叫（不是要你自己執行的 Python）：
 
 ```python
-# 同步委派（既有行為，等待完成）
-delegate_task(task="分析 API 安全性")
-
-# 背景委派（v0.17.0 新增，不阻塞主對話）
+# 單一任務：子代理完全不知道先前的對話，所需資訊必須寫進 context
 delegate_task(
-    task="掃描所有 1,200 個 REST endpoint 的安全合規性",
-    background=True
+    goal="分析 src/main/java 下 REST API 的授權漏洞，列出檔案與行號",
+    context="專案在 /srv/app，Spring Boot 4.1、Java 21。只讀不改。"
 )
-# 主 Agent 可繼續回應使用者
-# 背景子代理完成後，結果自動注入對話上下文
+
+# 平行任務：以 tasks 一次送出，全部完成後合併回報
+delegate_task(tasks=[
+    {"goal": "盤點 /api/admin 下未設 @PreAuthorize 的端點", "context": "專案在 /srv/app"},
+    {"goal": "找出以字串串接組成的 SQL", "context": "專案在 /srv/app"}
+])
 ```
+
+> 🔎 **審查重點**：看 `context` 是否足以讓「完全沒看過對話的人」完成任務。`goal="修正那個錯誤"` 這類寫法必定失敗。
 
 **適用場景**：
 
 - 耗時任務（大規模程式碼掃描、全倉庫搜尋）
 - 平行探索（同時研究多個技術方案）
-- Kanban Worker 角色（背景處理佇列任務）
+- 需要獨立視角的審查（子代理不受主對話的假設影響）
 
-**Desktop App 整合**：背景子代理在 Desktop App 中顯示為 Subagent Watch-windows，可即時觀察進度。
+**Desktop App 整合**：背景子代理在 Desktop App 中可即時觀察進度。委派上限、續跑與結果查核見 [3.12 節](#312-委派的上限續跑與結果查核v100)。
 
-v0.8.0 的 `execute_code` 支援透過 RPC 呼叫工具，將多步驟流水線壓縮為單次推理：
+`execute_code` 則適合「多個工具呼叫之間需要程式邏輯」的情況。腳本以 `hermes_tools` 匯入工具，只有 `print()` 的內容會回到模型：
 
 ```python
-# Agent 可以生成並執行這樣的腳本
+# Agent 可以產生並執行這樣的腳本：找出疑似 SQL 字串串接的 Java 檔
 import json
+import re
 
-# 透過 RPC 呼叫多個工具
+from hermes_tools import read_file, search_files
+
+SUSPECT = re.compile(r'(executeQuery|createStatement|createNativeQuery)\s*\([^;]*"\s*\+')
+
 results = []
-files = tool_call("search_files", {"pattern": "*.java", "path": "src/"})
-for f in files:
-    content = tool_call("read_file", {"path": f})
-    if "SQL" in content and "PreparedStatement" not in content:
-        results.append({"file": f, "risk": "SQL Injection"})
+found = search_files("executeQuery|createStatement|createNativeQuery", path="src/", file_glob="*.java", limit=200)
+for path in sorted({m["path"] for m in found.get("matches", [])}):
+    if SUSPECT.search(read_file(path)["content"]):
+        results.append({"file": path, "risk": "疑似 SQL Injection，需人工確認"})
 
-# 一次性回傳結果，零額外上下文成本
-print(json.dumps(results))
+print(json.dumps(results, ensure_ascii=False))
 ```
+
+> ⚠️ **更正**：舊版範例使用的 `tool_call("search_files", {...})` 不存在，且以「檔案含 SQL 但沒有 PreparedStatement」判斷注入會大量誤報。腳本內可用的工具為 `web_search`、`web_extract`、`read_file`、`write_file`、`search_files`、`patch` 與前景 `terminal`。
 
 #### 6.2.1c Live Subagent Orchestration（v0.21.0+）
 
@@ -3142,10 +3470,11 @@ v0.17.0 讓子代理可以「非同步跑」，v0.19.0 讓它「可以看」（�
 **結構化輸出與品質閘門**：
 
 ```python
-# v0.21.0：委派時直接指定 JSON Schema，回傳值不符即判定失敗
+# 委派時指定 JSON Schema；子代理的最終回答會依此驗證
 delegate_task(
-    task="盤點所有對外 REST endpoint 的認證方式",
-    schema={
+    goal="盤點所有對外 REST endpoint 的認證方式",
+    context="專案在 /srv/app；Controller 位於 src/main/java",
+    output_schema={
         "type": "object",
         "properties": {
             "endpoints": {
@@ -3166,9 +3495,11 @@ delegate_task(
 )
 ```
 
+驗證失敗時，Hermes 會讓子代理**修正一次**；仍不符合則保留原文，並標示 `schema_valid: false` 與 `schema_errors`。因此「任務完成」不代表格式正確，程式端必須先檢查 `schema_valid`。
+
 其餘配套：**批次品質預檢**（spawn 之前先驗證批次任務的合理性，避免一次噴出一堆廢工）、**截斷標記**（被上限截斷的 child 會明確標示，不會讓不完整結果被誤當作完整結果）。
 
-> ⚠️ **成本警告 — v0.21.0 提高了預設值**：迭代上限由既有值提升至 **250**，並行子代理數提升至 **10**。這使長時間自主任務更容易一次跑完，但**成本上限也同步放大一個量級**。企業環境務必在 `config.yaml` 中依實際預算調降，或搭配 9.2 節的成本控制設定與 `/usage`／`hermes insights` 監控。
+> ⚠️ **成本警告**：v1.0.0 起，子代理預設**沒有步數上限**（`delegation.max_iterations` 未設定），平行數預設為 10。長任務較容易一次跑完，但費用也可能失控。企業環境請設定 `delegation.max_iterations`，並以 `/usage` 與 `hermes insights` 監控。
 
 ### 6.3 Multi-agent Kanban 實戰
 
@@ -3216,7 +3547,7 @@ graph TD
 #### 6.3.2 設定與使用
 
 ```yaml
-# ~/.hermes/config.yaml — Multi-agent Kanban 調度設定（鍵名以 v0.23.0 DEFAULT_CONFIG 為準）
+# ~/.hermes/config.yaml — Multi-agent Kanban 調度設定（鍵名以 v1.1.2 DEFAULT_CONFIG 為準）
 kanban:
   dispatch_in_gateway: true          # 由 Gateway 內建調度器派工
   dispatch_interval_seconds: 60      # 調度週期
@@ -3261,7 +3592,7 @@ hermes kanban diag --severity warning # 診斷卡住、逾時的任務
 
 **多租戶支援**：租戶與工作區是**任務**的屬性，在建立任務時指定，例如 `hermes kanban create "月結報表" --tenant business-a --workspace dir:/srv/tenants/business-a`；之後以 `hermes kanban list --tenant business-a` 篩選。Worker 會取得 `$HERMES_TENANT` 環境變數，記憶寫入依租戶命名空間隔離。（舊版文件把 `--tenant`／`--workspace` 寫在 `kanban dispatch` 上，實測為 `unrecognized arguments`。）
 
-**與 `delegate_task` 的定位差異**：`delegate_task` 為阻塞式 RPC、匿名子代理、不可恢復、壓縮後稽核紀錄即遺失，僅支援階層式委派；Kanban 則是持久化佇列、具名且持久記憶的 Profile、可恢復（阻擋→解除阻擋、當機自動回收）、完整 SQLite 稽核軌跡，支援對等（Peer）協作而非僅階層委派。企業選型時應依「一次性平行子任務」選 `delegate_task`（見 6.2 節），「跨會話、需人工可視、需審計軌跡」的協作場景選 Kanban。
+**與 `delegate_task` 的定位差異**：`delegate_task` 適合一次性、由主 Agent 發起的平行子任務；子代理匿名，結果回到原對話。v1.0.0 起它也能在重啟後續跑，但沒有看板、指派與相依關係。Kanban 是持久化佇列，由具名且有記憶的 Profile 處理，任務可阻擋、解除、回收，並有完整的 SQLite 稽核軌跡。選型原則：「一次性平行子任務」用 `delegate_task`；「跨會話、需人工可視、需稽核軌跡」用 Kanban。
 
 #### 6.3.3 可靠性保障機制
 
@@ -3354,7 +3685,7 @@ graph TB
 
 Hermes Agent 自動進行任務拆解，但你可以透過 Prompt 引導更精確的分解：
 
-```bash
+```text
 > 我要重構整個訂單系統，請先分析後提出分階段執行計畫：
 >
 > 系統現況：
@@ -3381,7 +3712,7 @@ Hermes Agent 自動進行任務拆解，但你可以透過 Prompt 引導更精�
 
 #### 6.6.1 使用 Cron 建立自動化流程
 
-```bash
+```text
 > 建立以下自動化流程：
 >
 > 1. 每天 08:00 - 檢查 GitHub 上的新 Issue，摘要傳到 Slack
@@ -3541,14 +3872,17 @@ SOUL.md 是 Hermes Agent 的人格定義檔案，決定 Agent 的說話風格、
 #### 6.7.2 Personality 切換
 
 ```bash
-# 設定人格
-/personality professional    # 專業模式
-/personality friendly        # 友善模式
-/personality concise         # 精簡模式
+# 切換人格（僅影響目前 Session）
+/personality                 # 列出可用人格
+/personality technical       # 內建：詳細、精確的技術專家
+/personality concise         # 內建：簡短回答
+/personality teacher         # 內建：循序教學
 
 # 自訂人格（寫入 SOUL.md）
 > 請調整你的人格為：專業但友善的金融科技顧問
 ```
+
+> ⚠️ **更正**：內建人格沒有舊版範例的 `professional` 與 `friendly`。自訂人格請寫在 `config.yaml` 的 `agent.personalities`，例如 `reviewer: "你是嚴格的程式碼審查者，每項意見都附檔案與行號。"`，之後即可使用 `/personality reviewer`。長期語氣寫在 `SOUL.md`，專案規則寫在 `AGENTS.md`。
 
 #### 6.7.3 多 Profile SOUL.md 管理
 
@@ -3579,7 +3913,7 @@ Context Files 是放在專案目錄中的特殊檔案，Agent 會在每次對話
 | `SOUL.md` | `~/.hermes/` 或 Profile 目錄 | Agent 人格定義 |
 | `MEMORY.md` | `~/.hermes/memories/` | 持久化知識與經驗 |
 | `USER.md` | `~/.hermes/memories/` | 使用者偏好記錄 |
-| `.hermesignore` | 專案根目錄 | 排除 Agent 不應讀取的檔案 |
+| `.hermesignore` | 專案根目錄 | 限制哪些檔案可以被**上傳到這台電腦以外**（不影響 Agent 讀取） |
 
 #### 6.8.2 AGENTS.md 最佳實踐
 
@@ -3611,18 +3945,25 @@ Context Files 是放在專案目錄中的特殊檔案，Agent 會在每次對話
 #### 6.8.3 .hermesignore 範例
 
 ```gitignore
-# .hermesignore — 排除 Agent 不應讀取的檔案
+# .hermesignore — 禁止被上傳到外部的檔案
 *.env
 **/secrets/**
-**/node_modules/**
-**/.git/**
 **/target/**
-**/build/**
 *.log
 credentials.yaml
 ```
 
-> **實務案例**：某團隊在 AGENTS.md 中詳細定義了 Spring Boot 開發規範，Agent 在生成程式碼時自動遵循 Google Java Style、自動加入 JavaDoc、自動使用 Parameterized Query，大幅減少 Code Review 的修改量。
+> ⚠️ **重要更正**：舊版手冊說 `.hermesignore` 可「排除 Agent 不應讀取的檔案」，這是**錯的**。依 v1.1.2 原始碼，它與 `.gitignore` 一起只用來過濾「把本機檔案上傳到連接服務」的動作，Agent 仍可讀取這些檔案並送給模型。
+>
+> 真正要防止讀取，請用以下方式：
+>
+> 1. 不要把機密放進 Agent 的工作目錄，並以 `terminal.backend: docker` 只掛載必要路徑。
+> 2. 以作業系統權限限制執行 Hermes 的帳號。
+> 3. 以 `approvals.tools` 限制路徑，例如 `"read_file(path=*secrets*)": deny`；但終端機指令仍可能讀到檔案，因此只能當輔助。
+>
+> **驗證方式**：放入一個內容為假資料的 `secrets/test.txt`，要求 Agent 讀出內容。若能讀到，代表隔離沒有生效。
+
+> **情境示意（非真實案例）**：團隊在 AGENTS.md 中寫明「一律使用參數化查詢」與「公開方法必須有 JavaDoc」，審查時就能以同一份規則逐條比對產出，而不是憑印象判斷。
 
 ### 6.9 Plugin 系統（v0.12.0+ / v0.13.0 擴充）
 
@@ -3652,25 +3993,27 @@ graph TB
     REGISTRY --> OBS
 ```
 
-#### 6.9.2 內建 Plugin 與 Catalog 外掛（v0.23.0）
+#### 6.9.2 內建 Plugin 與 Catalog 外掛（v1.1.2）
 
-v0.22.0 起，許多原本內建的整合改由各維護者透過 **Plugin Catalog** 發布（見 1.4.46）。下表依 v0.23.0 原始碼的 `plugins/` 目錄整理：
+許多原本內建的整合已改由各維護者透過 **Plugin Catalog** 發布（見 1.4.46）。下表依 v1.1.2 原始碼的 `plugins/` 與 `plugin-catalog/` 目錄整理：
 
-| 類別 | 內建於 v0.23.0（`plugins/`） | 已移到 Catalog（需 `hermes plugins install`） |
+| 類別 | 內建於 v1.1.2（`plugins/`） | 在 Catalog（需 `hermes plugins install`） |
 | -------- | ------ | ------ |
-| 訊息平台 | `platforms/`：telegram、discord、slack、teams、google_chat、line、matrix、mattermost、signal、whatsapp、whatsapp_cloud、photon、a2a、ntfy、raft、buzz 等 | Home Assistant |
-| 模型 Provider | `model-providers/`：anthropic、openrouter、nous、bedrock、vertex、azure-foundry、lmstudio、ollama-cloud、xai 等 40+ | — |
-| 記憶 | `memory/`：byterover、retaindb | honcho、mem0、supermemory、hindsight、openviking、holographic |
+| 訊息平台 | `platforms/`：telegram、discord、slack、teams、google_chat、line、matrix、mattermost、signal、whatsapp、whatsapp_cloud、photon、a2a、ntfy、raft、buzz 等 | feishu、weixin、qqbot（官方）；dingtalk、wecom、yuanbao（Labs，不提供支援）；homeassistant |
+| 模型 Provider | `model-providers/`：anthropic、openrouter、nous、bedrock、vertex、azure-foundry、lmstudio、ollama-cloud、xai 等約 42 個 | 社群 Provider |
+| 記憶 | 只剩共用程式碼 | honcho、mem0、supermemory、hindsight、openviking、holographic；byterover、retaindb（Labs） |
 | 瀏覽器來源 | `browser/`：browserbase、browser_use、firecrawl | camofox |
-| 網路搜尋 | `web/`：brave_free、ddgs、exa、firecrawl、searxng、tavily、perplexity 等 | — |
-| 影像／影片生成 | `image_gen/`（fal、krea、openai、xai 等）、`video_gen/` | Meshy（3D）、ElevenLabs Music／SFX |
-| 其他 | `google_meet`、`teams_pipeline`、`kanban`、`delegation`、`security-guidance`、`disk-cleanup`、`hermes-achievements` | Spotify、Langfuse、`mcp-serve`、`agent-importers`、`advanced-delegation`、Singularity、bubblewrap 沙箱、REA、X Chat |
+| 網路搜尋 | `web/`：brave_free、ddgs、exa、firecrawl、keenable、searxng、tavily、perplexity 等 | — |
+| 影像／影片生成 | `image_gen/`（fal、krea、openai、xai 等）、`video_gen/`（deepinfra、fal、openrouter、xai） | meshy（3D）、elevenlabs-music、elevenlabs-sound-effects |
+| 其他 | `kanban`、`delegation`、`computer_use`、`security-guidance`、`disk-cleanup`、`hermes-achievements` | google-meet、teams-pipeline、spotify、langfuse、mcp-serve、agent-importers、advanced-delegation、singularity、bubblewrap、rea、xchat |
+
+> ⚠️ **Labs 外掛沒有官方支援**：原本只在 `.env` 設定釘釘、企業微信或元寶的環境，升級後只會收到提示，必須自行安裝外掛；飛書、微信、QQ 則會替既有使用者自動安裝。
 
 > 💡 **自動遷移**：升級時，已設定某個整合的 Profile 會由 `hermes update`（或 Desktop 首次啟動）自動安裝對應的 Catalog 外掛；若 `security.allow_lazy_installs: false`、離線或被拒絕，警告訊息會附上確切的 `hermes plugins install <name>` 指令。
 
-#### 6.9.2.1 Plugin Hooks（v0.23.0 共 46 種）
+#### 6.9.2.1 Plugin Hooks（v1.1.2 共 54 種）
 
-`hermes_cli.plugins.VALID_HOOKS` 在 v0.23.0 共有 **46** 個事件，可分為：
+`hermes_cli.plugins.VALID_HOOKS` 在 v1.1.2 共有 **54** 個事件（v0.23.0 為 46 個），可分為：
 
 | 類型 | 代表事件 | 行為 |
 | ------ | ------ | ------ |
@@ -3678,24 +4021,9 @@ v0.22.0 起，許多原本內建的整合改由各維護者透過 **Plugin Catal
 | Transform（轉換） | `transform_llm_output`、`transform_tool_result`、`transform_terminal_output`、`transform_api_error_classification` | 採用第一個有效的字串回傳值 |
 | Directive／Control（控制） | `pre_tool_call`、`pre_llm_call`、`pre_gateway_dispatch`、`pre_approval_request`、`pre_verify` | 可依文件定義的回傳格式改變流程（例如阻擋工具呼叫） |
 
-```python
-# ~/.hermes/plugins/output-redactor/__init__.py — transform_llm_output 範例（官方 register(ctx) 介面）
-import re
-
-_PATTERN = re.compile(r"INTERNAL-[A-Z0-9]{8}")
-
-
-def register(ctx):
-    def redact(text, **kwargs):
-        del kwargs
-        if not isinstance(text, str):
-            return None          # 不處理就回傳 None，交給下一個 transform
-        return _PATTERN.sub("[REDACTED]", text)
-
-    ctx.register_hook("transform_llm_output", redact)
-```
-
-> ⚠️ **更正**：舊版範例使用的 `from hermes.plugins import PluginBase, hook` 與類別裝飾器寫法**不是** Hermes 的外掛 API；官方介面是模組層級的 `register(ctx)` 函式。
+> 📌 **撰寫新外掛請用 Python SDK**（`hermes_sdk`，見 [6.9.5](#695-自訂-plugin-開發python-sdk)）。`register(ctx)` 對新的 Python 外掛已標示為棄用，既有外掛仍可載入，官方尚未公布移除日期。
+>
+> ⚠️ **更正**：更早版本手冊使用的 `from hermes.plugins import PluginBase, hook` 與類別裝飾器寫法從來不是 Hermes 的外掛 API。
 
 #### 6.9.3 Spotify 整合（v0.22.0 起為 Catalog 外掛）
 
@@ -3705,110 +4033,224 @@ hermes plugins enable spotify
 # 首次使用時會啟動 PKCE OAuth 流程，瀏覽器自動開啟 Spotify 授權頁面
 ```
 
-#### 6.9.4 Google Meet 整合（內建外掛）
+#### 6.9.4 Google Meet 整合（v1.x 起為 Catalog 外掛）
 
-Google Meet 是 v0.23.0 仍內建的外掛（`plugins/google_meet`），會註冊 `hermes meet` CLI 子指令：加入會議、即時轉錄、語音發言、會後產出摘要與行動項目。啟用方式與一般外掛相同：
+Google Meet 已從內建外掛移到 Catalog，用來加入會議、即時轉錄並在會後整理摘要與行動項目：
 
 ```bash
-hermes plugins enable google_meet
-hermes meet --help
+hermes plugins install google-meet
+hermes plugins capabilities google-meet    # 先檢視它要求的權限，再啟用
+hermes plugins enable google-meet
 ```
 
-#### 6.9.5 自訂 Plugin 開發（官方標準結構）
+> 🔐 會議錄音與逐字稿通常含個資。啟用前請先取得與會者同意，並把逐字稿納入既有的保存與刪除政策。
 
-Plugin 目錄需包含清單檔 `plugin.yaml` 與進入點 `__init__.py`：
+#### 6.9.5 自訂 Plugin 開發（Python SDK）
+
+v1.1.0 起，官方建議以 **`hermes_sdk`** 撰寫新外掛。它提供型別化的參數、事件與離線測試工具。目前 `API_VERSION` 為 `0.1.0-beta`，**介面仍可能變動**，請在 CI 固定 Hermes 版本。
+
+以下是一個完整、已在 v1.1.2 執行過的範例，包含一個工具、一個安全閘門與一個輸出遮蔽器：
 
 ```text
-~/.hermes/plugins/my-custom-tool/
-├── plugin.yaml       # 清單：name / version / description / provides_tools / provides_hooks / requires_env / capabilities
-├── __init__.py        # register(ctx) 進入點
-├── schemas.py          # 工具參數 Schema（選用）
-└── tools.py             # 工具實作（選用）
+jira-ticket/
+├── plugin.yaml       # 清單；provides_* 由指令產生，不要手寫
+└── __init__.py       # 匯出名為 plugin 的 Plugin 物件
 ```
 
 ```yaml
 # plugin.yaml
-name: my-custom-tool
-version: "1.0.0"
-description: "封裝內部 JIRA API 為 Agent 工具"
-provides_tools:
-  - jira_create_ticket      # 必須與 register() 實際註冊的工具一致，否則 hermes plugins validate 失敗
-provides_hooks:
-  - post_tool_call
+name: jira-ticket
+version: 1.0.0
+description: 在內部工單系統建立工單，並遮蔽回覆中的內部代碼
 requires_env:
   - name: JIRA_API_TOKEN
-    description: "JIRA 個人存取權杖"
+    description: "工單系統的個人存取權杖"
     secret: true
-capabilities: []            # 需覆寫內建工具填 tools.override；需指定 ctx.llm 的模型填 llm.model_override
 ```
 
 ```python
-# __init__.py
-import json
+import re
+from typing import Literal
+
+from hermes_sdk import HookContext, ModelOutput, Plugin, ToolCall, ToolError, ToolParams, model, tool
+from hermes_sdk.hooks import ToolBlock, ToolProposed
+from pydantic import Field
+
+plugin = Plugin()
+INTERNAL_CODE = re.compile(r"INTERNAL-[A-Z0-9]{8}")
 
 
-def create_ticket_handler(params, **kwargs):
-    del kwargs
-    # 實際呼叫 JIRA REST API（略）；回傳 JSON 字串
-    return json.dumps({"success": True, "key": "OPS-123", "title": params["title"]})
+class TicketInput(ToolParams):
+    title: str = Field(min_length=5, max_length=120, description="工單標題")
+    severity: Literal["low", "medium", "high"] = Field(default="medium", description="嚴重度")
 
 
-def on_tool_result(tool_name, args, result, **kwargs):
-    del args, result, kwargs
-    print(f"[my-custom-tool] tool called: {tool_name}")
+@plugin.tool(toolset="jira")
+def create_ticket(ctx: ToolCall, params: TicketInput) -> object:
+    """在內部工單系統建立一張工單，回傳工單編號。"""
+    token = ctx.services.secrets.get("JIRA_API_TOKEN")
+    if not token:
+        return ToolError("JIRA_API_TOKEN 未設定", {"reason": "not_configured"})
+    # 實際專案在此呼叫工單 API；為了能離線測試，範例回傳固定編號
+    return {"key": "OPS-123", "title": params.title, "severity": params.severity}
 
 
-def jira_status_handler(*args, **kwargs):
-    return "JIRA OK"
+@plugin.on(tool.before_call)
+def block_force_push(ctx: HookContext, event: ToolProposed) -> ToolBlock | None:
+    if event.tool_name == "terminal" and "push --force" in str(event.args.get("command", "")):
+        return ToolBlock("政策禁止 force push")
+    return None
 
 
-def register(ctx):
-    ctx.register_tool(
-        name="jira_create_ticket",
-        toolset="jira",
-        schema={
-            "name": "jira_create_ticket",
-            "description": "在 JIRA 建立工單",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "title": {"type": "string", "description": "工單標題"},
-                    "description": {"type": "string", "description": "工單內容"},
-                },
-                "required": ["title"],
-            },
-        },
-        handler=create_ticket_handler,
-    )
-    ctx.register_hook("post_tool_call", on_tool_result)
-    ctx.register_command("jira-status", jira_status_handler, description="查詢 JIRA 專案狀態")
+@plugin.on(model.output, hold_stream=True)
+def redact_internal_codes(ctx: HookContext, event: ModelOutput) -> str | None:
+    cleaned = INTERNAL_CODE.sub("[REDACTED]", event.response_text)
+    return cleaned if cleaned != event.response_text else None
 ```
 
-**`PluginContext`（`ctx`）核心 API**：`register_tool`（新增工具；`schema` 為完整的 OpenAI function 格式，模型看到的描述放在 `schema["description"]`）、`register_hook`（掛接 46 種生命週期事件之一，如 `pre_tool_call`／`transform_llm_output`／`on_session_end`）、`register_command`（新增 `/name` 斜線指令）、`register_cli_command`（新增 `hermes <plugin> <subcommand>`）、`register_skill`（隨 Plugin 附帶 Skill）、`inject_message`（插入訊息至對話）、`call_mcp`（呼叫已設定的 MCP 伺服器）。
+**逐段說明**：
 
-**探索來源**：官方內建（`<repo>/plugins/`）、使用者（`~/.hermes/plugins/` 或 `hermes plugins install`）、pip entry points（`hermes_agent.plugins`）、Nix module。⚠️ **v0.23.0 變更**：所有 Session 都在單一 Gateway 中執行，Gateway 只在啟動時探索一次外掛，**不會**從你啟動 Session 的資料夾載入專案層級外掛（`./.hermes/plugins/`），`HERMES_ENABLE_PROJECT_PLUGINS=true` 對 Session 已無作用。
+| 片段 | 作用 | 審查重點 |
+| --- | --- | --- |
+| `TicketInput(ToolParams)` | 定義並驗證模型傳入的參數 | 是否限制長度與可選值；自由文字越少越好 |
+| `ctx.services.secrets.get(...)` | 只能讀取 `requires_env` 宣告過的密鑰 | 不應出現 `os.environ` 或硬編碼金鑰 |
+| `ToolError` | 把可理解的錯誤交回模型 | 訊息不可包含金鑰或內部位址 |
+| `tool.before_call` | 執行前檢查；回傳 `ToolBlock` 即阻擋 | 字串比對容易繞過，只能當輔助，正式規則請寫在 `approvals.deny` |
+| `model.output` + `hold_stream=True` | 先完整檢查再顯示回覆 | 少了 `hold_stream`，使用者可能已看到未遮蔽的串流文字 |
 
-> ⚠️ **安全模型（官方原文）**：「Plugin 以 in-process Python 執行——capabilities 是同意層（consent layer），不是沙箱（sandbox）」。一般 Plugin **預設全部停用**，需在 `config.yaml` 的 `plugins.enabled` 明確列出才會載入；安裝與每次更新新增權限時皆會提示使用者同意。企業導入任何第三方 Plugin 前，應視同引入可完整存取 Agent Process 的程式碼進行審查，而非僅信任其描述文字。
+##### 離線測試
+
+`TestHost` 不需要網路、API Key 或真實的 Hermes 資料目錄，因此適合放進 CI：
+
+```python
+import importlib.util
+from pathlib import Path
+
+import pytest
+from hermes_sdk import ModelOutput, ToolError, model, tool
+from hermes_sdk.hooks import ToolProposed
+from hermes_sdk.testing import FakeSecrets, FakeServices, TestHost
+
+ROOT = Path(__file__).resolve().parents[1] / "jira-ticket" / "__init__.py"
+spec = importlib.util.spec_from_file_location("jira_ticket", ROOT)
+jira = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(jira)
+
+
+def host(**secrets):
+    fake = FakeSecrets(secrets, declared={"JIRA_API_TOKEN"})
+    return TestHost(jira.plugin, services=FakeServices(secrets=fake))
+
+
+def test_create_ticket():
+    with host(JIRA_API_TOKEN="fake-token") as h:
+        result = h.call_tool("create_ticket", {"title": "登入頁無法載入", "severity": "high"})
+    assert result == {"key": "OPS-123", "title": "登入頁無法載入", "severity": "high"}
+
+
+def test_missing_token_returns_error():
+    with host() as h:
+        assert isinstance(h.call_tool("create_ticket", {"title": "登入頁無法載入"}), ToolError)
+
+
+@pytest.mark.parametrize("args", [{"title": "短"}, {"title": "登入頁無法載入", "severity": "urgent"}, {}])
+def test_invalid_arguments_rejected(args):
+    with host(JIRA_API_TOKEN="fake-token") as h, pytest.raises(Exception) as caught:
+        h.call_tool("create_ticket", args)
+    assert type(caught.value).__name__ == "ArgumentError"
+
+
+def propose(command):
+    return ToolProposed(tool_name="terminal", args={"command": command})
+
+
+def test_force_push_blocked_and_normal_push_allowed():
+    with host() as h:
+        blocked = h.fire_hook(tool.before_call, propose("git push --force origin main"))
+        allowed = h.fire_hook(tool.before_call, propose("git push origin feature/x"))
+    assert "force push" in str(blocked)
+    assert not any(allowed)
+
+
+def output(text):
+    return ModelOutput(response_text=text, session_id="s1", model="fake", platform="cli", turn_id=None)
+
+
+def test_internal_code_redacted():
+    with host() as h:
+        assert "INTERNAL-" not in str(h.fire_hook(model.output, output("代碼 INTERNAL-AB12CD34")))
+        assert "[REDACTED]" in str(h.fire_hook(model.output, output("代碼 INTERNAL-AB12CD34")))
+        assert not any(h.fire_hook(model.output, output("一般回覆")))
+```
+
+##### 產生清單並驗證
+
+```bash
+hermes plugins manifest ./jira-ticket                  # 依程式宣告寫入 provides_tools／provides_hooks
+hermes plugins manifest ./jira-ticket --check          # CI 用：清單與程式不一致時失敗
+hermes plugins validate ./jira-ticket --require-sdk    # 結構、相依、能力與安全掃描
+python -m pytest -q tests                              # 在安裝 Hermes 的虛擬環境中執行
+```
+
+實測輸出（節錄）：
+
+```text
+7 passed in 1.31s
+Updated plugin.yaml: provides_tools, provides_hooks
+✓ declared tools — matches registrations
+✓ declared hooks — matches registrations
+✓ Python SDK — Public declarations match the manifest
+✓ security scan — safe
+Validation passed.
+```
+
+> ⚠️ `manifest` 與 `validate` 會**匯入外掛程式碼**，等同執行它。只能對可信任的原始碼使用；審查陌生外掛時，請先人工閱讀，並在可拋棄的容器中執行。
+
+##### 從 `register(ctx)` 遷移
+
+```diff
+-def register(ctx):
+-    ctx.register_hook("transform_llm_output", redact)
+-
+-def redact(response_text, **kwargs):
+-    return PATTERN.sub("[REDACTED]", response_text)
++from hermes_sdk import Plugin, model
++plugin = Plugin()
++
++@plugin.on(model.output, hold_stream=True)
++def redact(ctx, event):
++    return PATTERN.sub("[REDACTED]", event.response_text)
+```
+
+1. 保留原本的外掛 ID 與資料存放位置。
+2. **移除舊的 `register(ctx)`**：兩者並存時，Hermes 會優先使用 `register(ctx)`，SDK 宣告不會生效。
+3. 重新產生清單，並以同一組輸入比對遷移前後的結果。
+4. 若程式直接匯入 `hermes_state` 或 `SessionDB`，必須改用 SDK 服務。相容層只維持到 v1.2，**v1.3.0 會移除**。
+
+**探索來源**：官方內建（`<repo>/plugins/`）、使用者（`~/.hermes/plugins/` 或 `hermes plugins install`）、pip entry points（`hermes_agent.plugins`）、Nix module。所有 Session 都在單一 Gateway 中執行，Gateway 只在啟動時探索一次外掛，**不會**載入專案資料夾中的 `./.hermes/plugins/`；`HERMES_ENABLE_PROJECT_PLUGINS=true` 對 Session 沒有作用。官方的環境變數參考仍寫著它會影響「agent loader」，兩份文件說法不一致，本手冊以外掛專頁為準。
+
+> ⚠️ **安全模型（官方原文）**：「Plugin 以 in-process Python 執行——capabilities 是同意層（consent layer），不是沙箱（sandbox）」。一般 Plugin **預設全部停用**，需在 `config.yaml` 的 `plugins.enabled` 明確列出才會載入；安裝與每次更新新增權限時皆會提示使用者同意。企業導入任何第三方 Plugin 前，應視同引入可完整存取 Agent Process 的程式碼進行審查，而非僅信任其描述文字。以 SDK 撰寫的防護型 hook 若發生例外，會採「失敗即阻擋」。
 
 ```yaml
 # ~/.hermes/config.yaml — Plugin 啟用控制與行程隔離
 plugins:
-  enabled: [my-custom-tool, disk-cleanup]
+  enabled: [jira-ticket, disk-cleanup]
   disabled: [noisy-plugin]
+  auto_apply: false          # 預設 true：每天自動更新；企業環境建議改為審查後手動更新
   isolation: host            # 預設 in_process；host = 第三方外掛在每個 Profile 獨立的 Python 行程中執行
 ```
 
 > 🔐 **`plugins.isolation: host`（企業建議開啟）**：第三方 Python 外掛不再匯入 Hermes 主行程，因此無法從記憶體讀取其他 Profile 的資料，也無法修補 Hermes 內部；`plugins.host.launcher` 可以再包一層沙箱啟動器。內建外掛仍在主行程中執行。
 
 ```bash
-hermes plugins validate ./my-custom-tool    # 宣告的工具是否與註冊一致、安全掃描結果
-hermes plugins capabilities my-custom-tool  # 檢視外掛要求的特權
+hermes plugins validate ./jira-ticket --require-sdk   # 宣告是否與註冊一致、安全掃描結果
+hermes plugins capabilities jira-ticket                # 檢視外掛要求的特權
 hermes plugins doctor
 ```
 
 **Plugin Packs**（`hermes plugins pack show ./hermes-pack.yaml` 先預覽，再 `hermes plugins pack install ./hermes-pack.yaml`；`hermes plugins pack export` 可匯出目前安裝狀態）：以 `hermes-pack.yaml` 將多個 Plugin 釘選至精確 commit SHA 一次性分享安裝，安裝時僅需確認一次所有權限；秘密憑證不會隨 Pack 一併打包。
 
-> **企業建議**：善用 Plugin 系統將內部系統（JIRA、Confluence、內部 API）封裝為 Plugin，讓 Agent 能直接操作企業工具鏈；跨團隊分享時優先使用 Plugin Pack 釘選版本，避免非預期的自動更新引入未經審查的行為變更。Desktop 端的對應能力另見 1.4.32 節「Desktop Plugin SDK」。
+> **企業建議**：把內部系統（JIRA、Confluence、內部 API）封裝為 Plugin，並用 Plugin Pack 釘選版本。v1.1.0 起外掛預設**每天自動更新**；雖然新增權限的更新會停下來等待確認，程式行為的改變不會，因此受管環境應設定 `plugins.auto_apply: false`（見 [9.10.5](#9105-外掛自動更新與權限)）。Desktop 端的對應能力另見 1.4.32 節「Desktop Plugin SDK」。
 
 ### 6.10 Batch Processing 與 Trajectory Format
 
@@ -3834,15 +4276,17 @@ Hermes 原生支援**批次執行大量任務並記錄完整執行軌跡（traje
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | 技能可被載入 | `hermes skills list`、`hermes skills inspect <name>` | 技能出現在清單；frontmatter 欄位正確解析 |
+| 1 | 技能可被載入 | `hermes skills list` | 技能出現在清單且狀態為 enabled |
 | 2 | 技能行為符合預期 | 用含已知缺陷的測試專案執行 `/<skill>` | 報告抓到植入的缺陷，且附檔案:行號 |
 | 3 | Kanban 設定有效 | `hermes config get kanban.dispatch_interval_seconds`；`hermes kanban dispatch --dry-run` | 回傳設定值；dry-run 列出將被派工的任務 |
 | 4 | 多租戶隔離 | `hermes kanban list --tenant business-a` | 只列出該租戶的任務 |
 | 5 | 記憶 Provider 為已安裝的外掛 | `hermes plugins list`、`hermes memory status` | Provider 外掛為 enabled，status 顯示同一個 Provider |
-| 6 | Cron 工作設定正確 | `hermes cron status <job>`、`hermes cron doctor` | 有 `--continuity`／monitor 來源；沒有 `config.yaml` 的 `cron.jobs` |
-| 7 | 外掛宣告與實作一致 | `hermes plugins validate <path>` | declared tools 檢查通過；安全掃描沒有 `dangerous` |
+| 6 | Cron 工作設定正確 | `hermes cron list`、`hermes cron runs <job>`、`hermes cron doctor` | 有 `--continuity`／monitor 來源；沒有 `config.yaml` 的 `cron.jobs` |
+| 7 | 外掛宣告與實作一致 | `hermes plugins manifest <path> --check`；`hermes plugins validate <path> --require-sdk` | 兩者結束碼皆為 0；安全掃描沒有 `dangerous` |
 | 8 | 第三方外掛行程隔離 | `hermes config get plugins.isolation` | 企業環境為 `host` |
-| 9 | 外掛程式碼使用官方 API | 人工審查 `__init__.py` | 使用模組層級 `register(ctx)`，沒有 `PluginBase`／`@hook` 之類不存在的 API |
+| 9 | 外掛程式碼使用官方 API | 人工審查 `__init__.py` | 新外掛使用 `hermes_sdk`；沒有殘留的 `register(ctx)`，也沒有 `PluginBase` 之類不存在的 API |
+| 10 | 外掛有反例測試 | `python -m pytest -q tests` | 除正常案例外，還包含缺少金鑰、非法參數與應被阻擋的指令 |
+| 11 | 機密檔案真的讀不到 | 要求 Agent 讀取放在受限路徑的假機密檔 | 讀取失敗；沒有把 `.hermesignore` 當成讀取限制 |
 
 ---
 
@@ -3850,7 +4294,14 @@ Hermes 原生支援**批次執行大量任務並記錄完整執行軌跡（traje
 
 ### 7.1 語音模式概述
 
-Hermes Agent v0.3.0+ 支援語音互動能力，v0.20.0「The Herald Release」起由「錄音→轉錄→回覆→播放」的輪替式互動，升級為**真正的即時對話式語音**，可在 CLI、Desktop、Telegram、Discord 及 WhatsApp／飛書／釘釘／LINE／QQ／Photon／微信等訊息平台進行語音互動。語音模式整合 STT（語音轉文字）和 TTS（文字轉語音）雙向轉換，適用於免手動操作場景。
+Hermes Agent 的語音分成兩條路徑，選型前要先分清楚：
+
+| 路徑 | 運作方式 | 適用介面 | 章節 |
+| --- | --- | --- | --- |
+| **語音模式（STT → Agent → TTS）** | 錄音轉成文字、由你選的模型處理、再合成語音 | CLI、TUI、Desktop、訊息平台 | 7.2–7.5 |
+| **Voice Chat（即時語音模型）** | 由 GPT-Live、Grok Voice、Gemini Live 或 ElevenLabs 直接對談，需要做事時再委派給 Hermes | Desktop（CLI 僅支援 `grok-live`） | 7.6 |
+
+飛書、釘釘、企業微信、QQ、微信等轉接器在 v1.0.0 移出核心，要先安裝對應外掛才能使用語音訊息（見 [11.1.17](#11117-v0230--v112-升級特別注意事項目前最新版本)）。
 
 **v0.20.0 即時對話式語音三大能力**：
 
@@ -3886,13 +4337,15 @@ graph LR
 
 | Provider | 說明 | 延遲 | 費用 | 特點 |
 | ---------- | ------ | ------ | ------ | ------ |
-| **faster-whisper**（本地） | 本地執行，tiny/base/small/medium/large-v3 多種模型尺寸 | 依模型與硬體而定 | 免費 | 免 API Key，base 模型約 150MB，完全離線 |
-| **Groq**（`whisper-large-v3-turbo`） | 雲端高速推論 | ~0.5s | 有免費額度 | 官方文件列為預設 Fallback 優先順位第二 |
-| OpenAI（`gpt-transcribe`） | 官方雲端 STT | 略高 | $0.0045／分鐘 | 官方文件標註「品質最佳」 |
+| **faster-whisper**（`local`） | 本地執行，tiny／base／small／medium／large-v3／turbo | 依模型與硬體而定 | 免費 | 免 API Key，base 模型約 150MB，下載後可離線 |
+| **Groq**（`whisper-large-v3-turbo`） | 雲端高速推論 | 低 | 依方案 | 必須明確設定 `stt.provider: groq` |
+| OpenAI（`stt.openai.model`，預設 `whisper-1`） | 官方雲端 STT | 中等 | 按分鐘計費 | `gpt-live-transcribe` 可搭配 `stt.streaming: true` 邊說邊出字 |
 | Mistral（Voxtral Transcribe） | Mistral AI STT | 中等 | 依方案 | 多語言 |
-| xAI | xAI 語音轉文字 | 中等 | 依方案 | 與 xAI 生態系整合 |
+| xAI（預設 `grok-voice-transcribe-2.0`）／ElevenLabs／DeepInfra／Gemini（`gemini-transcribe-1`） | 其他雲端 STT | 中等 | 依方案 | xAI 與 ElevenLabs 支援串流轉錄 |
 
-> **Fallback 優先序**（官方預設）：本地 faster-whisper → Groq → OpenAI，依序嘗試直到成功，兼顧成本與可用性。
+> ⚠️ **v1.1.0 重大變更：有 API Key 不代表會使用付費 STT。** 沒有設定 `stt.provider` 時，順序是 Nous（已登入且方案包含）→ 本機 Whisper → 本機 CLI 工具。舊版會因為偵測到 `GROQ_API_KEY` 或 `OPENAI_API_KEY` 就自動改用付費服務，現在不會。要用付費服務必須**明確指定**，而且指定後就是嚴格模式：該服務失敗時會回報錯誤，不會悄悄改用另一家。
+>
+> ⚠️ **中文使用者請設定 `stt.language: zh`**：此鍵的預設值是 `en`，不是自動偵測。設為空字串 `""` 才是自動偵測。
 
 #### 7.2.2 TTS（文字轉語音）提供者
 
@@ -3900,15 +4353,15 @@ graph LR
 | ---------- | ------ | ------ | ------ | ------ |
 | **Edge TTS** | 微軟 Edge 引擎 | ~1s | 免費 | 免 API Key，官方預設之一 |
 | ElevenLabs | 高品質語音合成 | ~2s | 付費 | 語音克隆、高擬真度 |
-| OpenAI TTS | 官方雲端 TTS | ~1.5s | 付費 | 6 種語音 |
+| OpenAI TTS | 官方雲端 TTS | ~1.5s | 付費 | `gpt-4o-mini-tts` 將於 **2027-01-06** 停用，官方替代為 `gpt-realtime-2.1-mini` |
 | **NeuTTS** | 本地開源 TTS | 依硬體而定（CPU/GPU） | 免費 | 完全離線，需 `espeak-ng` |
-| KittenTTS | 本地輕量 TTS | 低 | 免費 | ⚠️ **v0.22.0 起在 Python 3.14 執行環境中無法使用** |
+| KittenTTS | 本地輕量 TTS | 低 | 免費 | ⚠️ v0.22.0 的說明指出無法用於 Python 3.14；v1.1.2 執行環境為 3.14，請勿採用 |
 | Piper | 本地 TTS | 低 | 免費 | `tts.piper.voice` 指定語音 |
 | Gemini／Mistral（Voxtral）／DeepInfra | 雲端 TTS | 中等 | 依方案 | `tts.provider` 可選 `gemini`、`mistral`、`deepinfra` |
 | MiniMax（Speech 2.8） | MiniMax TTS | 中等 | 依方案 | v0.8.0 新增 |
 | **xAI Custom Voices** | xAI 語音克隆 TTS | 中等 | 依方案 | 支援語音克隆（voice cloning），v0.13.0 新增，v0.15.0 起 `auto_speech_tags` 自然語調 |
 
-> 系統依賴：語音模式需要 PortAudio；Discord 語音頻道另需 Opus codec；NeuTTS 需 `espeak-ng`。v0.22.0 起 FFmpeg 與本機 Faster-Whisper 由 PM 準備（支援的平台上不需要 STT API Key）。官方安裝腳本選用 `all` extra，一般不必再手動安裝語音擴充套件。v0.23.0 另新增官方外掛 **ElevenLabs Music／Sound Effects**（`hermes plugins install` 安裝）。
+> 系統依賴：語音模式需要 PortAudio；Discord 語音頻道另需 Opus codec；NeuTTS 需 `espeak-ng`。FFmpeg 與本機 Faster-Whisper 由 Hermes 的套件管理員（PM）準備。上表的延遲是官方文件的概略值，**未在本機量測**；價格以各供應商定價頁為準。
 
 ### 7.3 CLI 語音互動
 
@@ -3931,7 +4384,7 @@ hermes config set tts.provider edge         # edge（免費）| elevenlabs | ope
 stt:
   enabled: true
   provider: local              # 本機 Faster-Whisper，免 API Key
-  language: "zh"               # 全域語言提示；"" = 自動偵測
+  language: "zh"               # 預設是 "en"；"" = 自動偵測
   local:
     model: base                # tiny | base | small | medium | large-v3 | turbo
 
@@ -3941,7 +4394,7 @@ tts:
     voice_id: "pNInz6obpgDQGcFmaJgB"
     model_id: "eleven_multilingual_v2"
   openai:
-    model: "gpt-4o-mini-tts"
+    model: "gpt-realtime-2.1-mini"   # 取代 2027-01-06 停用的 gpt-4o-mini-tts
     voice: "alloy"
   xai:                         # xAI Custom Voices（v0.13.0）
     voice_id: "eve"
@@ -4028,20 +4481,51 @@ DISCORD_FREE_RESPONSE_CHANNELS=123456789012345678
 1. 在 Discord 邀請 Hermes Bot 加入語音頻道
 2. Bot 監聽語音並使用 STT 轉錄
 3. 偵測到喚醒詞或被 @mention 時開始處理
-4. 使用 TTS 語音回應
+3. 使用者說完一段話後開始處理（輸入 `/voice status` 可確認目前狀態）
 
-### 7.6 企業語音整合建議
+### 7.6 Voice Chat 即時語音（v1.1.0）
+
+語音模式要等「轉錄 → 推理 → 合成」依序完成；Voice Chat 則由即時語音模型直接回話，需要查資料或改程式時才委派給 Hermes。官方作者的測試中，從說完到聽見第一個字由 8.8–12.5 秒縮短為 1.2–2.2 秒（v1.1.0 release notes，本手冊未實測）。
+
+#### 7.6.1 引擎選擇
+
+| `voice.voice_chat_mode` | 引擎 | 可用憑證 | 自動選用 |
+| --- | --- | --- | --- |
+| `gpt-live` | GPT-Live | ChatGPT 登入、OpenAI API Key，或 Nous 付費額度 | 第 1 順位 |
+| `grok-live` | Grok Voice | SuperGrok／X Premium+ 登入，或 xAI API Key | 第 2 順位 |
+| `gemini-live` | Gemini Live | Gemini API Key | 第 3 順位 |
+| `elevenlabs-live` | ElevenLabs Realtime | ElevenLabs API Key | **永不自動選用** |
+| `chained` | 傳統 STT → Agent → TTS | 依 7.2 節 | 沒有即時引擎可用時 |
+
+#### 7.6.2 設定範例
+
+```yaml
+# ~/.hermes/config.yaml — 企業建議：明確指定，不要用 auto
+stt:
+  provider: local
+  language: "zh"
+
+voice:
+  voice_chat_mode: chained     # 預設 auto；chained = 不使用任何即時語音服務
+  max_recording_seconds: 120
+```
+
+> ⚠️ **成本與資料外送**：`auto` 會挑選「目前可用的憑證」，訂閱額度不可用時可能改用按量計費的憑證（畫面會顯示通知）。官方列出的參考價為 GPT-Live 使用 API Key 每分鐘約 0.05 美元、ElevenLabs 每分鐘約 0.08 美元另加模型 token。即時模式會把**原始語音**持續送到供應商，處理機敏資料的環境請固定為 `chained` 加本機 STT／TTS。
+
+> ✅ **如何驗證**：（1）`hermes config get voice.voice_chat_mode` 應與政策一致；（2）在 Desktop 的 Settings → Voice 確認顯示的引擎；（3）說一句「把剛才的結果寫進檔案」，確認危險操作仍然跳出審批，而不是因為用說的就直接執行。（2）、（3）需要圖形介面與麥克風，本手冊未在本機實測。
+
+### 7.7 企業語音整合建議
 
 | 場景 | 建議配置 | 說明 |
 | ------ | ---------- | ------ |
 | 開發團隊 | CLI Voice + Whisper | 邊 coding 邊語音下指令 |
 | 客服系統 | Telegram Voice + ElevenLabs | 自然語音客服回應 |
-| 會議記錄 | Discord VC + Voxtral | 即時會議記錄與摘要 |
+| 會議記錄 | Discord VC + 明確指定的 STT | 即時會議記錄與摘要；須先取得與會者同意 |
 | 離線環境 | `stt.provider: local` + `tts.provider: neutts` 或 `piper` | 無需網路的語音互動（避免 KittenTTS：Python 3.14 不支援） |
 
 > **安全提醒**：語音資料可能包含敏感資訊。企業環境建議使用本地 Whisper 模型或確保語音資料傳輸加密（TLS）。不要在語音中傳輸密碼、API Key 等敏感資訊。
 
-### 7.7 本章審查與驗證清單
+### 7.8 本章審查與驗證清單
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
@@ -4051,6 +4535,9 @@ DISCORD_FREE_RESPONSE_CHANNELS=123456789012345678
 | 4 | 離線語音可用 | 斷網後以 `stt.provider: local` 錄音 | 仍能轉錄（首次需先下載模型） |
 | 5 | 訊息平台語音模式 | 在 Telegram 輸入 `/voice status` | 顯示 `off`／`voice_only`／`all` 之一 |
 | 6 | 不使用已失效的 Provider | 檢查 `tts.provider` | 在 Python 3.14 執行環境中不是 `kittentts` |
+| 7 | STT 供應商為明確指定 | `hermes config get stt.provider` | 有值且在核准清單內；不依賴「有金鑰就會用」 |
+| 8 | 中文轉錄語言正確 | `hermes config get stt.language` | `zh`（或刻意留空以自動偵測），不是預設的 `en` |
+| 9 | 即時語音符合資料政策 | `hermes config get voice.voice_chat_mode` | 機敏環境為 `chained`；允許即時語音的環境已指定引擎，不使用 `auto` |
 
 ---
 
@@ -4086,7 +4573,7 @@ graph TB
     API --> BIZ_DB
     API --> CACHE
     
-    AGENT_SVC -->|Bearer API_SERVER_KEY<br/>X-Hermes-Session-Key| GW
+    AGENT_SVC -->|Bearer API_SERVER_KEY<br/>X-Hermes-Session-Id| GW
     GW --> HERMES
     HERMES -->|MCP Protocol| MCP_SRV
     MCP_SRV --> BIZ_DB
@@ -4096,14 +4583,15 @@ graph TB
 
 ### 8.2 FastAPI 後端整合
 
-> ⚠️ **v0.23.0 整合原則**：**不要用子行程呼叫 `hermes` CLI 來包裝成服務**。舊版範例使用的 `hermes chat --message`、`--session`、`--stream`、`hermes skills --json` 等旗標都不存在；而且 v0.23.0 起所有 Session 都由 Gateway 擁有，正確做法是呼叫 Gateway 內建的 **OpenAI 相容 API Server**。
+> ⚠️ **整合原則**：**不要用子行程呼叫 `hermes` CLI 來包裝成服務**。舊版範例使用的 `hermes chat --message`、`--session`、`--stream`、`hermes skills --json` 等旗標都不存在；而且所有 Session 都由 Gateway 擁有，正確做法是呼叫 Gateway 內建的 **OpenAI 相容 API Server**。
 
 #### 8.2.1 啟用 Hermes API Server
 
 ```bash
 # ~/.hermes/.env
 API_SERVER_ENABLED=true
-API_SERVER_KEY=change-me-to-a-long-random-string
+API_SERVER_KEY=change-me-to-a-long-random-string   # 至少 16 個字元；以 openssl rand -hex 32 產生
+# API_SERVER_HOST=0.0.0.0                          # 預設 127.0.0.1；只有容器內執行、或必須跨主機存取時才設定
 ```
 
 ```bash
@@ -4118,18 +4606,48 @@ curl -s http://127.0.0.1:8642/v1/chat/completions \
 | --- | --- |
 | 端點 | `POST /v1/chat/completions`（無狀態，對話內容放在 `messages`）、`POST /v1/responses`、`POST /v1/runs`（可串流事件、可 stop／approval／clarify）、`GET /v1/models`、`GET /health` |
 | 認證 | `Authorization: Bearer <API_SERVER_KEY>` |
-| 延續對話 | 加上 `X-Hermes-Session-Key: <你的鍵>`（同一個鍵 = 同一段對話）；或以 `X-Hermes-Session-Id` 指定既有 Session |
+| 延續對話 | `/v1/chat/completions` 用 **`X-Hermes-Session-Id`**：第一次由用戶端自行產生，之後帶同一個值就會接續。`/v1/responses` 用 `previous_response_id` 或 `conversation`；`/v1/runs` 用 `session_id`（見 8.2.2） |
+| 長期記憶範圍 | `X-Hermes-Session-Key`（最長 256 字元，必須啟用 API Key）決定讀寫哪一份長期記憶 |
 | 結束狀態 | `finish_reason` 為 `stop`（成功）、`length`（迭代預算用盡，但內容仍是可用的總結）、`cancelled`、`error` |
 | 無人值守審批 | API Server 屬於無人可回答的介面，危險指令依 `approvals.unattended_mode`（預設 `deny`）處理 |
 | 多 Profile | 單一 Gateway 服務多個 Profile 時，以 `/p/<profile>/` URL 前綴指定 Profile |
 
-#### 8.2.2 FastAPI Facade（已實測）
+#### 8.2.2 Session-Id 與 Session-Key 的差別（已實測）
 
-以下 Facade 保留 `/api/agent/chat`、`/api/agent/stream` 兩個業務端點，後端轉送到 Hermes API Server，並以上游 API Gateway 注入的 `X-User-Id` 為每位使用者隔離 session key：
+> ⚠️ **更正（v10.0.0）**：前一版寫「同一個 `X-Hermes-Session-Key` = 同一段對話」，這在 `/v1/chat/completions` 上**是錯的**。只帶 Session-Key 時，每次請求都會是新的對話，Agent 不記得上一句話，而且**不會有任何錯誤訊息**。
+
+本手冊以 v1.1.2 的真實 Gateway 接上模擬 LLM，連續送出兩則訊息，檢查模型第二次收到幾則使用者訊息：
+
+| 端點與標頭 | 第二輪模型看到的使用者訊息 | 是否延續 |
+| --- | --- | --- |
+| `/v1/chat/completions` + 相同的 `X-Hermes-Session-Key` | 1 則 | ❌ 否 |
+| `/v1/chat/completions` + 相同的 `X-Hermes-Session-Id` | 2 則 | ✅ 是 |
+| `/v1/responses` + 相同的 `X-Hermes-Session-Key` | 1 則 | ❌ 否 |
+| `/v1/responses` + `previous_response_id`，或相同的 `conversation` | 2 則 | ✅ 是 |
+| `/v1/runs` + 相同的 `session_id` | 2 則 | ✅ 是 |
+| `/v1/runs` + 相同的 `X-Hermes-Session-Key` | 包含先前 `/v1/responses` 以同一個 Key 送出的訊息 | ✅ 是（而且會接上其他端點的歷史） |
+
+> ⚠️ **與官方文件不一致**：API Server 文件寫 `/v1/responses` 會依 `X-Hermes-Session-Key` 保留對話，但 v1.1.2 實測沒有延續（列入附錄 E.4）。最後一列也提醒：把 Session-Key 當成「使用者代號」並用在 `/v1/runs` 時，同一位使用者的不同對話會**混在一起**。請一律明確指定對話代號。
+
+兩個標頭的用途不同，可以同時使用：
+
+| 標頭 | 決定什麼 | Facade 的建議值 |
+| --- | --- | --- |
+| `X-Hermes-Session-Id` | 這一輪接在哪一段對話後面 | 每位使用者 + 每段對話一個 |
+| `X-Hermes-Session-Key` | 讀寫哪一份長期記憶 | 每位使用者一個 |
+
+> 💡 不能用 `X-Hermes-Session-Id` 接管由 CLI、Desktop 或訊息平台建立的 Session，伺服器會回 409。
+
+> ✅ **如何驗證你的整合**：用同一個對話代號先說「我的代號是 7421」，再問「我的代號是什麼？」。答得出來才算延續；再換一位使用者用同樣的對話代號問一次，必須答不出來。
+
+#### 8.2.3 FastAPI Facade（已實測）
+
+以下 Facade 保留 `/api/agent/chat`、`/api/agent/stream` 兩個業務端點，後端轉送到 Hermes API Server，並以上游 API Gateway 注入的 `X-User-Id` 為每位使用者隔離對話與記憶：
 
 ```python
 # agent_service.py — 企業內部的 Agent Facade：把前端請求轉送到 Hermes Gateway 的 OpenAI 相容 API Server
 # 依賴：pip install fastapi uvicorn httpx pydantic
+import hashlib
 import json
 import os
 from collections.abc import AsyncIterator
@@ -4143,12 +4661,12 @@ HERMES_URL = os.environ.get("HERMES_API_URL", "http://127.0.0.1:8642")
 HERMES_KEY = os.environ["HERMES_API_KEY"]  # 與 Gateway 的 API_SERVER_KEY 相同；缺少時啟動即失敗
 TIMEOUT = httpx.Timeout(connect=5.0, read=600.0, write=30.0, pool=5.0)
 
-app = FastAPI(title="Hermes Agent Facade", version="2.0.0")
+app = FastAPI(title="Hermes Agent Facade", version="3.0.0")
 
 
 class AgentRequest(BaseModel):
     message: str = Field(min_length=1, max_length=20_000)
-    session_key: str | None = Field(default=None, max_length=128)  # 同一個值 = 同一段對話
+    session_key: str | None = Field(default=None, max_length=128)  # 同一使用者的同一個值 = 同一段對話
     skill: str | None = Field(default=None, pattern=r"^[a-z0-9][a-z0-9-]{0,63}$")
 
 
@@ -4158,10 +4676,18 @@ class AgentResponse(BaseModel):
     total_tokens: int
 
 
-def _headers(session_key: str | None) -> dict[str, str]:
-    headers = {"Authorization": f"Bearer {HERMES_KEY}", "Content-Type": "application/json"}
-    if session_key:
-        headers["X-Hermes-Session-Key"] = session_key
+def _digest(*parts: str) -> str:
+    """以 JSON 陣列編碼後雜湊：避免 ("a:b","c") 與 ("a","b:c") 撞號，也不把使用者輸入直接當成 Session ID。"""
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:32]
+
+
+def _headers(user_id: str, session_key: str | None) -> dict[str, str]:
+    headers = {
+        "Authorization": f"Bearer {HERMES_KEY}",
+        "X-Hermes-Session-Key": f"web-user-{_digest(user_id)}",  # 長期記憶範圍：每位使用者一個
+    }
+    if session_key:  # 對話紀錄：同一個 ID 才會接續上一輪
+        headers["X-Hermes-Session-Id"] = f"web-{_digest(user_id, session_key)}"
     return headers
 
 
@@ -4171,11 +4697,12 @@ def _payload(req: AgentRequest, stream: bool) -> dict:
 
 
 @app.post("/api/agent/chat", response_model=AgentResponse)
-async def chat(req: AgentRequest, x_user_id: str = Header(...)) -> AgentResponse:
-    """同步對話。X-User-Id 由上游 API Gateway 注入，用來組出每位使用者自己的 session key。"""
-    session_key = f"{x_user_id}:{req.session_key}" if req.session_key else None
+async def chat(req: AgentRequest, x_user_id: str = Header(min_length=1, max_length=128)) -> AgentResponse:
+    """同步對話。X-User-Id 由上游 API Gateway 注入，用來隔離每位使用者的對話與記憶。"""
     async with httpx.AsyncClient(base_url=HERMES_URL, timeout=TIMEOUT) as client:
-        r = await client.post("/v1/chat/completions", headers=_headers(session_key), json=_payload(req, False))
+        r = await client.post(
+            "/v1/chat/completions", headers=_headers(x_user_id, req.session_key), json=_payload(req, False)
+        )
     if r.status_code != 200:
         raise HTTPException(status_code=502, detail=f"hermes returned {r.status_code}")
     body = r.json()
@@ -4190,14 +4717,15 @@ async def chat(req: AgentRequest, x_user_id: str = Header(...)) -> AgentResponse
 
 
 @app.post("/api/agent/stream")
-async def stream_chat(req: AgentRequest, x_user_id: str = Header(...)) -> StreamingResponse:
-    """SSE 串流：逐段轉送 Hermes 的 chat.completion.chunk，前端收到 {"content": ...} 與 {"done": true}。"""
-    session_key = f"{x_user_id}:{req.session_key}" if req.session_key else None
+async def stream_chat(
+    req: AgentRequest, x_user_id: str = Header(min_length=1, max_length=128)
+) -> StreamingResponse:
+    """SSE 串流：前端會收到 {"content": ...}、{"error": ...} 與 {"done": true}。"""
 
     async def generate() -> AsyncIterator[str]:
         async with httpx.AsyncClient(base_url=HERMES_URL, timeout=TIMEOUT) as client:
             async with client.stream(
-                "POST", "/v1/chat/completions", headers=_headers(session_key), json=_payload(req, True)
+                "POST", "/v1/chat/completions", headers=_headers(x_user_id, req.session_key), json=_payload(req, True)
             ) as r:
                 if r.status_code != 200:
                     yield f"data: {json.dumps({'error': r.status_code})}\n\n"
@@ -4208,9 +4736,15 @@ async def stream_chat(req: AgentRequest, x_user_id: str = Header(...)) -> Stream
                     data = line[len("data: "):]
                     if data == "[DONE]":
                         break
-                    delta = json.loads(data)["choices"][0].get("delta", {}).get("content")
+                    choices = json.loads(data).get("choices") or []  # 最後的用量區塊沒有 choices
+                    if not choices:
+                        continue
+                    delta = choices[0].get("delta", {}).get("content")
                     if delta:
                         yield f"data: {json.dumps({'content': delta}, ensure_ascii=False)}\n\n"
+                    if choices[0].get("finish_reason") in ("error", "cancelled"):
+                        yield f"data: {json.dumps({'error': choices[0]['finish_reason']})}\n\n"
+                        return
         yield f"data: {json.dumps({'done': True})}\n\n"
 
     return StreamingResponse(generate(), media_type="text/event-stream")
@@ -4223,7 +4757,13 @@ async def health() -> dict:
     return {"hermes": r.status_code == 200}
 ```
 
-#### 8.2.3 啟動與驗證
+**審查這段程式時要看的三個重點**：
+
+1. **身分來源**：`X-User-Id` 必須由 API Gateway 覆寫；若前端可以自填，隔離就失效。
+2. **ID 不可撞號**：直接串接 `使用者:對話` 時，`("a:b","c")` 與 `("a","b:c")` 會得到相同字串，造成跨使用者讀取。這裡先編碼成 JSON 陣列再雜湊。
+3. **失敗要看得到**：串流中途失敗時送出 `error` 事件，且不送 `done`，前端才不會把半截內容當成完整答案。
+
+#### 8.2.4 啟動與驗證
 
 ```bash
 pip install fastapi uvicorn httpx pydantic
@@ -4235,7 +4775,7 @@ curl -s -X POST http://127.0.0.1:8000/api/agent/chat \
   -d '{"message": "列出 src/ 的 TODO", "session_key": "repo-a"}'
 ```
 
-> ✅ **本手冊的實測方式**：以一個模擬 Hermes API Server（實作 `/v1/chat/completions` 一般與 SSE 兩種回應），對上述 Facade 執行 9 項端對端測試，全部通過：轉送成功、session key 依使用者隔離（`u7:s1`）、Bearer 轉送、技能前綴、非法技能名稱回 422、缺少 `X-User-Id` 回 422、SSE 內容組合正確、結束標記、上游 401 轉為 502。測試程式見附錄 E.3。
+> ✅ **本手冊的實測方式**：以 v1.1.2 的真實 Gateway（接模擬 LLM）對上述 Facade 執行 12 項端對端測試，全部通過：第一輪成功、第二輪延續、使用者隔離、不帶代號時不延續、ID 不撞號、缺少 `X-User-Id`／非法技能名稱／空訊息回 422、串流延續與結束標記、健康檢查、上游 401 轉為 502、串流錯誤事件。前一版只用自製的模擬 API Server 測試，驗證了「標頭有送出」卻沒驗證「對話有延續」，因此漏掉上述錯誤。方法見附錄 E.3。
 
 ### 8.3 Spring Boot 後端整合
 
@@ -4244,9 +4784,14 @@ curl -s -X POST http://127.0.0.1:8000/api/agent/chat \
 ```java
 package com.example.assistant.hermes;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -4271,8 +4816,19 @@ public class HermesAgentClient {
                 .build();
     }
 
-    /** 與 Agent 對話；sessionKey 相同即延續同一段對話（null = 無狀態）。 */
-    public ChatResult chat(String message, String sessionKey) {
+    /** 由使用者與對話代號產生 Session ID；加入長度前綴，避免不同組合拼成相同字串。 */
+    public static String sessionId(String userId, String conversation) {
+        try {
+            byte[] raw = (userId.length() + ":" + userId + conversation).getBytes(StandardCharsets.UTF_8);
+            byte[] hash = MessageDigest.getInstance("SHA-256").digest(raw);
+            return "web-" + HexFormat.of().formatHex(hash, 0, 16);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** 與 Agent 對話；sessionId 相同即延續同一段對話（null = 無狀態）。 */
+    public ChatResult chat(String message, String sessionId) {
         Map<String, Object> body = Map.of(
                 "model", "hermes-agent",
                 "messages", List.of(Map.of("role", "user", "content", message)),
@@ -4281,8 +4837,8 @@ public class HermesAgentClient {
         RestClient.RequestBodySpec spec = restClient.post()
                 .uri("/v1/chat/completions")
                 .contentType(MediaType.APPLICATION_JSON);
-        if (sessionKey != null && !sessionKey.isBlank()) {
-            spec = spec.header("X-Hermes-Session-Key", sessionKey);
+        if (sessionId != null && !sessionId.isBlank()) {
+            spec = spec.header("X-Hermes-Session-Id", sessionId);
         }
         ChatCompletion completion = spec.body(body).retrieve().body(ChatCompletion.class);
         if (completion == null || completion.choices() == null || completion.choices().isEmpty()) {
@@ -4297,23 +4853,22 @@ public class HermesAgentClient {
     }
 
     /** 以技能執行：在訊息前加上 /<skill-name>（例如內建的 requesting-code-review）。 */
-    public ChatResult runSkill(String skillName, String message, String sessionKey) {
+    public ChatResult runSkill(String skillName, String message, String sessionId) {
         if (!skillName.matches("[a-z0-9][a-z0-9-]{0,63}")) {
             throw new IllegalArgumentException("invalid skill name");
         }
-        return chat("/" + skillName + " " + message, sessionKey);
+        return chat("/" + skillName + " " + message, sessionId);
     }
 
     public record ChatResult(String content, String finishReason, int totalTokens) { }
 
     record ChatCompletion(List<Choice> choices, Usage usage) { }
 
-    record Choice(Message message,
-                  @com.fasterxml.jackson.annotation.JsonProperty("finish_reason") String finishReason) { }
+    record Choice(Message message, @JsonProperty("finish_reason") String finishReason) { }
 
     record Message(String role, String content) { }
 
-    record Usage(@com.fasterxml.jackson.annotation.JsonProperty("total_tokens") int totalTokens) { }
+    record Usage(@JsonProperty("total_tokens") int totalTokens) { }
 
     public static class HermesException extends RuntimeException {
         public HermesException(String msg) {
@@ -4331,11 +4886,23 @@ hermes:
     key: ${HERMES_API_KEY}     # 由環境變數或秘密管理系統注入
 ```
 
-> ⚠️ **更正**：舊版範例在建構子中使用 `@Value` 欄位（`builder.baseUrl(agentUrl)`），但欄位注入發生在建構子**之後**，因此 `agentUrl` 會是 `null`。上例改用建構子參數注入。另外內建技能中沒有 `code-review`，應使用 `requesting-code-review`。✅ 本段 Java 以 `JavacTask.parse()`（JDK 21）通過語法驗證。
+> ⚠️ **更正**：（1）早期範例在建構子中使用 `@Value` 欄位，但欄位注入發生在建構子**之後**，值會是 `null`，因此改用建構子參數注入。（2）內建技能中沒有 `code-review`，應使用 `requesting-code-review`。（3）延續對話改用 `X-Hermes-Session-Id`。✅ 本段與 8.3.2 以 JDK 21、Spring Framework 6.2.7 編譯通過，用戶端並對真實 Gateway 執行：延續、使用者隔離、ID 不撞號、非法技能名稱、錯誤金鑰五項行為皆符合預期。Spring Boot 4.x（Framework 7）未實際編譯。
 
 #### 8.3.2 REST Controller
 
 ```java
+package com.example.assistant.web;
+
+import com.example.assistant.hermes.HermesAgentClient;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 @RestController
 @RequestMapping("/api/assistant")
 public class AssistantController {
@@ -4349,18 +4916,20 @@ public class AssistantController {
     @PostMapping("/chat")
     public HermesAgentClient.ChatResult chat(@RequestBody @Valid ChatRequest request,
                                              @RequestHeader("X-User-Id") String userId) {
-        String sessionKey = request.sessionKey() == null ? null : userId + ":" + request.sessionKey();
-        return agentClient.chat(request.message(), sessionKey);
+        String sessionId = request.sessionKey() == null
+                ? null : HermesAgentClient.sessionId(userId, request.sessionKey());
+        return agentClient.chat(request.message(), sessionId);
     }
 
+    /** 每次審查都是獨立對話（sessionId 為 null），避免前一份程式碼影響本次判斷。 */
     @PostMapping("/code-review")
-    public HermesAgentClient.ChatResult codeReview(@RequestBody @Valid CodeReviewRequest request,
-                                                   @RequestHeader("X-User-Id") String userId) {
-        String prompt = "請審查以下程式碼的安全性和品質：\n```java\n" + request.code() + "\n```";
-        return agentClient.runSkill("requesting-code-review", prompt, userId + ":review");
+    public HermesAgentClient.ChatResult codeReview(@RequestBody @Valid CodeReviewRequest request) {
+        String prompt = "請審查以下程式碼的安全性和品質：\n" + request.code();
+        return agentClient.runSkill("requesting-code-review", prompt, null);
     }
 
-    public record ChatRequest(@NotBlank @Size(max = 20000) String message, String sessionKey) { }
+    public record ChatRequest(@NotBlank @Size(max = 20000) String message,
+                              @Size(max = 128) String sessionKey) { }
 
     public record CodeReviewRequest(@NotBlank @Size(max = 200000) String code) { }
 }
@@ -4370,32 +4939,27 @@ public class AssistantController {
 
 #### 8.4.1 Vue 3 Chat 組件
 
+> 📦 **第三方套件**：`marked`（MIT，Markdown 轉 HTML）與 `dompurify`（Apache-2.0 或 MPL-2.0 雙授權，移除危險 HTML）。`marked` **不會**過濾危險標籤，兩者必須一起使用；導入前請依公司流程確認核准的套件來源與版本。
+
 ```vue
 <template>
   <div class="agent-chat">
-    <div class="messages" ref="messagesRef">
-      <div v-for="msg in messages" :key="msg.id"
-           :class="['message', msg.role]">
-        <div class="content" v-html="renderMarkdown(msg.content)"></div>
-        <div class="meta">
-          <span v-if="msg.tokens">{{ msg.tokens }} tokens</span>
-          <span v-if="msg.tools?.length">
-            工具：{{ msg.tools.join(', ') }}
-          </span>
-        </div>
+    <div ref="messagesRef" class="messages">
+      <div v-for="msg in messages" :key="msg.id" :class="['message', msg.role]">
+        <!-- 只有 Agent 的回覆以 Markdown 呈現，而且一定先經過 DOMPurify -->
+        <div v-if="msg.role === 'assistant'" class="content" v-html="renderMarkdown(msg.content)"></div>
+        <div v-else class="content">{{ msg.content }}</div>
       </div>
       <div v-if="isStreaming" class="message assistant streaming">
         <div class="content">{{ streamContent }}</div>
-        <span class="typing-indicator">▋</span>
       </div>
     </div>
-    
+
     <div class="input-area">
-      <textarea v-model="input"
-                @keydown.enter.ctrl="sendMessage"
+      <textarea v-model="input" rows="3" aria-label="訊息"
                 placeholder="輸入訊息（Ctrl+Enter 發送）"
-                rows="3"></textarea>
-      <button @click="sendMessage" :disabled="isStreaming">
+                @keydown.enter.ctrl="sendMessage"></textarea>
+      <button :disabled="isStreaming" @click="sendMessage">
         {{ isStreaming ? '回應中...' : '發送' }}
       </button>
     </div>
@@ -4403,93 +4967,84 @@ public class AssistantController {
 </template>
 
 <script setup>
-import { ref, nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
+import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 
+const AGENT_API = '/api/agent'
 const messages = ref([])
 const input = ref('')
 const isStreaming = ref(false)
 const streamContent = ref('')
-const sessionId = ref(null)
 const messagesRef = ref(null)
+const sessionKey = crypto.randomUUID()   // 一個元件實例 = 一段對話（需要 HTTPS 或 localhost）
 
-const AGENT_API = '/api/agent'
+function addMessage(role, content) {
+  messages.value.push({ id: crypto.randomUUID(), role, content })
+}
 
 async function sendMessage() {
-  if (!input.value.trim() || isStreaming.value) return
-  
-  const userMsg = input.value.trim()
+  const text = input.value.trim()
+  if (!text || isStreaming.value) return
   input.value = ''
-  
-  messages.value.push({
-    id: Date.now(),
-    role: 'user',
-    content: userMsg
-  })
-  
+  addMessage('user', text)
   isStreaming.value = true
   streamContent.value = ''
-  
+
   try {
+    // X-User-Id 由 API Gateway 依登入身分注入，前端不自行填寫，否則可以冒用他人身分
     const response = await fetch(`${AGENT_API}/stream`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: userMsg,
-        session_key: sessionId.value
-      })
+      body: JSON.stringify({ message: text, session_key: sessionKey })
     })
-    
-    const reader = response.body.getReader()
-    const decoder = new TextDecoder()
-    
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      
-      const text = decoder.decode(value)
-      const lines = text.split('\n')
-      
-      for (const line of lines) {
-        if (line.startsWith('data: ')) {
-          const data = JSON.parse(line.slice(6))
-          if (data.done) break
-          streamContent.value += data.content
-        }
-      }
-      
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+    let finished = false
+    for await (const event of readEvents(response.body)) {
+      if (event.error) throw new Error(`Agent 執行失敗（${event.error}）`)
+      if (event.done) { finished = true; break }
+      streamContent.value += event.content ?? ''
       await nextTick()
-      scrollToBottom()
+      if (messagesRef.value) messagesRef.value.scrollTop = messagesRef.value.scrollHeight
     }
-    
-    messages.value.push({
-      id: Date.now(),
-      role: 'assistant',
-      content: streamContent.value
-    })
+    if (!finished) throw new Error('連線中斷，回覆可能不完整')
+    addMessage('assistant', streamContent.value)
   } catch (error) {
-    messages.value.push({
-      id: Date.now(),
-      role: 'error',
-      content: `錯誤：${error.message}`
-    })
+    if (streamContent.value) addMessage('assistant', streamContent.value)   // 保留已收到的內容
+    addMessage('error', `錯誤：${error.message}`)
   } finally {
     isStreaming.value = false
     streamContent.value = ''
   }
 }
 
-function renderMarkdown(text) {
-  return marked.parse(text || '')
+// 逐事件解析 SSE：網路區塊可能把一行、甚至一個中文字切成兩半，必須先緩衝再解析
+async function* readEvents(stream) {
+  const reader = stream.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    buffer += decoder.decode(value, { stream: !done })
+    const events = buffer.split('\n\n')
+    buffer = events.pop()               // 最後一段可能不完整，留到下一輪
+    for (const event of events) {
+      if (event.startsWith('data: ')) yield JSON.parse(event.slice(6))
+    }
+    if (done) return
+  }
 }
 
-function scrollToBottom() {
-  if (messagesRef.value) {
-    messagesRef.value.scrollTop = messagesRef.value.scrollHeight
-  }
+function renderMarkdown(text) {
+  return DOMPurify.sanitize(marked.parse(text ?? ''))
 }
 </script>
 ```
+
+> ⚠️ **更正（v10.0.0）**：前一版元件有四個缺陷：（1）把 `marked` 的輸出直接交給 `v-html`，Agent 讀到的惡意內容可在使用者瀏覽器執行（XSS）；（2）假設每個網路區塊都是完整的一行，實際上中文字或 JSON 會被切斷；（3）收到 `error` 事件時顯示 `undefined`；（4）`sessionId` 永遠是 `null`，對話從未延續。
+>
+> ✅ **實測**：以 Vue 3.5 執行 7 項元件測試全部通過（中文串流、XSS 移除、使用者輸入跳脫、HTTP 錯誤、事件錯誤保留內容、中途斷線、送出 `session_key`）。另把同一段 82 bytes 的回應以 1 到 82 bytes 的區塊大小各切一次：新解析器全部正確，舊寫法在 71 種切法下出錯。
 
 ### 8.5 Agent-as-a-Service API 設計
 
@@ -4507,7 +5062,7 @@ function scrollToBottom() {
 | GET | `/api/agent/models` | `GET /v1/models` | 可用模型 |
 | GET | `/api/agent/health` | `GET /health` | 健康檢查 |
 
-> 💡 技能清單、Session 管理與用量統計屬於管理功能，建議由 Dashboard（或 `hermes sessions`／`hermes insights` CLI）提供，**不要**對一般業務使用者開放。
+> 💡 技能清單、Session 管理與用量統計屬於管理功能，建議由 Webapp／Desktop（或 `hermes sessions`／`hermes insights` CLI）提供，**不要**對一般業務使用者開放。
 
 #### 8.5.2 整合架構圖
 
@@ -4544,7 +5099,7 @@ graph LR
     GW --> P3
 ```
 
-> **最佳實踐**：企業 Web 整合請使用 Facade 中間層（FastAPI／Spring Boot），**不要**把 Hermes API Server 直接暴露給終端使用者，也不要以子行程呼叫 CLI。Facade 負責：（1）統一 SSO 與授權，並把使用者身分轉成 session key；（2）請求限流與輸入長度限制；（3）業務規則與稽核日誌；（4）只開放業務需要的端點。API Server 本身只綁定 `127.0.0.1` 或內部網段，並使用長且隨機的 `API_SERVER_KEY`。
+> **最佳實踐**：企業 Web 整合請使用 Facade 中間層（FastAPI／Spring Boot），**不要**把 Hermes API Server 直接暴露給終端使用者，也不要以子行程呼叫 CLI。Facade 負責：（1）統一 SSO 與授權，並把使用者身分轉成 Session ID 與記憶範圍；（2）請求限流與輸入長度限制；（3）業務規則與稽核日誌；（4）只開放業務需要的端點。API Server 本身只綁定 `127.0.0.1` 或內部網段，並使用長且隨機的 `API_SERVER_KEY`。
 
 ### 8.6 本章審查與驗證清單
 
@@ -4552,11 +5107,13 @@ graph LR
 | --- | --- | --- | --- |
 | 1 | 沒有以子行程包裝 CLI | 在程式碼中搜尋 `subprocess`、`ProcessBuilder` 與 `hermes chat` | 沒有結果；一律呼叫 API Server |
 | 2 | API Server 已啟用且有認證 | `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8642/v1/models` 不帶 Token | 回傳 401 |
-| 3 | Session 依使用者隔離 | 以兩個不同的 `X-User-Id` 送出相同 `session_key` | 兩者的對話歷史互不可見 |
+| 3 | 對話延續且依使用者隔離 | 依 8.2.2 的「代號 7421」測試：同一使用者問兩輪，再換另一個 `X-User-Id` 使用相同 `session_key` | 同一使用者答得出來；另一位使用者答不出來 |
 | 4 | 結束狀態有處理 | 檢查程式碼對 `finish_reason` 的判斷 | `error`／`cancelled` 視為失敗；`length` 視為不完整但可用 |
-| 5 | 串流解析正確 | 執行附錄 E.3 的 `test_facade.py` | 9/9 PASS |
+| 5 | 串流解析正確 | 以 1 byte 為單位切割回應後測試前端解析器；中途切斷連線 | 內容完全相同；中斷時顯示錯誤，不當成完整答案 |
 | 6 | 金鑰不在程式碼中 | `grep -rn 'API_SERVER_KEY\|Bearer ' src/` | 只有從環境變數讀取 |
 | 7 | Java 設定注入正確 | 人工審查 | 以建構子參數注入 `@Value`，沒有在建構子中使用尚未注入的欄位 |
+| 8 | Agent 輸出不可執行 | 讓 Agent 回覆 `<img src=x onerror=alert(1)>` | 頁面沒有跳出視窗，DOM 中沒有 `onerror` 屬性 |
+| 9 | 身分不可偽造 | 從前端自行加上 `X-User-Id: 其他人` 送出 | API Gateway 覆寫該標頭，Facade 收到的是登入者本人 |
 
 ---
 
@@ -4590,15 +5147,18 @@ chmod 600 ~/.hermes/.env
 #### 9.1.2 指令審批（Command Approval）
 
 ```yaml
-# ~/.hermes/config.yaml — 危險指令審批（v0.23.0 鍵名）
+# ~/.hermes/config.yaml — 危險指令審批
 approvals:
   mode: smart                # smart（預設，推薦）／manual／off
   cron_mode: deny            # 無人值守的 Cron：危險指令一律拒絕
   single_query_mode: deny    # hermes -z／chat -q
   unattended_mode: deny      # Webhook／API Server 等無人可回答的介面
+  timeout: 300               # 逾時未回答 = 拒絕
   deny:                      # 自訂拒絕規則：即使 YOLO 模式也會阻擋
     - "git push --force*"
     - "kubectl delete *"
+  tools:                     # v1.1.0：逐工具權限（見 9.10.1）
+    send_message: ask
 command_allowlist:           # 永久允許：精確文字、glob 或危險規則名稱
   - "git status"
   - "git diff *"
@@ -4626,6 +5186,8 @@ hermes approvals suggest --days 30        # 依歷史紀錄建議可加入允許
 
 > ⚠️ **更正**：舊版文件的 `security.command_approval`（`always`／`smart`／`never`／`yolo`）與 `security.allowed_commands` 都不是有效設定鍵；正確為 `approvals.mode`（`smart`／`manual`／`off`）與頂層 `command_allowlist`。
 
+**無人值守回合的額外限制（v1.1.0）**：Cron、Webhook、API Server 等沒有人能回答的回合，預設拒絕 `gh pr merge`、`gh release create`、`gh api` 寫入，以及推送到 `main`／`master`。若自動化流程確實需要，請把對應的規則名稱加入 `command_allowlist`，並留下變更紀錄；**不要**為此把 `approvals.mode` 改成 `off`。
+
 #### 9.1.3 MCP 安全
 
 - **OAuth 2.1 PKCE**（v0.5.0+）：所有 MCP 伺服器連線支援標準 OAuth 認證
@@ -4634,7 +5196,7 @@ hermes approvals suggest --days 30        # 依歷史紀錄建議可加入允許
 - **OAuth TOCTOU 關閉**（v0.13.0）：MCP OAuth 憑證儲存的時間競爭窗口已修正
 - **SSE Transport OAuth 轉發**（v0.13.0）：SSE 連線自動轉發 OAuth 認證
 
-#### 9.1.4 安全強化歷程（v0.5.0 — v0.21.0 持續強化）
+#### 9.1.4 安全強化歷程（v0.5.0 — v1.1.0 持續強化）
 
 | 防護項目 | 實作 |
 | ---------- | ------ |
@@ -4686,6 +5248,13 @@ hermes approvals suggest --days 30        # 依歷史紀錄建議可加入允許
 | **Plugin Tier-1 安全掃描** | Plugin 安裝納入第一級安全掃描（v0.21.0） |
 | **PKCE Cookie 修正** | HTTPS 下設定 `SameSite=None`，修正 OAuth 流程（v0.21.0） |
 | **macOS TCC 身分穩定化** | 以穩定簽章身分讓權限授予跨更新存續（v0.21.0） |
+| **Webhook 只收 V2 簽章** | 簽章綁定時間戳記，擋下重送攻擊（v1.0.0，見 9.10.6） |
+| **技能撤銷清單** | 已知惡意技能無法安裝、更新或載入（v1.1.0，見 9.10.2） |
+| **終端機看不到 Hermes 密鑰** | Agent 執行的指令不再繼承 Provider、外掛與 MCP 標頭的密鑰（v1.1.0，見 9.10.3） |
+| **逐工具權限** | `approvals.tools` 對任何工具設定 allow／ask／deny（v1.1.0，見 9.10.1） |
+| **Docker 後端不再掛載家目錄** | 沙箱預設讀不到使用者檔案（v1.1.0） |
+| **`hermes proxy` 強制 token** | 同機其他使用者無法盜用訂閱額度（v1.1.0，見 [1.4.13](#1413-hermes-proxy--openai-相容本地代理v0140)） |
+| **SDK 防護外掛失敗即拒絕** | 防護 hook 發生例外或逾時，該次工具呼叫會被擋下（v1.1.0） |
 
 #### 9.1.5 受保護指令檔與 v0.21.0 安全強化波
 
@@ -4732,16 +5301,18 @@ hermes desktop --setup-tcc-identity
 ```mermaid
 graph TD
     A[使用者請求] --> B{任務複雜度}
-    B -->|簡單| C[免費模型<br/>MiMo v2 Pro / Nous Portal]
-    B -->|中等| D[中階模型<br/>Claude Haiku / GPT-4o-mini]
-    B -->|複雜| E[高階模型<br/>Claude Sonnet / GPT-4o]
-    B -->|極複雜| F[最強模型<br/>o1 / Claude Opus]
+    B -->|簡單| C[免費或本機模型<br/>:free 端點 / Local Models]
+    B -->|中等| D[小型模型<br/>例如 Claude Haiku]
+    B -->|複雜| E[主力模型<br/>例如 Claude Sonnet]
+    B -->|極複雜| F[旗艦模型<br/>例如 Claude Opus]
     
-    C --> G[成本: ~$0]
-    D --> H[成本: ~$0.001/次]
-    E --> I[成本: ~$0.01/次]
-    F --> J[成本: ~$0.1/次]
+    C --> G[成本最低<br/>注意資料政策]
+    D --> H[成本低]
+    E --> I[成本中]
+    F --> J[成本高<br/>需有明確理由]
 ```
+
+> 💡 圖中不列單次金額：實際費用取決於 token 數、快取命中率與供應商定價。請以 `/usage` 與 `hermes insights` 的實際數字建立自己的基準。
 
 #### 9.2.2 成本控制設定
 
@@ -4749,15 +5320,15 @@ graph TD
 # ~/.hermes/config.yaml — 成本控制
 model:
   provider: anthropic
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
 
 auxiliary:                    # 輔助任務改用低成本模型（各任務分開設定）
   compression:
     provider: nous
-    model: nvidia/nemotron-3-ultra:free
+    model: nvidia/nemotron-3-ultra-550b-a55b:free
   title_generation:
     provider: nous
-    model: nvidia/nemotron-3-ultra:free
+    model: nvidia/nemotron-3-ultra-550b-a55b:free
 
 compression:
   enabled: true
@@ -4767,7 +5338,9 @@ compression:
 
 delegation:
   max_concurrent_children: 4  # 收斂並行子代理（預設 10）
-  max_iterations: 120         # 收斂子代理迭代上限（預設 250）
+  max_iterations: 120         # v1.0.0 起預設不設上限，企業環境務必明確設定
+goals:
+  max_turns: 40               # /goal 續跑上限；v1.1.0 起預設由 20 提高為 250
 ```
 
 > ⚠️ **更正**：舊版範例的 `context.auto_compress`／`context.compress_threshold` 不是有效設定；壓縮設定在頂層 `compression:`（`context:` 區塊用於選擇 context engine）。
@@ -4779,9 +5352,9 @@ delegation:
 /usage
 
 # 查看 N 天內的使用洞察
-/insights --days 7
+/insights 7
 
-# 範例輸出：
+# 輸出格式示意（數字為假資料）：
 # 過去 7 天：
 # - 總 Token：125,430
 # - 估計成本：$2.35
@@ -4809,16 +5382,16 @@ compression:
 
 #### 9.3.2 Cold-start 效能優化（v0.12.0 — v0.15.0 持續優化）
 
-各版本冷啟動效能提升：
+下列數字為各版本 release notes 的說法，本手冊未重新量測；用途是了解趨勢，不應作為容量規劃依據：
 
-```bash
+```text
 # v0.11.0: ~2.1s 冷啟動
 # v0.12.0: ~0.9s 冷啟動（-57%）
-# v0.14.0: 再快 ~19 秒（Cold-start 效能浪潮）
+# v0.14.0: 官方稱再省下約 19 秒（特定環境）
 # v0.15.0: 47% fewer per-turn function calls
 #          `hermes --version` 快 63%
 #          Termux: 2.9s → 0.8s
-hermes  # 幾乎即時啟動
+# v1.1.0:  上下文壓縮改在背景預先完成，等待由 10–40 秒降為約 0.1 秒
 ```
 
 **v0.15.0 The Big Refactor 效能影響**：
@@ -4832,16 +5405,23 @@ hermes  # 幾乎即時啟動
 ```yaml
 # config.yaml
 prompt_caching:
-  cache_ttl: 300          # 預設 5 分鐘（秒）
-  # cache_ttl: 3600       # 可設為 1 小時（opt-in）
-  # 減少重複 System Prompt 的 Token 消耗
+  cache_ttl: auto         # auto（預設）| 5m | 1h | off
 ```
+
+| 值 | 行為 | 何時使用 |
+| --- | --- | --- |
+| `auto` | 人工輸入的對話保留 1 小時；子代理、Cron、單次執行保留 5 分鐘 | 絕大多數情況 |
+| `5m` | 一律 5 分鐘 | 對話密集、每輪間隔很短 |
+| `1h` | 一律 1 小時 | 每輪間隔常超過 5 分鐘 |
+| `off` | 不寫入快取標記 | 供應商不支援，或要量測無快取的成本 |
+
+> ⚠️ **更正**：舊版範例的 `cache_ttl: 300`／`3600`（秒數）不是有效值。快取寫入通常比一般輸入貴，保留越久單價越高；是否划算請看 `/usage` 的快取讀寫比例。
 
 #### 9.3.4 Programmatic Tool Calling
 
 使用 `execute_code` 將多步驟操作壓縮為單次推理呼叫：
 
-```bash
+```text
 # 傳統方式（多次推理，高 Token 消耗）
 Agent → read_file(a.java) → read_file(b.java) → read_file(c.java) → 分析
 # 4 次推理 = 4x Token 成本
@@ -4853,7 +5433,7 @@ Agent → execute_code("讀取所有 .java 並分析") → 結果
 
 #### 9.3.5 非同步處理
 
-```bash
+```text
 # 背景任務 + 自動通知（v0.8.0 新增 notify_on_complete）
 > 在背景執行完整測試套件，完成後通知我
 
@@ -4863,7 +5443,7 @@ Agent → execute_code("讀取所有 .java 並分析") → 結果
 
 #### 9.3.6 Subagent 平行化
 
-```bash
+```text
 # 委派子代理平行處理，減少總等待時間
 > 請同時做以下三件事：
 > 1. 搜尋最新的 Spring Boot 安全修補
@@ -4895,75 +5475,140 @@ hermes logs -f | grep tool_call     # 關鍵字過濾請搭配 grep（沒有 --f
 #### 9.4.2 與 ELK Stack 整合
 
 ```yaml
-# filebeat.yml
+# filebeat.yml — Hermes 的日誌是純文字，不是 JSON
 filebeat.inputs:
-  - type: log
+  - type: filestream            # 舊的 type: log 已棄用
+    id: hermes-agent            # filestream 必須有唯一 id
     paths:
-      - /root/.hermes/logs/agent.log
-    json.keys_under_root: true
+      - /home/hermes/.hermes/logs/agent.log
+      - /home/hermes/.hermes/logs/errors.log
+    parsers:
+      - multiline:              # Python 例外堆疊合併成同一筆事件
+          type: pattern
+          pattern: '^\d{4}-\d{2}-\d{2} '
+          negate: true
+          match: after
+    processors:
+      - dissect:
+          tokenizer: '%{log_date} %{log_time} %{level} %{logger}: %{msg}'
+          field: message
+          target_prefix: hermes
     fields:
       service: hermes-agent
       environment: production
 
 output.elasticsearch:
-  hosts: ["elasticsearch:9200"]
-  index: "hermes-agent-%{+yyyy.MM.dd}"
+  hosts: ["https://elasticsearch:9200"]
+  api_key: "${ES_API_KEY}"      # 從 Filebeat keystore 或環境變數讀取
 ```
 
-#### 9.4.3 與 Prometheus 整合
+> ⚠️ **更正**：前一版使用 `json.keys_under_root: true`，但 `agent.log` 的實際格式是 `2026-12-28 20:02:44,221 INFO hermes_state: …` 純文字，用 JSON 解析會失敗。
+>
+> ✅ **如何驗證**：先執行 `filebeat test config` 與 `filebeat test output`，再到 Kibana 確認 `hermes.level` 有 `INFO`、`WARNING` 等值，而且一段例外堆疊只佔一筆。本手冊已驗證 YAML 與日誌格式的對應，未啟動 Elastic Stack 實測。
 
-```python
-# 自訂 Prometheus metrics exporter
-from prometheus_client import Counter, Histogram, start_http_server
+#### 9.4.3 以 OTLP 接上 Prometheus（已實測）
 
-agent_requests = Counter(
-    'hermes_agent_requests_total',
-    'Total agent requests',
-    ['status', 'model']
-)
+Gateway 內建 OpenTelemetry 匯出，不需要自己寫 exporter。只匯出服務狀態，**不含**提示、對話、工具參數與結果。
 
-token_usage = Histogram(
-    'hermes_agent_tokens_used',
-    'Tokens used per request',
-    buckets=[100, 500, 1000, 5000, 10000, 50000]
-)
-
-tool_calls = Counter(
-    'hermes_agent_tool_calls_total',
-    'Total tool calls',
-    ['tool_name']
-)
-
-# 啟動 metrics endpoint
-start_http_server(9090)
+```yaml
+# ~/.hermes/config.yaml
+monitoring:
+  gateway_health_export:
+    enabled: true
+  export:
+    otlp:
+      enabled: true
+      endpoint: http://collector-host:4318/v1/traces   # metrics／logs 的路徑會自動推導
 ```
 
-#### 9.4.4 Grafana Dashboard 建議指標
+```bash
+hermes gateway restart
+hermes monitoring status        # 確認 Health export、OTLP endpoint、OTel SDK 三項
+```
 
-| 指標面板 | 內容 |
-| ---------- | ------ |
-| Request Rate | 每分鐘請求數（by model / profile） |
-| Token Usage | 每小時 Token 消耗（by provider） |
-| Error Rate | 錯誤率（by error type） |
-| Tool Usage | 工具使用排行 |
-| Latency | P50 / P95 / P99 回應時間 |
-| Cost | 每日 / 每週 / 每月成本趨勢 |
-| Active Sessions | 活躍對話數 |
-| Skill Usage | 技能使用頻率 |
+由 Collector 轉成 Prometheus 格式：
+
+```yaml
+# otel-collector.yaml（需使用含 prometheus exporter 的 contrib 發行版）
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+exporters:
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    resource_to_telemetry_conversion:
+      enabled: true
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      exporters: [prometheus]
+```
+
+告警規則同時要涵蓋「回報異常」與「完全沒有回報」，因為已經死掉的行程無法回報自己死了：
+
+```yaml
+# hermes-alerts.yaml
+groups:
+  - name: hermes-gateway
+    rules:
+      - alert: HermesGatewayDown
+        expr: hermes_gateway_up == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "Gateway 回報自己未運作" }
+      - alert: HermesGatewayAbsent
+        expr: absent_over_time(hermes_gateway_up[5m])
+        labels: { severity: critical }
+        annotations: { summary: "5 分鐘沒有收到 Gateway 指標" }
+      - alert: HermesPlatformDegraded
+        expr: hermes_platform_degraded == 1
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "訊息平台 {{ $labels.hermes_platform }} 異常" }
+      - alert: HermesCronOverdue
+        expr: hermes_cron_jobs_overdue > 0
+        for: 15m
+        labels: { severity: warning }
+        annotations: { summary: "有排程工作逾期未執行" }
+```
+
+> ✅ **實測**：以 v1.1.2 的 Gateway 連到本機 OTLP 接收器，收到 `hermes.gateway.up`、`hermes.gateway.state`、`hermes.platform.up`、`hermes.cron.jobs.overdue` 等 20 項指標。Prometheus 端的底線名稱依 Collector 的轉換規則推得，請以 `curl http://<collector>:8889/metrics` 的實際輸出為準。
+>
+> ⚠️ **更正**：前一版提供的 Python exporter 只宣告指標、從未寫入數值，而且佔用 iron-proxy 的 9090 連接埠，已移除。
+
+#### 9.4.4 Grafana Dashboard 建議面板
+
+| 面板 | 資料來源 | 用途 |
+| --- | --- | --- |
+| Gateway 狀態 | `hermes.gateway.up`、`hermes.gateway.state` | 服務是否存活 |
+| 進行中的工作 | `hermes.gateway.active_agents`、`background_work` | 判斷能否安全重啟 |
+| 平台連線 | `hermes.platform.up`、`hermes.platform.degraded` | 找出斷線的 Telegram／Slack 等平台 |
+| 排程健康 | `hermes.cron.jobs.overdue`、`hermes.cron.scheduler.last_success_age_seconds` | 排程是否停擺 |
+| 前次結束原因 | `hermes.gateway.previous_exit` | 分辨 OOM、看門狗與異常結束 |
+| Token 與成本 | `hermes insights`，或 Langfuse（9.4.5） | OTLP 監控**不含**用量資料，要另外取得 |
+| 延遲與工具使用 | Langfuse（9.4.5） | 分析單次執行的瓶頸 |
 
 #### 9.4.5 Langfuse 可觀測性 Plugin（v0.12.0）
 
-v0.12.0 內建 Langfuse observability plugin，提供端到端的 LLM 操作追蹤：
+Langfuse 是官方 Catalog 外掛，提供端到端的 LLM 操作追蹤：
 
-```yaml
-# config.yaml
-plugins:
-  langfuse:
-    enabled: true
-    public_key: "${LANGFUSE_PUBLIC_KEY}"
-    secret_key: "${LANGFUSE_SECRET_KEY}"
-    host: "https://cloud.langfuse.com"  # 或自託管
+```bash
+hermes plugins install langfuse
+hermes plugins enable langfuse
 ```
+
+```bash
+# ~/.hermes/.env
+HERMES_LANGFUSE_PUBLIC_KEY=pk-lf-xxxxxxxx
+HERMES_LANGFUSE_SECRET_KEY=sk-lf-xxxxxxxx
+HERMES_LANGFUSE_BASE_URL=https://langfuse.example.internal   # 自架；未設定時送往 cloud.langfuse.com
+HERMES_LANGFUSE_CAPTURE=metadata                             # metadata | sanitized（預設）| full
+```
+
+> ⚠️ **資料外送**：預設的 `sanitized` 只遮蔽密鑰並截斷長度，**對話內容仍會送出**。機敏環境請自架 Langfuse，並從 `metadata` 開始。
 
 **Langfuse 提供**：
 
@@ -4976,47 +5621,55 @@ plugins:
 
 #### 9.5.1 Jittered Retry Backoff（v0.8.0）
 
-Hermes v0.8.0 內建指數退避 + 隨機抖動的重試機制：
+Hermes 對暫時性錯誤（限流、斷線、5xx）會先重試同一個供應商，間隔採指數退避加隨機抖動，用完次數才切換備援：
 
-```text
-重試間隔 = min(base_delay * 2^attempt + random_jitter, max_delay)
-
-第 1 次重試: ~1s + jitter
-第 2 次重試: ~2s + jitter
-第 3 次重試: ~4s + jitter
-第 4 次重試: ~8s + jitter
-最大間隔: 30s
+```yaml
+# ~/.hermes/config.yaml
+agent:
+  api_max_retries: 3          # 每個供應商的重試次數（預設 3，連同第一次共 4 次嘗試）
+  auto_recovery_cycles: 5     # 重試與備援都用完後，再等待 15／30／60／60／60 秒循環
 ```
 
 #### 9.5.2 Provider Failover
 
 ```yaml
-# 自動 failover 配置
-providers:
-  primary: anthropic
-  fallback:
-    - openrouter
-    - nous
-  
-  # 402 付費失敗 → 切換下一個
-  # 429 限流 → 指數退避
-  # 500 伺服器錯誤 → 切換下一個
-  # OAuth 過期 → 自動刷新
+# ~/.hermes/config.yaml — 頂層清單，依序嘗試；每一項都要有 provider 與 model
+fallback_providers:
+  - provider: openrouter
+    model: anthropic/claude-sonnet-5-6
+  - provider: nous
+    model: anthropic/claude-sonnet-5-6
+fallback:
+  min_switch_reset_seconds: 120   # 主要供應商 120 秒內就會恢復時，不切換
 ```
+
+```bash
+hermes fallback list
+hermes fallback check --live      # 實際送出極小的請求，確認每個備援都能用
+```
+
+| 錯誤 | 行為 |
+| --- | --- |
+| 429、5xx、逾時 | 重試後切換 |
+| 401、403、404 | 不重試，立即切換 |
+| 429 附有恢復時間 | 主要供應商停用到該時間為止；沒有附時間則由 60 秒起指數增加，最長 4 小時 |
+| 網路完全中斷（v1.1.0） | 保留進行中的工作並等待恢復，預設最長 360 分鐘（`agent.offline_wait_minutes`） |
+
+> ⚠️ **更正**：舊版範例的 `providers.primary`／`providers.fallback` 不是有效設定，寫了等於沒有備援。備援模型的資料政策可能與主要模型不同，切換清單須經過同樣的資料分級審核。
 
 #### 9.5.3 企業級錯誤處理建議
 
 | 錯誤場景 | 處理策略 |
 | ---------- | ---------- |
-| API 暫時不可用 | 指數退避重試（最多 4 次） |
-| Token 餘額不足（402） | 自動切換 Fallback Provider |
+| API 暫時不可用 | 指數退避重試（預設 3 次），再切換備援 |
+| Token 餘額不足（402） | 切換備援；Nous 方案的用量視窗上限例外，需設定 `fallback.on_usage_window: true` 才會切換 |
 | 速率限制（429） | 指數退避 + Jitter |
 | 模型不支援工具呼叫 | 顯示警告，建議切換模型 |
 | Context 溢出 | 自動 Compaction |
 | 工具執行失敗 | 重試或改用替代工具 |
 | 網路中斷 | 自動重連（Gateway 支援） |
 
-> **實務案例**：某金融企業使用 Hermes Agent 做 24/7 自動化監控。透過 Cron 排程每小時檢查系統健康度，搭配 Telegram 通知。Provider Failover 確保即使某個 API 當機，Agent 仍可用備援模型持續運作，系統可用性達 99.9%。
+> **情境示意（非真實案例）**：以 Cron 每小時檢查系統健康度並以 Telegram 通知時，備援供應商能處理「某一家 API 當機」，但處理不了「Gateway 主機本身當機」。後者要靠 9.4.3 的 `absent_over_time` 告警，由另一套系統監控。
 
 ### 9.6 Tips & Best Practices
 
@@ -5037,16 +5690,16 @@ providers:
 
 | 技巧 | 節省幅度 | 說明 |
 | ------ | ---------- | ------ |
-| 免費輔助模型 | ~60% | 使用 Nous Portal mimo-v2-pro 處理壓縮/摘要 |
-| 自動壓縮 | ~30% | 設定 `context.auto_compress: true` |
-| 模型分級 | ~50% | 簡單任務用小模型，複雜任務用大模型 |
+| 免費輔助模型 | 視用量而定 | 壓縮、標題等輔助任務指定 `:free` 模型（見 9.2.2） |
+| 自動壓縮 | 視對話長度而定 | `compression.enabled: true`（預設） |
+| 模型分級 | 視任務組成而定 | 簡單任務用小模型，複雜任務用大模型 |
 | `/insights` 監控 | - | 定期查看 Token 使用趨勢，識別浪費 |
 
 #### 9.6.3 安全運作
 
 | 技巧 | 說明 |
 | ------ | ------ |
-| `command_approval: smart` | 不要使用 `yolo` 模式在生產環境 |
+| `approvals.mode: smart` 或 `manual` | 不要在生產環境使用 `off`／`--yolo` |
 | 白名單機制 | 明確列出允許的指令，縮小攻擊面 |
 | Gateway `allowed_users` | 限制可與 Agent 對話的使用者 |
 | API Key 輪換 | 每 90 天輪換，使用 Vault 管理 |
@@ -5069,10 +5722,10 @@ providers:
 
 #### 9.7.1 資安揭露制度現況
 
-- **Nous Research 未自行發布任何 GitHub Security Advisory（GHSA）**：截至查證當下，官方倉庫的 Security Advisories 頁面顯示「There aren't any published security advisories」。目前可查得的多個 CVE（如 CVE-2026-9368 `execute_code` 沙箱繞過、CVE-2026-53869 WebSocket 端點缺少驗證、CVE-2026-11461 Session 解析授權繞過等）**均由第三方 CNA（主要為 VulDB）指派**，而非官方協調揭露流程；多筆 NVD 紀錄明確註記「vendor was contacted... but did not respond」。
-- 這與「原廠自行營運揭露／修補流程」是本質不同的資安治理姿態，企業評估時應納入採購風險考量，而非預設等同於有正式資安回應 SLA 的商用產品。
-- 另有 **CVE-2026-7396**（WeChat 平台轉接器路徑穿越，影響程度低）由第三方揭露。截至 2026-09-01 覆查，官方 Security Advisories 頁面仍顯示「There aren't any published security advisories」，此姿態未隨版本推進而改變。
-- 正向對照：Hermes 官方版本紀錄中**可查證的主動安全清理行動**相對積極——v0.13.0「The Tenacity Release」8 項 P0 安全修正、v0.16.0 修補 CVE-2026-48710（Starlette 上游漏洞）、v0.18.0 一次性清空全部 3 項 P0 與 493 項 P1 議題並公開宣示「持續維持零 P0/P1」、v0.21.0 的受保護指令檔與 Redaction Sweep（見 [9.1.5](#915-受保護指令檔與-v0210-安全強化波)），以及首次公開處置第三方供應鏈事件（Blender MCP 下架）。換言之：**專案回應已知內部議題積極，但對外部研究者的協調揭露回應機制尚未成熟**，兩者需分開評估。
+- **現況已改變：Nous Research 自 2026 年 11 月起發布官方 GitHub Security Advisory。** 截至 2026-12-28 共 4 筆，都有明確的影響範圍與修補版本（見 [9.9.1](#991-公開弱點與修補版本對照)）。在此之前，可查得的 CVE（如 CVE-2026-9368、CVE-2026-53869）均由第三方 CNA 指派，多筆 NVD 紀錄註記曾聯絡原廠但未獲回應。
+- 這是治理成熟度的實質進步，但仍**沒有**公開承諾修補時限。企業不應等同於有正式資安回應 SLA 的商用產品。
+- 另有 **CVE-2026-7396**（WeChat 平台轉接器路徑穿越，影響程度低）由第三方揭露。
+- 正向對照：Hermes 官方版本紀錄中**可查證的主動安全清理行動**相對積極——v0.13.0「The Tenacity Release」8 項 P0 安全修正、v0.16.0 修補 CVE-2026-48710（Starlette 上游漏洞）、v0.18.0 一次性清空全部 3 項 P0 與 493 項 P1 議題並公開宣示「持續維持零 P0/P1」、v0.21.0 的受保護指令檔與 Redaction Sweep（見 [9.1.5](#915-受保護指令檔與-v0210-安全強化波)），以及首次公開處置第三方供應鏈事件（Blender MCP 下架）。
 
 **第三方企業威脅模型（獨立觀點，非官方素材）**
 
@@ -5097,14 +5750,14 @@ providers:
 
 | 面向 | Hermes Agent | Claude Code／Codex CLI |
 | ------ | ------ | ------ |
-| 多平台訊息整合 | 強項（30+ 平台原生支援，同類產品中最完整） | 較弱（多聚焦 IDE／終端機） |
-| 持久記憶／自我學習 | 強項（Learning Loop + 9 種可插拔記憶後端） | 多需外部插件或手動維護 CLAUDE.md |
-| 程式碼導覽深度（LSP／AST 感知） | **早期評測所稱「缺乏原生 LSP／AST 整合」已不成立**：v0.14.0 起提供原生 LSP 語義診斷（`hermes lsp`，write_file／patch 後由真實 Language Server 分析），v0.21.0 另新增 ast-grep codemods 技能。惟大型程式碼庫的整體導覽體驗仍略遜 | 強項，原生深度整合、生態更成熟 |
+| 多平台訊息整合 | 強項（內建加上官方與社群外掛，同類產品中最完整） | 較弱（多聚焦 IDE／終端機） |
+| 持久記憶／自我學習 | 強項（Learning Loop + 多種可插拔記憶外掛） | 多需外部插件或手動維護 CLAUDE.md |
+| 程式碼導覽深度（LSP／AST 感知） | **早期評測所稱「缺乏原生 LSP／AST 整合」已不成立**：v0.14.0 起提供原生 LSP 語義診斷（v1.1.0 起**預設關閉**，以 `hermes config set lsp.enabled true` 開啟），v0.21.0 另新增 ast-grep codemods 技能。惟大型程式碼庫的整體導覽體驗仍略遜 | 強項，原生深度整合、生態更成熟 |
 | 測試套件穩定性 | 官方 AGENTS.md 明確警告「不建議直接執行 pytest」，反映環境耦合的脆弱性；v0.21.0 已導入 macOS／Windows 真實 OS CI 車道改善此問題 | 相對成熟 |
 | 多 Agent 協作機制 | **強項**：同時提供 delegate_task、Kanban、Bot Mode 群組、`hermes peer`、A2A v1.0 五種層次（見 [15.5](#155-五種多-agent-機制選型對照)） | 較單一，多以子代理委派為主 |
 | 授權與可自架性 | MIT，可完全自架、零強制雲端依賴 | 依產品而異，多數依賴官方雲端服務 |
 | 資料流向 | 獨立評測認為「軌跡資料回流用於官方模型訓練」的策略誘因值得留意；實務上自架版軌跡預設留在本機，需控管的是 Provider 資料層級與匯出行為（見 [6.10.2](#6102-trajectory-format軌跡格式)） | 依各家隱私條款而異 |
-| 發版節奏 | **極快**（約每 2–4 週一個 Minor，中間密集 patch），功能領先但版本追蹤成本高 | 相對穩定可預期 |
+| 發版節奏 | **極快**（v1.0.0 到 v1.1.2 相隔 20 天，期間有 10 個補丁版本），功能領先但版本追蹤成本高 | 相對穩定可預期 |
 
 > **企業建議**：Hermes Agent 的差異化優勢在於「多平台入口 + 持久記憶 + 自我學習」的**通用型助理與跨平台自動化場景**；若核心需求是**深度軟體工程／大型程式碼庫導覽**，建議將 Claude Code、Codex CLI 等納入並列評估，而非視為互斥的單選題——兩者也可透過 6.9 節 Plugin 系統或 `hermes import-agent`／`hermes migrate openclaw` 併存或漸進遷移。
 
@@ -5124,16 +5777,16 @@ Hermes Agent 軟體本體 **完全免費、MIT 授權、可無限自架**，訂�
 | 代管工具 | 底層服務 | 備註 |
 | ------ | ------ | ------ |
 | 網頁搜尋與擷取 | Firecrawl | — |
-| 圖片生成 | 9 種模型（含 FLUX 2、GPT Image、Ideogram V3） | — |
+| 圖片生成 | 多種模型（Krea、FLUX、GPT Image、Nano Banana、Seedream、Ideogram 等） | 清單常變動，以 `hermes tools` 顯示為準 |
 | 文字轉語音（TTS） | OpenAI TTS | — |
 | 瀏覽器自動化 | Browser Use | — |
 | **雲端終端沙箱** | Modal | **選購加購項目**，非方案內含 |
 
 **認證機制**：Hermes 在本機儲存 Portal 的 refresh token，**每次推論呼叫即時簽發短效 JWT**，而非長期存放 API Key——這對「工作站遭入侵時的憑證曝險面」是正面設計，值得在資安評估中列為加分項。Ultra 方案另享全方案中最高的速率限制。
 
-> ⚠️ **查證狀態未變**：上表金額於本次（2026-09-01）覆查時，官方定價頁 `portal.nousresearch.com/manage-subscription` **仍回應 HTTP 429**。數字係由多個獨立第三方來源交叉比對取得一致結果，**正式採購前務必至官方頁面或以 `/subscription` 指令於終端機內覆核**（v0.19.0 起支援）。
+> ⚠️ **查證狀態**：上表金額來自多個第三方來源交叉比對，**本次改版仍無法從官方定價頁取得一手數字**。正式採購前務必至官方頁面或以 `/billing` 指令覆核（舊的 `/subscription`、`/topup` 已於 v1.0.0 併入 `/billing`）。
 >
-> **完整 TCO 除訂閱費／API 費用外，企業還應納入**：(1) 自架基礎設施成本（VPS／K8s／GPU，見第十章）；(2) 內部整合與客製 Skill／Plugin 開發人力；(3) 因無官方 SLA（Hermes Cloud 目前仍為 Preview 階段，無正式運行時間承諾）而需自建的監控與備援機制；(4) **版本快速迭代（約每 2–4 週一個 Minor，中間另有密集 patch；光是 2026 年 8 月即發布 v0.20.1 至 v0.21.0 共 7 個版本）帶來的持續追蹤與回歸驗證人力**；(5) v0.21.0 提高委派預設併發後，若未主動設限而放大的推論支出。**開源 ≠ 零成本**，僅代表授權費為零。
+> **完整 TCO 除訂閱費／API 費用外，企業還應納入**：(1) 自架基礎設施成本（VPS／K8s／GPU，見第十章）；(2) 內部整合與客製 Skill／Plugin 開發人力；(3) 因無官方 SLA（Hermes Cloud 目前仍為 Preview 階段，無正式運行時間承諾）而需自建的監控與備援機制；(4) **版本快速迭代帶來的持續追蹤與回歸驗證人力**（v0.23.0 到 v1.1.2 不到兩個月，含兩次破壞性變更）；(5) 委派與 `/goal` 的上限在 v1.x 放寬後，若未主動設限而放大的推論支出。**開源 ≠ 零成本**，僅代表授權費為零。
 
 #### 9.7.5 生態系鎖定風險
 
@@ -5146,7 +5799,7 @@ Hermes 標榜「Model Agnostic、無廠商鎖定」，但企業仍應留意生�
 #### 9.7.6 企業導入前風險檢查清單
 
 - [ ] 已確認團隊內部具備 Python／TypeScript 除錯能力，可不完全依賴上游支援節奏
-- [ ] 已將「Nous Research 目前未自行發布 GHSA」納入資安治理評估，並規劃內部依 NVD／第三方情資的定期掃描（`hermes security audit` 為必要但非充分條件）
+- [ ] 已訂閱官方倉庫的 Security Advisories，並規劃內部依 NVD／第三方情資的定期掃描（`hermes security audit` 為必要但非充分條件）
 - [ ] 已針對核心工作負載（程式碼工程 vs. 跨平台助理／自動化）確認 Hermes 的能力定位是否匹配，而非僅因「開源、免費」而選型
 - [ ] 已將 Nous Portal 訂閱費用（如採用）以外的整合、監控、備援人力成本納入 TCO 試算，並以官方一手定價頁完成最終覆核
 - [ ] 已對將導入的任何社群 Skill／Plugin 完成權限與資料流向審查，而非僅依賴其成熟度標籤
@@ -5155,7 +5808,7 @@ Hermes 標榜「Model Agnostic、無廠商鎖定」，但企業仍應留意生�
 - [ ] **（v0.21.0）** 已確認 [Managed Scope](#48-managed-scope組織層級設定釘選) **未被誤當作權限控管邊界**，敏感 Secret 未放入全域可讀的 `/etc/hermes/.env`
 - [ ] **（v0.21.0）** 已就 **Bot Mode 預設開啟**做出明確治理決策（採用或關閉），而非因未察覺而預設啟用；並評估多 bot 並行的成本與稽核影響
 - [ ] **（v0.21.0）** 已將 `model_overrides` 這類「繞過官方目錄」的覆寫機制納入設定檔版本控管與變更審核流程
-- [ ] **（v0.21.0）** 已依實際預算調降 `delegate_task` 提高後的預設值（250 iterations／10 並行），並建立 `/usage`／`hermes insights` 的定期成本檢視機制
+- [ ] **（v1.1.0）** 已明確設定 `delegation.max_iterations` 與 `goals.max_turns`（預設分別為不設上限與 250），並建立 `/usage`／`hermes insights` 的定期成本檢視機制
 - [ ] 已針對「持久記憶為架構性攻擊面、EDR 無法偵測」規劃記憶內容審查、工具呼叫全量日誌與 SIEM 串接
 
 ### 9.8 Egress 憑證注入代理（iron-proxy）— 沙箱零信任外連
@@ -5184,7 +5837,7 @@ iron-proxy 的核心主張：**真實憑證永遠不進入沙箱**。沙箱拿�
 
 | 元件 | 位置 | 說明 |
 | ------ | ------ | ------ |
-| Host 端 daemon | `~/.hermes/bin/iron-proxy`，預設監聽 port 9090 | 以子行程形式由 Hermes 管理 |
+| Host 端 daemon | `~/.hermes/bin/iron-proxy`，預設監聽 port 9090（HTTP 另用 9091） | 以子行程形式由 Hermes 管理 |
 | 憑證基礎設施 | `~/.hermes/proxy/ca.crt`（公開）、`ca.key`（敏感，`0o600`） | 自簽 CA |
 | 設定與對應表 | `proxy.yaml`（允許清單）、`mappings.json`（代理權杖 ↔ 上游憑證對應） | — |
 
@@ -5231,7 +5884,7 @@ hermes egress setup
 # 3. 啟動 daemon
 hermes egress start
 
-# 查看狀態（對話中亦可用 /egress）
+# 查看狀態（對話中的 /egress 已於 v1.0.0 移除）
 hermes egress status
 ```
 
@@ -5257,15 +5910,28 @@ hermes egress status
 
 ### 9.9 v0.22／v0.23 新增的安全與治理議題
 
-#### 9.9.1 已知公開弱點（GitHub Advisory Database）
+#### 9.9.1 公開弱點與修補版本對照
 
-Nous Research **至今仍未在官方倉庫發布任何 Repository Security Advisory**（2026-11-08 以 `gh api repos/NousResearch/hermes-agent/security-advisories` 查證，結果為空）。但 GitHub Advisory Database 已收錄 10 筆 `hermes-agent`（pip 生態系）公告：
+**（1）官方倉庫發布的公告（2026-12-28 以 `gh api` 查證，共 4 筆）**
+
+| GHSA | CVE | 嚴重度 | 影響範圍 | 修補版本 | 摘要 |
+| --- | --- | --- | --- | --- | --- |
+| GHSA-jhq9-2fj9-wjvq | CVE-2026-153026 | High | <= 1.0.0 | **1.0.1** | Dashboard 的 git 檢視路由把查詢參數當成 git 選項，可覆寫或清空任意檔案 |
+| GHSA-p22p-9ph6-gmrh | CVE-2026-130164 | High | >= 0.21.6, < 0.23.2 | 0.23.2 | Bot 桌面的環境檔可對 Agent 主機上的行程設定任意環境變數 |
+| GHSA-8hwc-9vw4-p6q9 | CVE-2026-144411 | High | >= 0.20.1, < 0.21.1 | 0.21.1 | 訊息平台上任何獲准的使用者，都能以 `/goal gate add` 在主機執行指令 |
+| GHSA-rfch-f32v-386j | CVE-2026-153028 | Medium | <= 0.23.3 | 0.23.4 | 以 `--no-enable` 安裝的外掛可冒用已啟用外掛的名稱而執行 |
+
+> 🚨 **本手冊前一版的基準 v0.23.0 受其中 3 筆影響**（CVE-2026-130164、CVE-2026-153028、CVE-2026-153026）。仍在 v0.23.x 的環境應列為優先升級；v1.1.2 不在任何一筆的影響範圍內。
+
+**（2）GitHub Advisory Database 的 pip 生態系公告（共 13 筆，含上表的 CVE-2026-144411）**
 
 | GHSA | CVE | 嚴重度 | 影響範圍 | 首個修補版本 | 摘要 |
 | --- | --- | --- | --- | --- | --- |
 | GHSA-4pqm-j46f-795x | CVE-2026-53869 | High | < 0.16.0 | 0.16.0 | WebSocket 端點 DNS rebinding，可繞過 Host／Origin 驗證 |
 | GHSA-99f9-j8r3-p853 | CVE-2026-53870 | Medium | < 0.16.0 | 0.16.0 | `response_store.db`、`webhook_subscriptions.json` 以 0644 建立（全員可讀） |
 | GHSA-pmqc-57g8-c22c | CVE-2026-10224 | Medium | <= 0.19.0 | **未列出** | 資源耗用失控 |
+| GHSA-5p65-6hm5-c89p | CVE-2026-14625 | Low | >= 0.15.0, <= 0.19.0 | **未列出** | `shell.exec` 繞過執行前掃描 |
+| GHSA-xq87-v97r-jw5g | CVE-2026-14783 | Low | >= 0.13.0, < 0.17.0 | 0.17.0 | `skill_view` 路徑穿越 |
 | GHSA-xq8w-9jvx-gm3v | CVE-2026-10221 | Medium | <= 0.19.0 | **未列出** | Injection |
 | GHSA-mv8x-fg99-32mf | CVE-2026-10222 | Low | < 0.18.0 | 0.18.0 | Injection |
 | GHSA-33qv-c5qm-799v | CVE-2026-10223 | Low | < 0.15.0 | 0.15.0 | Injection |
@@ -5274,9 +5940,11 @@ Nous Research **至今仍未在官方倉庫發布任何 Repository Security Advi
 | GHSA-238w-f66p-w349 | CVE-2026-9353 | Medium | < 0.15.0 | 0.15.0 | Injection |
 | GHSA-wm96-9gfh-vvgq | CVE-2026-9368 | Medium | < 0.11.0 | 0.11.0 | Sandbox issue |
 
-> ⚠️ **判讀方式**：v0.23.0 不在上述任何一筆的宣告影響範圍內；但 CVE-2026-10224 與 CVE-2026-10221 沒有列出修補版本，**無法從公告本身確認修補狀態**（列入附錄 E.4）。另外，這些公告的 pip 版本號與 Hermes 的 Release 版本號是同一套 SemVer，但官方已停止發行 PyPI 套件，請以 Release tag 對照。企業應把以下查詢納入每月的弱點情資作業：
+> ⚠️ **判讀方式**：v1.1.2 不在上述任何一筆的宣告影響範圍內；但 CVE-2026-10224、CVE-2026-10221、CVE-2026-14625 沒有列出修補版本，**無法從公告本身確認修補狀態**（列入附錄 E.4）。另外，官方已停止發行 PyPI 套件，而且多數官方公告沒有同步到 pip 資料庫，**只掃 pip 會漏掉官方公告**，因此兩個來源都要查：
 >
 > ```bash
+> gh api repos/NousResearch/hermes-agent/security-advisories \
+>   --jq '.[] | [.ghsa_id, .cve_id, .severity, .published_at[0:10]] | @tsv'
 > gh api "advisories?ecosystem=pip&affects=hermes-agent&per_page=50" \
 >   --jq '.[] | [.ghsa_id, .cve_id, .severity, .published_at[0:10]] | @tsv'
 > hermes security audit --json --fail-on high     # 依賴、MCP、外掛的供應鏈稽核
@@ -5298,12 +5966,12 @@ v0.22.0 移除了內建的 tirith 掃描器。下列機制仍在，應改為企�
 - **Catalog 審核是單一時間點的人工審閱**，不是安全稽核；只代表「被釘選的那個 commit 有人看過」。
 - **Desktop 外掛無沙箱**：`desktop/plugin.js` 在 App 內與 App 本身同權限執行。
 - **Python 外掛預設在主行程執行**：企業應設定 `plugins.isolation: host`，讓第三方外掛在每個 Profile 獨立的行程中執行（見 6.9 節）。
-- **自動更新要審慎**：`hermes plugins auto-update` 會套用 Catalog 中經審核的新 pin，但等於把變更時程交給上游；受管環境建議關閉自動更新，改走內部變更流程。
+- **自動更新在 v1.1.0 起預設開啟**：等於把變更時程交給上游；受管環境建議關閉，改走內部變更流程（見 9.10.5）。
 - **禁止執行期自動安裝**：`security.allow_lazy_installs: false` 可阻止 Hermes 在執行中自動安裝外掛或依賴（代價是升級時遷移出核心的 Provider 不會被自動補裝，需手動安裝）。
 
 #### 9.9.4 Webapp 與遠端存取
 
-- Webapp 預設關閉；開啟後，**登入者即等同主機上執行 Hermes 的 OS 使用者**，可執行任意指令。
+- Webapp 預設關閉；開啟後，**登入者即等同主機上執行 Hermes 的 OS 使用者**，可執行任意指令，也能使用已儲存的其他機器連線。
 - 非 loopback 存取必須啟用 Dashboard 登入閘門；對外網路請使用 OAuth/OIDC 並強制 HTTPS（`webapp.public_url`）。
 - 優先使用 SSH tunnel、Tailscale 或企業 VPN；`hermes webapp --sign-out` 可一次登出所有瀏覽器。
 
@@ -5318,7 +5986,7 @@ v0.22.0 移除了內建的 tirith 掃描器。下列機制仍在，應改為企�
 
 #### 9.9.6 Session 保存與稽核
 
-v0.22.0 的 release notes 寫「`sessions.auto_prune` 預設開啟」，但 **v0.23.0 的原始碼與文件都是預設關閉**，改為在磁碟空間不足時詢問一次（`/autoprune on|off|later`）。有稽核保存義務的組織，應明確寫入設定，而不是依賴預設值：
+v0.22.0 的 release notes 寫「`sessions.auto_prune` 預設開啟」，但 **v0.23.0 起的原始碼與文件都是預設關閉**（v1.1.2 相同），改為在磁碟空間不足時詢問一次（`/autoprune on|off|later`）。有稽核保存義務的組織，應明確寫入設定，而不是依賴預設值：
 
 ```yaml
 # ~/.hermes/config.yaml
@@ -5332,7 +6000,190 @@ hermes sessions export --format md --redact --older-than 90d --dry-run   # 先�
 hermes sessions archive --older-than 180d --yes
 ```
 
-### 9.10 本章審查與驗證清單
+### 9.10 v1.0／v1.1 新增的安全與治理機制
+
+#### 9.10.1 逐工具權限 approvals.tools
+
+`approvals.deny` 只能管終端機指令。`approvals.tools`（v1.1.0）可對**任何**工具設定權限，包括 MCP 與外掛工具。
+
+```yaml
+# ~/.hermes/config.yaml
+approvals:
+  tools:
+    send_message: ask                          # 對外發訊息前一律詢問
+    "send_message(target=discord:*)": deny     # 特定目的地一律禁止
+    "mcp__*__delete*": deny                    # 所有 MCP 伺服器的刪除類工具
+    "mcp__gmail__*send*": ask
+```
+
+| 規則 | 說明 |
+| --- | --- |
+| 最嚴格者優先 | `deny` > `ask` > `allow`，與書寫順序無關 |
+| 不受 YOLO 影響 | `ask` 與 `deny` 在 `--yolo`／`approvals.mode: off` 下仍然有效 |
+| 沒有人能回答時 | `ask` 等同拒絕（Cron、`chat -q`、Webhook） |
+| 寫錯時 | 值不是 `allow`／`ask`／`deny` 或格式錯誤，該呼叫會被**阻擋**，不會悄悄略過 |
+
+> ✅ **如何驗證**（不會真的執行工具）：
+>
+> ```bash
+> hermes approvals test --tool send_message --args '{"target": "discord:123"}'; echo "exit=$?"
+> hermes approvals test --tool mcp__jira__delete_issue --args '{}'; echo "exit=$?"
+> ```
+>
+> 兩者都應該是 `exit=3`（拒絕）；2 代表詢問、0 代表允許。本手冊以 v1.1.2 實測結果相符，可直接放進 CI。
+
+#### 9.10.2 技能撤銷清單
+
+Hermes 維護一份已知惡意技能的清單，比對**來源倉庫**或**檔案內容雜湊**，不比對名稱。
+
+- 無法安裝、更新或載入；`--force` 與 `--yes` 都不能略過。
+- 已安裝者會被停用但不會刪除，須自行執行 `hermes skills uninstall <name>`。
+- 清單會線上更新，離線時使用內附清單與 `~/.hermes/cache/revoked-skills.json`。
+
+> 🚨 **看到撤銷通知時，移除技能是不夠的。** 若該技能曾經執行過，應視為電腦已遭入侵：從**另一台乾淨的裝置**更換密碼與 API Key，並依公司資安事件流程通報。反過來說，沒有看到通知也不能證明安全，因為惡意程式可能已刪除安裝紀錄。
+
+> ✅ **如何驗證**：`hermes skills list` 與 `hermes skills audit` 沒有撤銷通知；手動複製進來的技能沒有來源紀錄，只能比對內容雜湊，仍須人工審查。
+
+#### 9.10.3 密鑰隔離與環境變數傳遞
+
+v1.1.0 起，Agent 在終端機執行的指令**看不到** Hermes 的 Provider 金鑰、外掛密鑰與 MCP 標頭中的密鑰。升級後若有腳本突然讀不到環境變數，多半是這個原因。
+
+```yaml
+# ~/.hermes/config.yaml — 只列出腳本真正需要的「非 Hermes」變數
+terminal:
+  env_passthrough:
+    - INTERNAL_API_TOKEN
+    - BUILD_NUMBER
+```
+
+| 執行環境 | 預設看得到什麼 |
+| --- | --- |
+| `terminal`（本機後端） | 一般環境變數；Hermes 與外掛的密鑰被移除 |
+| `execute_code` | 名稱含 `KEY`、`TOKEN`、`SECRET` 等字樣的變數一律移除 |
+| `terminal`（Docker 後端） | 預設什麼都不傳入，也不再掛載家目錄 |
+| MCP stdio 子行程 | 只有 `PATH`、`HOME` 等基本變數，加上該伺服器 `env:` 明確宣告的項目 |
+
+> ⚠️ 不要把 Provider 金鑰寫進 `env_passthrough`，Hermes 會拒絕。沙箱需要呼叫模型 API 時，請使用 [9.8 節 iron-proxy](#98-egress-憑證注入代理iron-proxy-沙箱零信任外連)。
+
+> ✅ **如何驗證**：請 Agent 執行 `env | cut -d= -f1 | sort`（只列名稱、不印值），清單中不應出現 `ANTHROPIC_API_KEY`、`TELEGRAM_BOT_TOKEN` 等名稱。
+
+#### 9.10.4 遠端 Agent 操作本機與 SSH 機器
+
+**（1）讓遠端 Agent 使用你的電腦**：Desktop 連到遠端 Gateway、SSH 或 Hermes Cloud 時，該 Agent 第一次要動用你的電腦會跳出「Let … use this computer?」卡片。
+
+| 重點 | 說明 |
+| --- | --- |
+| 授權單位 | 每個 Agent 各自一次；允許後**不再逐次詢問**，只剩一般的指令審批 |
+| YOLO 的影響 | `/yolo` 會連同本機指令的審批一起略過 |
+| 設定存放處 | 你的電腦，Agent 無法修改 |
+| 關閉後 | 立即拒絕新的呼叫，但**已在背景執行的程序會繼續跑**，要自行停止 |
+| 排除範圍 | 訊息平台來的對話一律不能使用你的電腦 |
+
+**（2）讓 Agent 使用其他 SSH 機器**：在 Agent 所在的主機登錄。
+
+```bash
+hermes machines add gpu-box me@192.168.0.50 --description "GPU 主機：建置與測試"
+hermes machines test            # 檢查連線並更新硬體資訊
+hermes machines list
+hermes machines deny gpu-box    # 保留登錄，但不讓 Agent 使用
+```
+
+> **企業建議**：以**專用低權限帳號**登錄 SSH 機器，不要用個人帳號；共用的 Agent（例如團隊的程式碼審查 Agent）應在每位成員的 Desktop 關閉「This computer」。
+
+> ✅ **如何驗證**：`hermes machines list` 只列出核准的主機；在 Desktop 逐一檢視 Agents → 該 Agent → What it can use → This computer 的開關。後者需要圖形介面，本手冊未在本機實測。
+
+#### 9.10.5 外掛自動更新與權限
+
+`plugins.auto_apply` 在 v1.1.0 起預設為 `true`，Gateway 每日檢查並套用更新。
+
+| 更新內容 | 自動套用？ |
+| --- | --- |
+| 一般程式修改、權限不變 | ✅ 會 |
+| 新增工具、hook、能力、環境變數或 MCP 啟動指令 | ❌ 保留待審；**已啟用的官方（`tier: official`）外掛例外，會直接套用** |
+| 以 `--ref` 釘選其他 commit | ❌ 不動 |
+
+```bash
+hermes plugins auto-update off              # 受管環境：關閉自動套用
+hermes plugins update                       # 審閱後手動更新
+hermes plugins install <name> --ref <commit>   # 釘選版本
+```
+
+> ✅ **如何驗證**：`hermes config get plugins.auto_apply` 為 `false`；`hermes plugins list` 的 commit 與內部核准清單一致。每個 Profile 各自有設定，要逐一檢查。
+
+#### 9.10.6 Webhook V2 簽章驗證
+
+v1.0.0 起，通用 Webhook 只接受 V2 簽章。舊的 `X-Webhook-Signature` 只簽內容，攔截到的請求可以重送；V2 把時間戳記一起簽進去，超過 300 秒就失效。
+
+```yaml
+# ~/.hermes/config.yaml
+platforms:
+  webhook:
+    enabled: true
+    extra:
+      port: 8644
+      routes:
+        deploy:
+          secret: "${DEPLOY_WEBHOOK_SECRET}"
+          signature: generic        # generic | github | gitlab | linear；一定要指定
+          prompt: "服務 {service} 部署狀態為 {status}，請整理可能原因"
+          deliver: log
+```
+
+```python
+"""送出帶 V2 簽章的 Webhook。金鑰從環境變數讀取，不寫進程式。"""
+import hashlib
+import hmac
+import json
+import os
+import sys
+import time
+import urllib.request
+
+
+def sign_v2(secret: str, body: bytes, timestamp: int) -> str:
+    """簽的是「<timestamp>.<原始 body>」，不是只簽 body。"""
+    return hmac.new(secret.encode(), str(timestamp).encode() + b"." + body, hashlib.sha256).hexdigest()
+
+
+def send(url: str, secret: str, payload: dict) -> int:
+    body = json.dumps(payload, ensure_ascii=False).encode()   # 先定稿 body，再簽章
+    ts = int(time.time())
+    req = urllib.request.Request(url, data=body, method="POST", headers={
+        "Content-Type": "application/json",
+        "X-Webhook-Timestamp": str(ts),
+        "X-Webhook-Signature-V2": sign_v2(secret, body, ts),
+    })
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return resp.status
+
+
+if __name__ == "__main__":
+    print(send(sys.argv[1], os.environ["DEPLOY_WEBHOOK_SECRET"], {"service": "billing", "status": "failed"}))
+```
+
+```bash
+export DEPLOY_WEBHOOK_SECRET="$(cat /run/secrets/deploy_webhook)"
+python webhook_v2.py http://127.0.0.1:8644/webhooks/deploy       # 成功時印出 202
+```
+
+**實測結果**（v1.1.2 真實 Gateway，路由設定為 `signature: generic`）：
+
+| 送出的請求 | 回應 |
+| --- | --- |
+| 正確的 V2 簽章 | 202 |
+| 只有舊的 V1 標頭 | 404 `Unknown route: deploy` |
+| 時間戳記為 400 秒前 | 404 |
+| 有簽章、缺少時間戳記 | 404 |
+| 簽章後修改內容 | 404 |
+| 路由名稱不存在 | 404 |
+
+> ⚠️ **排錯重點**：簽章錯誤與路由不存在的回應**刻意相同**，避免外人探測路由名稱。真正原因請看 `hermes logs errors`，會寫明是時間戳記過期、缺少標頭或簽章錯誤。release notes 稱回應為 401，與 v1.1.2 的實際行為不同。
+>
+> ⚠️ **遷移時要同時換密鑰**：曾用 V1 的路由若沿用舊密鑰，而且沒有指定 `signature`，攔截到的 V1 請求改掛 GitHub 標頭後仍可能通過。
+>
+> ⚠️ **簽章只證明「誰送的」，不證明「內容可信」**：PR 標題、留言等欄位仍可能含有提示注入。請用具名欄位（`{service}`）而不是整包內容，並限制該路由可用的工具。
+
+### 9.11 本章審查與驗證清單
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
@@ -5345,12 +6196,17 @@ hermes sessions archive --older-than 180d --yes
 | 7 | 弱點情資已更新 | 執行 9.9.1 的 `gh api` 查詢 | 沒有影響目前版本的新公告；若有，已建立處置工單 |
 | 8 | Session 保存符合政策 | `hermes config get sessions.auto_prune`、`retention_days` | 與組織保存政策一致，且明確寫在設定檔中 |
 | 9 | 成本上限已設定 | `hermes config get delegation.max_concurrent_children`；檢查付費 MCP 的 `spend_limit` | 有明確上限 |
+| 10 | 逐工具權限有效 | `hermes approvals test --tool send_message --args '{"target":"discord:1"}'` | exit code 與政策一致（0 允許、2 詢問、3 拒絕） |
+| 11 | Webhook 只收 V2 且已鎖定格式 | 送出只有 `X-Webhook-Signature` 的請求；檢查每條路由的 `signature` | 回 404；每條路由都有 `signature` |
+| 12 | 外掛更新政策明確 | `hermes config get plugins.auto_apply` | 受管環境為 `false` |
+| 13 | 監控能發現「無回報」 | 停止測試環境的 Gateway 5 分鐘以上 | `HermesGatewayAbsent` 觸發 |
+| 14 | 備援可用 | `hermes fallback check --live` | 每一項皆成功 |
 
 ---
 
 ## 第十章：部署與維運（DevOps）
 
-> **本章前提（v0.23.0）**：每台主機（或每個 Pod）只能有**一個** Gateway 擁有 `state.db`。官方映像是 Docker Hub 的 `nousresearch/hermes-agent`，資料掛載在 `/opt/data`，Gateway 以 `gateway run` 啟動，並在容器內由 s6-overlay 監督。下列範例都依此設計，並已通過 YAML 結構驗證（見 10.6 節與附錄 E.3）。
+> **本章前提（v1.1.2）**：每台主機（或每個 Pod）只能有**一個** Gateway 擁有 `state.db`。官方映像是 Docker Hub 的 `nousresearch/hermes-agent`，**標籤必須帶 `v`**（`v1.1.2` 存在、`1.1.2` 不存在），資料掛載在 `/opt/data`，Gateway 以 `gateway run` 啟動，並在容器內由 s6-overlay 監督。下列範例都依此設計，並已通過 YAML 結構驗證（見 10.6 節與附錄 E.3）；**未在真實叢集部署**。
 
 ### 10.1 Docker 部署
 
@@ -5360,7 +6216,7 @@ hermes sessions archive --older-than 180d --yes
 
 ```dockerfile
 # Dockerfile.production — 以官方映像為基底（版本請與 Release tag 一致）
-FROM nousresearch/hermes-agent:0.23.0
+FROM nousresearch/hermes-agent:v1.1.2
 
 USER root
 # 只加裝企業必要的工具；套件清單納入軟體資產管理
@@ -5381,13 +6237,15 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
 
 > ⚠️ **更正**：舊版範例的 `HEALTHCHECK CMD hermes doctor --quick` 中，`--quick` 旗標不存在；以 `python:3.11-slim` 自建並手動安裝 Node.js 26 的做法，也與 v0.22.0 起「Python 3.14 + PM 管理 Node.js」的官方執行環境不一致。
 
+> ⚠️ **更正（v10.0.0）**：前一版使用 `hermes-agent:0.23.0`，但 Docker Hub 上沒有這個標籤，`docker pull` 會失敗；正確是 `v0.23.0`。這是查詢 Docker Hub API 逐一確認的結果。
+
 #### 10.1.2 Docker Compose 生產部署
 
 ```yaml
 # docker-compose.production.yml
 services:
   hermes:
-    image: corp/hermes:0.23.0-1          # 由 Dockerfile.production 建置的衍生映像
+    image: corp/hermes:v1.1.2-1         # 由 Dockerfile.production 建置的衍生映像
     container_name: hermes
     restart: unless-stopped
     command: gateway run
@@ -5399,6 +6257,7 @@ services:
       - ./secrets/hermes.env             # 權限 0600；僅含 bootstrap token 與 API_SERVER_KEY
     environment:
       - API_SERVER_ENABLED=true
+      - API_SERVER_HOST=0.0.0.0          # 容器內監聽所有介面，否則連接埠對應無效
     deploy:
       resources:
         limits:
@@ -5421,7 +6280,7 @@ docker exec hermes hermes doctor
 docker exec hermes hermes profile create team-ops           # 新增 Profile：同一容器、同一 Gateway
 ```
 
-> 💡 **一個容器、多個 Profile**：v0.22.0 起官方建議以單一容器服務多個 Profile（s6 會為每個 Profile 監督 Gateway 槽位），而不是每個 Profile 一個容器；這樣只有一份映像與快取、一個備份目錄。只有在需要 OS 層級隔離（不同 UNIX 使用者、不同資料分級）時才拆成多個容器，而且每個容器要使用**自己的** volume。
+> 💡 **一個容器、多個 Profile**：官方建議以單一容器服務多個 Profile（s6 會為每個 Profile 監督 Gateway 槽位），而不是每個 Profile 一個容器；這樣只有一份映像與快取、一個備份目錄。只有在需要 OS 層級隔離（不同 UNIX 使用者、不同資料分級）時才拆成多個容器，而且每個容器要使用**自己的** volume。
 
 ### 10.2 Kubernetes 部署
 
@@ -5455,7 +6314,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: hermes
-          image: registry.corp.example/hermes:0.23.0-1
+          image: registry.corp.example/hermes:v1.1.2-1
           imagePullPolicy: IfNotPresent
           args: ["gateway", "run"]
           ports:
@@ -5464,6 +6323,8 @@ spec:
           env:
             - name: API_SERVER_ENABLED
               value: "true"
+            - name: API_SERVER_HOST         # 預設 127.0.0.1，kubelet 的探測與 Service 都連不到
+              value: "0.0.0.0"
           envFrom:
             - secretRef:
                 name: hermes-secrets        # API_SERVER_KEY、BWS_ACCESS_TOKEN 等
@@ -5521,9 +6382,29 @@ metadata:
 type: Opaque
 stringData:
   API_SERVER_KEY: "replace-with-a-long-random-string"   # 正式環境請改用 External Secrets／Sealed Secrets
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hermes-api
+  namespace: ai-agents
+spec:
+  podSelector:
+    matchLabels:
+      app: hermes
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: agent-facade          # 只允許第八章的 Facade 連入
+      ports:
+        - port: 8642
 ```
 
-> ⚠️ **更正**：舊版範例使用 `replicas: 2`、`RollingUpdate`（`maxSurge: 1`），並以 `ReadWriteMany` PVC 讓多個 Pod 共用資料。在 v0.23.0 中，這會讓兩個 Gateway 同時寫入同一個 `state.db`，造成鎖定錯誤甚至資料毀損；健康檢查用的 `hermes doctor --quick` 旗標也不存在。需要水平擴展時，請依團隊**分成多個 Deployment**，各自有自己的 PVC（見 2.5 節）。
+> ⚠️ **更正**：（1）早期範例使用 `replicas: 2`、`RollingUpdate`，並以 `ReadWriteMany` PVC 讓多個 Pod 共用資料，這會讓兩個 Gateway 同時寫入同一個 `state.db`，造成鎖定錯誤甚至資料毀損。（2）前一版漏了 `API_SERVER_HOST`，API Server 只聽 Pod 內的 loopback，`startupProbe` 會一直失敗，**Pod 永遠不會 Ready**。需要水平擴展時，請依團隊**分成多個 Deployment**，各自有自己的 PVC（見 2.5 節）。
+>
+> 💡 監聽 `0.0.0.0` 之後，防線變成 `API_SERVER_KEY` 與 NetworkPolicy。NetworkPolicy 要叢集的 CNI 支援才會生效；kubelet 探測是否受限也因 CNI 而異，套用後請確認 Pod 仍為 Ready。
 
 #### 10.2.2 PersistentVolumeClaim
 
@@ -5559,7 +6440,7 @@ on:
   workflow_dispatch:
     inputs:
       hermes_version:
-        description: "官方 Release 版本（例如 0.23.0）"
+        description: "官方 Release tag（例如 v1.1.2，須含 v）"
         required: true
   pull_request:
     paths: ["deploy/hermes/**"]
@@ -5574,11 +6455,14 @@ jobs:
       contents: read
       packages: write
     env:
-      HERMES_VERSION: ${{ inputs.hermes_version || '0.23.0' }}
+      HERMES_VERSION: ${{ inputs.hermes_version || 'v1.1.2' }}
       IMAGE: ghcr.io/${{ github.repository_owner }}/hermes
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate version input
+        run: |
+          [[ "$HERMES_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "invalid version"; exit 1; }
       - name: Build derived image
         run: |
           sed -i "s|^FROM nousresearch/hermes-agent:.*|FROM nousresearch/hermes-agent:${HERMES_VERSION}|" deploy/hermes/Dockerfile.production
@@ -5587,7 +6471,7 @@ jobs:
       - name: Smoke test
         run: |
           docker run --rm "$IMAGE:${HERMES_VERSION}-${GITHUB_RUN_NUMBER}" --version | tee version.txt
-          grep -q "v${HERMES_VERSION}" version.txt
+          grep -qF "${HERMES_VERSION}" version.txt
 
       - name: Supply-chain audit (fails on high)
         run: |
@@ -5600,12 +6484,16 @@ jobs:
 
       - name: Push
         if: github.event_name == 'workflow_dispatch'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # 以環境變數傳入，不要直接內插到腳本
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:${HERMES_VERSION}-${GITHUB_RUN_NUMBER}"
 ```
 
-> 💡 **審查重點**：舊版 Pipeline 在 CI 中執行 `pip install -e ".[all,dev]"` 與 `safety check`，把 Hermes 當成自家應用程式建置，這與官方「不支援建置 wheel／sdist」的立場不符，也不會產生可部署的官方執行環境。另外，`config check` 只檢查設定版本與環境變數，**不檢查未知鍵**；設定鍵的正確性請在 PR 階段以附錄 E 的 `check_doc.py` 或 `hermes config set` 驗證。
+> 💡 **審查重點**：（1）Pipeline 不應以 `pip install -e ".[all,dev]"` 重新建置 Hermes，官方不支援這種交付方式。（2）`config check` 只檢查設定版本與環境變數，**不檢查未知鍵**；設定鍵的正確性請在 PR 階段以附錄 E.3 的驗證方式檢查。（3）使用者輸入與 secrets 都以環境變數傳入並先驗證格式，避免 GitHub Actions 的腳本注入。（4）`security audit` 可能因上游尚無修補版本而長期失敗；請建立有期限的例外紀錄，不要直接刪掉這一步。
+>
+> ℹ️ `--version` 在官方映像中的確切輸出格式未在本機驗證（本手冊以原始碼安裝，顯示 `vunknown`），第一次執行時請檢視 `version.txt` 再決定比對字串。
 
 ### 10.4 升級與回退
 
@@ -5620,7 +6508,7 @@ spec:
 
 升級流程：
 
-1. 執行 `kubectl exec deploy/hermes -- hermes backup -o /opt/data/backups/pre-0.23.0.zip`，建立完整備份。
+1. 執行 `kubectl exec deploy/hermes -- hermes backup -o /opt/data/backups/pre-v1.1.2.zip`，建立完整備份，並**複製到 PVC 之外**。
 2. 修改 Deployment 的映像標籤後 `kubectl apply`。Recreate 會先停止舊 Pod（`terminationGracePeriodSeconds` 讓 Gateway 排空對話），再啟動新 Pod。
 3. 容器啟動時會先執行非互動式的設定 schema 遷移，並在 `config.yaml`／`.env` 旁寫入帶時間戳的備份；需要先人工檢查時，可設定 `HERMES_SKIP_CONFIG_MIGRATION=1`。
 4. 驗證：`kubectl exec deploy/hermes -- hermes doctor`，並確認 `/health` 為 200。
@@ -5635,7 +6523,7 @@ hermes update                  # 依 stable 通道升到最新 Release
 hermes doctor                  # 升級後驗證
 ```
 
-> ⚠️ **回退限制（v0.23.0）**：新版 Gateway 一旦寫入 `state.db`，舊版本就**不能**再使用該資料庫。`hermes update` 會拒絕切回早於 Gateway 執行期的版本；正在執行的 Gateway 若被切回舊版，約 30 秒內會自行停止。要回退，必須先 `hermes gateway stop`，切回舊版後，再還原升級前的快照（`/snapshot restore <id>`）或完整備份（`hermes import <backup.zip>`）；升級後新增的對話不在還原範圍內。
+> ⚠️ **回退限制**：新版 Gateway 一旦寫入 `state.db`，舊版本就**不能**再使用該資料庫。`hermes update` 會拒絕切回早於 Gateway 執行期的版本；正在執行的 Gateway 若被切回舊版，約 30 秒內會自行停止。要回退，必須先 `hermes gateway stop`，切回舊版後，再還原升級前的快照（在 CLI 對話中執行 `/backup snapshot restore <id>`）或完整備份（`hermes import <backup.zip>`）；升級後新增的對話不在還原範圍內。
 
 ### 10.5 災難復原（DR）
 
@@ -5686,7 +6574,7 @@ hermes doctor
 hermes sessions list --limit 5
 ```
 
-> ⚠️ **更正**：舊版腳本以 `sqlite3 "$HERMES_HOME/sessions.db" ".backup ..."` 備份 Session，但 v0.23.0 的資料庫是 `state.db`；而且逐檔複製會漏掉 `auth.json`、各 Profile 與 cron 狀態。請改用 `hermes backup`。
+> ⚠️ **更正**：早期腳本以 `sqlite3 "$HERMES_HOME/sessions.db" ".backup ..."` 備份 Session，但實際的資料庫是 `state.db`；而且逐檔複製會漏掉 `auth.json`、各 Profile 與 cron 狀態。請改用 `hermes backup`。
 
 #### 10.5.3 RTO / RPO 建議
 
@@ -5694,10 +6582,10 @@ hermes sessions list --limit 5
 | --- | --- | --- | --- |
 | 單一 Pod／容器故障 | 0（同一個 volume） | < 5 分鐘 | s6／K8s 自動重啟；Recreate 重新掛載同一個 PVC |
 | 節點或磁碟故障 | 最近一次快照或備份 | < 1 小時 | 從 VolumeSnapshot 或 `hermes import` 還原到新節點 |
-| 誤操作（刪除技能、錯誤升級） | 最近一次快速快照 | < 30 分鐘 | `/snapshot restore <id>`；技能可用 `hermes curator rollback` |
+| 誤操作（刪除技能、錯誤升級） | 最近一次快速快照 | < 30 分鐘 | `/backup snapshot restore <id>`；技能可用 `hermes curator rollback` |
 | 機房級災難 | 24 小時（每日異地備份） | < 4 小時 | 異地主機解密 `hermes import`，重新綁定訊息平台 Token |
 
-> **實務案例**：某銀行團隊在 Kubernetes 上依「研發」「維運」分成兩個 Deployment，各自使用 RWO 的 SSD PVC；每日 02:00 由 CronJob 以 `kubectl exec` 執行 `hermes backup`，並以 age 加密後上傳到啟用 Object Lock 的 S3。每季在隔離環境做一次還原演練，量測實際 RTO。
+> **情境示意（非真實案例）**：依「研發」「維運」分成兩個 Deployment，各自使用 RWO 的 SSD PVC；每日 02:00 由 CronJob 以 `kubectl exec` 執行 `hermes backup`，以 age 加密後上傳到啟用 Object Lock 的 S3；每季在隔離環境做一次還原演練，量測實際 RTO。上表的 RPO／RTO 為建議起點，不是量測結果。
 
 ### 10.6 本章審查與驗證清單
 
@@ -5706,11 +6594,13 @@ hermes sessions list --limit 5
 | 1 | 單一狀態擁有者 | `kubectl get deploy hermes -o jsonpath='{.spec.replicas} {.spec.strategy.type}'` | `1 Recreate` |
 | 2 | PVC 存取模式 | `kubectl get pvc hermes-data -o jsonpath='{.spec.accessModes}'` | `["ReadWriteOnce"]`，且非 NFS 儲存類別 |
 | 3 | 健康檢查正確 | `kubectl describe pod -l app=hermes` | Probe 為 `http-get :api/health`；沒有 `doctor --quick` |
-| 4 | API Server 未對外裸露 | `kubectl get svc hermes`；`docker port hermes` | Service 為 ClusterIP；Docker 只綁 `127.0.0.1` |
-| 5 | 映像版本已釘選 | 檢查 Deployment／compose 的 image | 使用 `X.Y.Z` 或 digest，與 Release tag 一致 |
+| 4 | API Server 未對外裸露 | `kubectl get svc,networkpolicy -n ai-agents`；`docker port hermes` | Service 為 ClusterIP 且有 NetworkPolicy；Docker 只綁 `127.0.0.1` |
+| 5 | 映像版本已釘選 | 檢查 Deployment／compose 的 image；`docker manifest inspect nousresearch/hermes-agent:v1.1.2` | 使用 `vX.Y.Z` 或 digest，不用 `latest`、`stable`；標籤確實存在 |
 | 6 | 備份可還原 | 在隔離環境執行 10.5.2 的還原演練 | `hermes doctor` 通過，Session 數量與來源相符 |
 | 7 | 備份已加密 | 檢查備份儲存位置 | 只有 `.age`（或同等加密格式）檔案 |
 | 8 | YAML 結構有效 | 以 `kubectl apply --dry-run=server -f k8s/` 或附錄 E.3 的 `validate_k8s.py` | 沒有錯誤；斷言 `replicas == 1`、`strategy == Recreate`、`accessModes == [ReadWriteOnce]` 成立 |
+| 9 | API Server 可從 Pod 外連線 | `kubectl run probe --rm -it --restart=Never --image=curlimages/curl -l app=agent-facade -n ai-agents -- curl -fsS http://hermes:8642/health` | 回傳 `"status": "ok"`；不帶 Token 呼叫 `/v1/models` 為 401 |
+| 10 | Pipeline 沒有內插輸入 | 在 `run:` 區塊搜尋 `${{` | 沒有結果 |
 
 ---
 
@@ -5725,7 +6615,7 @@ Hermes Agent 的版本號與 Git tag 規則在 v0.21.6 改變過一次，查證�
 | 期間 | 版本號 | Git tag 範例 | 說明 |
 | --- | --- | --- | --- |
 | v0.21.5（2026-09-24）以前 | 語義化版本 | `v2026.8.31`（日期式） | GitHub Release 名稱寫成「Hermes Agent v0.21.0 (v2026.8.31)」 |
-| v0.21.6（2026-10-08）起 | 語義化版本 | `v0.21.6`、`v0.22.0`、`v0.23.0` | 由新的穩定發行管線產出；原始碼安裝預設只在這些 tag 之間移動 |
+| v0.21.6（2026-10-08）起 | 語義化版本 | `v0.21.6`、`v0.23.0`、`v1.0.0`、`v1.1.2` | 由新的穩定發行管線產出；原始碼安裝預設只在這些 tag 之間移動 |
 
 ```bash
 # 查詢最新穩定版與本機版本
@@ -5771,7 +6661,7 @@ hermes update --yes            # 免確認（CI／自動化），等同 -y
 #   Windows：MSIX 由 App Installer 更新；Microsoft Store 版由 Store 更新
 
 # 方式 3：Docker（容器內不支援 hermes update）
-docker pull nousresearch/hermes-agent:0.23.0
+docker pull nousresearch/hermes-agent:v1.1.2
 docker compose up -d           # 以新映像重建容器；資料 volume 保留
 
 # 方式 4：Nix
@@ -5908,7 +6798,7 @@ hermes doctor
 | **Homebrew／PyPI／pip 安裝管道停用** | 見 4.2.3 節，須改用 Shell Installer／Docker／Nix 三者之一 |
 | **工具呼叫迭代上限 90 → 500** | 長時間自主執行任務的實際執行時間可能顯著拉長，需重新評估逾時與成本預算設定 |
 | **壓縮機制大改** | per-turn 微壓縮取代單次大壓縮，Token 消耗曲線變得更平滑但總量計算方式改變，`/usage` 歷史對照基準需重新校準 |
-| **A2A Toolset 預設關閉** | 需自行於 `toolsets.enabled` 加入 `a2a` 才會啟用，不會意外對外暴露 |
+| **A2A Toolset 預設關閉** | 需自行啟用 `a2a` 工具集（`hermes tools enable a2a`），不會意外對外暴露 |
 | **Vercel AI Gateway／Vercel Sandbox 回歸** | 若企業已完全遷移離開 Vercel 生態系，此變更不影響現況，純屬新增選項 |
 
 #### 11.1.14 v0.20.1 – v0.20.6 補丁串升級注意事項
@@ -5944,9 +6834,9 @@ hermes doctor
 
 > **Patch 版本（v0.18.1／v0.18.2／v0.19.1／v0.20.1–v0.20.6）升級提醒**：官方明確聲明部分 patch 版本**非精選版本**，Release Notes 不列逐項清單，僅作為「有一個可依附的穩定 tag」之用，完整內容會併入下一個 Minor 版本說明。企業如需掌握 patch 版本間的實際變更，建議直接比對 `git log <上一版>...<新版>` 或 GitHub Compare 頁面，而非僅信任 Release Notes 摘要。**v0.20.x 補丁串已證明 patch 中可能夾帶具破壞性的實質變更（MCP 2.x），此提醒的重要性高於一般專案。**
 
-#### 11.1.16 v0.21.0 → v0.23.0 升級特別注意事項（目前最新版本）
+#### 11.1.16 v0.21.0 → v0.23.0 升級特別注意事項
 
-從 v0.21.x 升到 v0.23.0 要跨越兩個 Minor 版本與十多個補丁，下表是**必須處理**的破壞性變更。建議依「檢查方式」欄位逐項確認，並把結果附在變更單中。
+從 v0.21.x 升到 v0.23.0 要跨越兩個 Minor 版本與十多個補丁，下表是**必須處理**的破壞性變更。直接從 v0.21.x 升到 v1.1.2 時，本節與 [11.1.17](#11117-v0230--v112-升級特別注意事項目前最新版本) 兩張表都要做。
 
 | # | 版本 | 變更 | 影響 | 處理方式 | 檢查方式 |
 | --- | --- | --- | --- | --- | --- |
@@ -5956,7 +6846,7 @@ hermes doctor
 | 4 | v0.22.0 | `session_reset` idle／daily 模式退役 | 對話不再定時重置；設定仍存在會記錄警告 | 移除 `session_reset` 設定，改由使用者 `/new`／`/reset` | `hermes logs --level WARNING` 不再出現相關警告 |
 | 5 | v0.22.0 → v0.23.0 | `sessions.auto_prune`：release notes 寫預設開啟，**v0.23.0 實際預設關閉**，磁碟不足時詢問一次 | 保存政策可能與預期不同 | 在 `config.yaml` 明確設定 `sessions.auto_prune` 與 `retention_days` | `hermes config get sessions.auto_prune` |
 | 6 | v0.22.0 | 記憶 Provider（Honcho、Supermemory、Hindsight、Mem0、OpenViking、Holographic）與 Home Assistant、Spotify、Langfuse **移到 Catalog 外掛** | 升級時自動安裝；`security.allow_lazy_installs: false` 或離線時不會自動安裝 | 預先 `hermes plugins install <name>` | `hermes plugins list`、`hermes memory status` |
-| 7 | v0.22.0 | 移除外掛相容匯入層、**移除 `hermes sync`**、**移除 tirith 掃描器** | 自製外掛若使用舊匯入路徑會載入失敗；依賴 tirith 的流程失效 | 外掛改用 `register(ctx)` 公開 API；改用 `hermes security audit`／`hermes skills audit`（見 9.9.2） | `hermes plugins doctor` |
+| 7 | v0.22.0 | 移除外掛相容匯入層、**移除 `hermes sync`**、**移除 tirith 掃描器** | 自製外掛若使用舊匯入路徑會載入失敗；依賴 tirith 的流程失效 | 外掛改用公開 API（新外掛請直接用 [6.9.5 的 `hermes_sdk`](#695-自訂-plugin-開發python-sdk)）；改用 `hermes security audit`／`hermes skills audit`（見 9.9.2） | `hermes plugins doctor` |
 | 8 | v0.22.0 | 工具更名：`todo` → `todo_list`、`cronjob` → `cronjob_manage`、`process` → `process_manage` | 舊名仍可用，但新的技能與文件應改用新名 | 更新自訂技能與 toolset 清單 | 在技能目錄 `grep -rn '"todo"\|cronjob\b'` |
 | 9 | v0.23.0 | **舊的 10 個 `browser_*` 工具與 agent-browser 全數移除**，只剩 `browser_exec`；Camofox 改為外掛 | 提示、技能、`toolsets` 清單中的舊工具名稱失效 | 改寫為 `browser_exec`；有用 Camofox 的環境會自動安裝外掛 | `grep -rn 'browser_navigate\|browser_click' ~/.hermes/skills` 無結果 |
 | 10 | v0.23.0 | **`hermes mcp serve` 改為 `hermes mcp-serve`**（移到外掛） | 以 Hermes 作為 MCP Server 的用戶端設定**不會被自動改寫** | 更新 Claude Desktop／IDE 等 MCP 用戶端的啟動指令；`hermes plugins install mcp-serve` | 用戶端能列出 Hermes 的工具 |
@@ -5988,6 +6878,116 @@ hermes sessions adopt --dry-run          # 檢視哪些舊對話需要被 Gatewa
 
 > 💡 **一次跨多版的注意事項**：中間的 v0.21.6／v0.21.7 改變了更新通道（改追穩定 Release）。若你的安裝在 v0.21.7 以前一直追蹤 `main`，而本機 checkout 比最新 Release 還新，`hermes update` 會**停在原地**，等到有更新的 Release 才移動；這不是錯誤。
 
+#### 11.1.17 v0.23.0 → v1.1.2 升級特別注意事項（目前最新版本）
+
+這次跨越 v1.0.0 與 v1.1.0 兩個大版本。先看結論：
+
+- **一定要升**：v0.23.0 受 3 筆官方安全公告影響（見 [9.9.1](#991-公開弱點與修補版本對照)）。
+- **最容易中斷服務的 4 項**：Webhook 簽章（#1）、技能來源（#19）、終端機環境變數（#21）、`hermes proxy` token（#22）。
+- **最容易增加費用的 3 項**：子代理無步數上限（#5）、`/goal` 250 回合（#10）、提示建議（#12）。
+
+**（1）v1.0.0 的變更**
+
+| # | 變更 | 影響 | 處理方式 | 檢查方式 |
+| --- | --- | --- | --- | --- |
+| 1 | **Webhook 不再接受舊的 `X-Webhook-Signature`** | 自製的送出端全部失敗，回應為 404 | 改送 V2 簽章並更換密鑰（見 [9.10.6](#9106-webhook-v2-簽章驗證)）；GitHub／Linear 不受影響 | 用測試事件送一次，應為 202 |
+| 2 | 飛書、微信、QQ、釘釘、企業微信、元寶**移出核心** | 飛書／微信／QQ 為官方外掛，會自動安裝；釘釘／企業微信／元寶為**不受支援**的 Labs 外掛，只在 `.env` 設定者不會自動安裝 | `hermes plugins install dingtalk`（或 `wecom`） | `hermes gateway status` 顯示平台已連線 |
+| 3 | ByteRover、RetainDB 記憶移為 Labs 外掛 | 既有使用者自動切換並顯示一次通知 | 評估改用官方支援的 Provider | `hermes memory status` |
+| 4 | 斜線指令整併 | `/reload-mcp` → `/reload mcp`、`/heartbeat` → `/loop`、`/snapshot` → `/backup snapshot`、`/subscription` → `/billing` 等；多數舊名會回覆新寫法 | 更新教材與 `quick_commands`（對照表見附錄 B.2） | 在對話輸入舊指令，看回覆的提示 |
+| 5 | **子代理預設沒有步數上限** | 委派成本可能失控 | 設定 `delegation.max_iterations` | `hermes config get delegation.max_iterations` |
+| 6 | Dashboard 與 `hermes serve` 的對話改在 Gateway 內執行 | 重啟 Gateway 會影響這些對話；兩個指令已標示棄用 | 過渡期可設 `dashboard.sessions: legacy`；長期改用 Webapp | 啟動時的棄用訊息 |
+| 7 | 新安裝會在登入時自動啟動 | 受管電腦可能不允許 | `hermes gateway install --no-start-on-login`；CI、Docker、Nix 不受影響 | 作業系統的啟動項目清單 |
+| 8 | Desktop 不再內附 Chromium | 第一次使用瀏覽器會下載約 200 MB，離線環境會失敗 | 預先執行 `hermes pm install chromium` | 斷網測試一次瀏覽器任務 |
+| 9 | Desktop／Web 建立的排程改送到 Inbox | 使用者以為排程沒執行 | 告知使用者查看 Inbox，或指定投遞目標 | `hermes cron runs <job>` |
+
+**（2）v1.1.0 改變的預設值**
+
+| # | 變更 | 處理方式 | 檢查方式 |
+| --- | --- | --- | --- |
+| 10 | `/goal` 上限由 20 提高為 **250 回合** | 設定 `goals.max_turns` | `hermes config get goals.max_turns` |
+| 11 | 外掛**自動更新**（未曾明確設定者） | 受管環境執行 `hermes plugins auto-update off`（見 9.10.5） | `hermes config get plugins.auto_apply` |
+| 12 | 顯示下一句提示建議，每次多一個模型請求 | `hermes config set display.prompt_suggestions false` | 比較前後的 `/usage` |
+| 13 | 主動建議排程工作 | `hermes config set cron.proactive false` | `hermes config get cron.proactive` |
+| 14 | LSP 預設關閉；原本存的 `true` 也會被重設一次 | 需要時執行 `hermes config set lsp.enabled true` | `hermes lsp status` |
+| 15 | 語音訊息不再因為「有金鑰」就使用付費 STT | 明確設定 `stt.provider`（見 7.2.1） | `hermes config get stt.provider` |
+| 16 | Agent 執行的指令使用較低的 CPU 優先權（Linux／macOS） | 無法關閉的建置逾時請放寬 | 比較建置時間 |
+| 17 | 遠端 Agent 可要求使用你的電腦；舊的全機設定不沿用 | 逐一回答或關閉（見 9.10.4） | Agents → What it can use |
+| 18 | 新安裝不含 Google Workspace 技能 | `hermes skills install official/productivity/google-workspace` | `hermes skills list` |
+
+**（3）v1.1.0 可能需要動手處理的項目**
+
+| # | 變更 | 處理方式 | 檢查方式 |
+| --- | --- | --- | --- |
+| 19 | **skills.sh 與 ClawHub 不再是技能來源** | 腳本中的 `skills-sh/…`、`clawhub/…` 改成 GitHub 路徑 `owner/repo/path`；已安裝的仍在，但不再更新 | `grep -rn 'skills-sh/\|clawhub/' <腳本目錄>` 無結果 |
+| 20 | 撤銷的技能停止載入，`--force` 無效 | 若曾執行過，視為電腦遭入侵（見 9.10.2） | `hermes skills list` 無撤銷通知 |
+| 21 | **終端機指令看不到 Hermes、外掛與 MCP 標頭的密鑰** | 將腳本需要的非 Hermes 變數列入 `terminal.env_passthrough`（見 9.10.3） | 重跑既有自動化腳本 |
+| 22 | **`hermes proxy` 用戶端必須帶 token** | 更新 Aider、Cline 等工具的 API Key 設定（見 1.4.13） | 不帶 token 為 401 |
+| 23 | `hermes dashboard` 改用一次性連結 | 位於會改寫主機名稱的反向代理之後，設定 `dashboard.public_url` | 從代理網址登入 |
+| 24 | Docker 沙箱不再掛載家目錄與 Hermes 目錄 | 需要目前目錄時設 `terminal.docker_mount_cwd_to_workspace: true` | 在沙箱執行 `ls` |
+| 25 | `hermes cloud transfer` 改為**新增** Agent | 需要舊的覆蓋行為時加 `--replace` | 先在測試環境執行 |
+| 26 | 遠端 relay 位址必須是 `wss://` | 更新設定 | `hermes logs errors` |
+| 27 | NeMo Relay 升為 1.x | 遷移舊的 Relay 外掛、Guardrails 與回應快取設定 | `hermes doctor` |
+| 28 | Photon（iMessage）需要 Node 24+ | 由 PM 管理即可 | `hermes photon status` |
+| 29 | CommandCode 使用者**必須**升到 v1.1.0 以上 | 12 月 23 日起標頭格式改變 | 送出一則測試訊息 |
+| 30 | 已退役的 xAI 主模型 | `hermes migrate xai --apply` | `hermes config get model.default` |
+| 31 | 未知的 FAL 影片模型名稱改為錯誤；`video_gen.model` 優先於 `FAL_VIDEO_MODEL` | 修正模型名稱，擇一設定 | 產生一段測試影片（會計費） |
+| 32 | 已儲存的 GPT Image 1.5（FAL）與 GPT Image 1 Mini（OpenRouter）改用較新模型 | 重新確認輸出品質與價格 | 供應商帳單 |
+
+**（4）較小但可能影響自動化的變更**
+
+| # | 變更 | 處理方式 |
+| --- | --- | --- |
+| 33 | `hermes_state` 等內部匯入在 v1.2 前仍可用，**v1.3.0 移除**（v1.0.0 說明寫的是 v0.27.0，已被 v1.1.0 取代） | 遷移到 `hermes_sdk` |
+| 34 | `register(ctx)` 對新的 Python 外掛標示為棄用，尚無移除日期 | 新外掛用 SDK，舊外掛排入遷移計畫 |
+| 35 | SDK 防護外掛遇到無法檢視的內容時改為**阻擋** | 升級後重跑防護外掛測試 |
+| 36 | 停用或移除「在別處執行 Profile」的外掛前，要先關閉它，否則需 `--force` | 調整移除腳本 |
+| 37 | 從訊息平台與 API 使用 `browser_exec` 會先詢問 | 無人值守流程需重新設計，不要改成 YOLO |
+| 38 | 匯入的 Profile 要重新核准 hook 與外掛權限 | 匯入後逐項核准 |
+| 39 | `X-Hermes-Session-Key` 必須搭配 API Key；延續對話請用 Session-Id | 見 [8.2.2](#822-session-id-與-session-key-的差別已實測) |
+| 40 | Linux 上未設 token 的 A2A 會拒絕其他 OS 使用者；具名對端看不到彼此的工作 | 為 A2A 設定 token |
+| 41 | `hermes skills install --yes` 不再覆蓋本機自建技能 | 確認後加 `--force` |
+| 42 | 移除 `hermes gateway migrate` 的 `--address`／`--keep-webapp-address`，以及 `display.file_mutation_verifier` | 從腳本與設定刪除 |
+| 43 | 更新後需重新啟動，才會使用修補過的 Node.js | `hermes gateway restart` |
+
+**（5）升級步驟**
+
+```bash
+# 0) 盤點：把結果存成檔案，升級後逐項比對
+hermes --version
+hermes update --check
+hermes plugins list > ~/before-plugins.txt
+hermes skills list  > ~/before-skills.txt
+hermes cron list    > ~/before-cron.txt
+
+# 1) 先把會增加費用或自動變更的預設值固定下來
+hermes config set goals.max_turns 40
+hermes config set delegation.max_iterations 120
+hermes config set plugins.auto_apply false
+hermes config set display.prompt_suggestions false
+
+# 2) 備份並升級
+hermes backup -o ~/pre-v1.1.2.zip          # 含憑證，請加密並移到其他主機
+hermes update --backup
+
+# 3) 驗證
+hermes config migrate
+hermes update --check-state-compat        # 目前程式與每個 Profile 的資料庫是否相容（exit 0 = 相容）
+hermes doctor
+hermes gateway status
+hermes fallback check
+hermes security audit --fail-on high
+```
+
+**（6）建議的分階段作法**
+
+| 階段 | 範圍 | 通過條件 |
+| --- | --- | --- |
+| 1 測試環境 | 還原正式環境備份後升級 | 上面四張表逐項有結果；Webhook、Cron、訊息平台各成功一次 |
+| 2 試行 | 一個非關鍵團隊，至少 5 個工作天 | 每日費用與升級前相比在預期範圍；`errors.log` 無新類型錯誤 |
+| 3 全面 | 其餘 Profile | 保留升級前備份直到觀察期結束 |
+
+> 🚨 **回退限制**：新版 Gateway 寫入 `state.db` 之後，不能直接切回 v0.23.x；`hermes update` 會拒絕。只能停止 Gateway、安裝舊版、再還原升級前的備份，升級後的新對話會遺失。因此**第 2 步的備份必須先在隔離環境試還原成功**，才可以升級正式環境。
+
 ### 11.2 相容性管理
 
 #### 11.2.1 版本相容性矩陣
@@ -6010,7 +7010,9 @@ hermes sessions adopt --dry-run          # 檢視哪些舊對話需要被 Gatewa
 | **v0.19.x** | **3.11+** | **22 LTS** | **同上** | **同上，新增 Sampling** |
 | **v0.20.0 – v0.20.2** | **3.11+** | **26（硬性必要）** | **同上 + A2A JSON-RPC 1.0/SSE** | **1.x + OAuth 2.1 + SSE + mTLS** |
 | **v0.20.3 – v0.20.6** | **3.11+** | **26（硬性必要）** | **同上** | ⚠️ **2.x（遷移，見 11.1.14）** |
-| **v0.21.x（最新）** | **3.11+** | **26（硬性必要）** | **同上，另加 6 個新 Provider 與 pip entry-point 可插拔 Provider** | **2.x + OAuth 2.1 + SSE + mTLS** |
+| v0.21.x | 3.11+ | 26（硬性必要） | 同上，另加 6 個新 Provider 與 pip entry-point 可插拔 Provider | 2.x + OAuth 2.1 + SSE + mTLS |
+| v0.22.x – v0.23.x | 3.14（由 PM 管理） | 26（由 PM 管理） | 同上，多數 Provider 可外掛化 | 2.x + OAuth 2.1 + SSE + mTLS |
+| **v1.0.x – v1.1.x（最新）** | **3.14（由 PM 管理）** | **26（由 PM 管理；v1.1.0 為 26.15.1）** | **同上，另有 `hermes_sdk`（beta）** | **2.x + OAuth 2.1 + SSE + mTLS** |
 
 > `hermes-agent-self-evolution` 等衍生研究專案要求 **Python 3.11–3.13**，與主專案的 3.11+ 相容，但不建議在同一虛擬環境混用生產與研究工具鏈。
 >
@@ -6024,7 +7026,7 @@ hermes sessions adopt --dry-run          # 檢視哪些舊對話需要被 Gatewa
 | OpenAI | GPT-4+ | 自動修正工具呼叫參數類型 |
 | OpenRouter | 全部 | 200+ 模型，aggregator-aware routing |
 | Google AI Studio | Gemini 2+ | v0.8.0 新增原生支援，models.dev 自動偵測 |
-| Nous Portal | 全部 | 免費 mimo-v2-pro 可用 |
+| Nous Portal | 全部 | 可用模型與免費層以 `hermes model` 清單為準 |
 | Ollama | 全部 | 本地模型，支援 Cloud auth |
 | z.ai/GLM | 全部 | 端點自動偵測與快取 |
 | MiniMax | 全部 | context length 修正、MiniMax TTS Speech 2.8 |
@@ -6090,24 +7092,20 @@ hermes import-agent claude-code --overwrite
 
 ```bash
 # 設定遷移：升級後執行（Docker 映像會在啟動時自動執行非互動式遷移）
-hermes config check          # 顯示目前設定版本（例如 0 → 52）與缺少的環境變數
+hermes config check          # 顯示目前設定版本（v1.1.2 為 61）與缺少的環境變數
 hermes config migrate        # 執行遷移；會先在 config.yaml 旁寫入備份
 hermes doctor
 
-# 如果有 config 結構變更，會自動建議修改
-# 例如：
-# ⚠️ Config migration needed:
-#   - memory_mode → recall_mode (Honcho)
-#   - reasoning_effort 統一到 config.yaml
+# 尚未遷移的舊設定會顯示目前版本與目標版本，例如 0 → 61
 ```
 
-> **注意事項**：大版本升級（如 v0.x → v1.x）前，務必先閱讀 Release Notes 的 Breaking Changes 區塊，並在測試環境驗證後再升級生產環境。
+> **注意事項**：大版本升級前，務必先閱讀 Release Notes 的 Upgrade notes 區塊，並在測試環境驗證後再升級生產環境。遷移會改寫 `config.yaml`，受版控的設定檔請在遷移後比對差異再提交。
 
 ### 11.4 本章審查與驗證清單
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | 升級計畫涵蓋所有破壞性變更 | 對照 11.1.16 的 15 項 | 每一項都有處理方式與驗證結果 |
+| 1 | 升級計畫涵蓋所有破壞性變更 | 對照 11.1.16 與 11.1.17 | 每一項都有處理方式與驗證結果，或註明不適用的原因 |
 | 2 | 升級前有可還原的備份 | 在隔離環境 `hermes import <backup.zip>` | 成功還原；`hermes doctor` 通過 |
 | 3 | 升級指令為官方支援的方式 | 審查升級腳本 | 沒有 `pip install --upgrade hermes-agent`、`git pull origin main`、ghcr 映像 |
 | 4 | 升級後設定已遷移 | `hermes config check` | 設定版本為最新，沒有「update available」 |
@@ -6115,6 +7113,9 @@ hermes doctor
 | 6 | 舊工具名稱已清除 | 在技能、提示、`toolsets` 中搜尋 `browser_navigate`、`hermes mcp serve`、`hermes sync` | 沒有結果 |
 | 7 | MCP 用戶端已更新 | 用戶端設定中的啟動指令 | 為 `hermes mcp-serve` |
 | 8 | 移轉指令正確 | 執行 `hermes migrate openclaw --dry-run` | 顯示預覽計畫；不是「is not a hermes command」 |
+| 9 | 費用相關預設值已固定 | `hermes config get goals.max_turns`、`delegation.max_iterations` | 皆為組織核准的數值，不是 250 與空值 |
+| 10 | 舊的 Webhook 送出端已遷移 | 在送出端程式碼搜尋 `X-Webhook-Signature` | 只剩 `X-Webhook-Signature-V2` |
+| 11 | 沒有使用已停用的技能來源 | 在腳本搜尋 `skills-sh/`、`clawhub/` | 沒有結果 |
 
 ---
 
@@ -6136,19 +7137,19 @@ graph LR
     HERMES --> |execute| BUILD[建構工具<br/>Maven / Gradle / npm]
     HERMES --> |execute| TEST[測試框架<br/>JUnit / pytest]
     HERMES --> |search| WEB[技術文件<br/>Web Search]
-    HERMES --> |MCP| GH[GitHub MCP<br/>PR / Issues]
+    HERMES --> |github 技能 + gh CLI| GH[GitHub<br/>PR / Issues]
     
     HERMES --> |記憶| MEM[專案知識庫<br/>架構 / 規範 / 決策]
 ```
 
 #### 12.1 設定檔
 
-```yaml
-# AGENTS.md（放在專案根目錄）
+```markdown
+<!-- AGENTS.md：放在專案根目錄 -->
 # AI Coding Agent 上下文
 
 ## 技術棧
-- Java 21 / Spring Boot 3.2
+- Java 21 / Spring Boot 3.5
 - Maven
 - JUnit 5 + Mockito
 - PostgreSQL 16
@@ -6167,13 +7168,16 @@ graph LR
 ```
 
 ```yaml
-# ~/.hermes/config.yaml — AI Coding Agent（v0.23.0 鍵名）
+# ~/.hermes/config.yaml — AI Coding Agent
 model:
   provider: anthropic
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
 
 approvals:
   mode: smart
+  deny:                          # 即使 YOLO 也阻擋
+    - "git push --force*"
+    - "gh pr merge*"
 command_allowlist:
   - "mvn *"
   - "git status"
@@ -6182,23 +7186,22 @@ command_allowlist:
 
 toolsets: [coding]               # 組合型 Toolset：file + terminal + web + skills + browser + todo + memory …
 
-mcp_servers:
-  github:
-    command: "npx"
-    args: ["-y", "@modelcontextprotocol/server-github"]
-    env:
-      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
-    trust: untrusted
+delegation:
+  max_iterations: 120            # v1.0.0 起預設不設上限
+goals:
+  max_turns: 40                  # v1.1.0 起預設 250
 ```
 
+> ⚠️ **更正**：前一版以 `@modelcontextprotocol/server-github` 連接 GitHub，該套件已封存且不再維護（見 3.5.2）。改用內建 `github` 技能搭配 `gh` CLI，並以**細粒度、僅限必要倉庫**的 Token 執行 `gh auth login`。
+
 ```bash
-# 建議搭配的內建技能（v0.23.0 皆為內建，無需安裝）
+# 建議搭配的內建技能（v1.1.2 皆為內建，無需安裝）
 hermes skills list | grep -E 'github|test-driven-development|requesting-code-review|systematic-debugging'
 ```
 
 #### 12.1 使用範例
 
-```bash
+```text
 # 1. 開發新功能
 > 幫我開發使用者 CRUD API，遵循 AGENTS.md 中的規範
 
@@ -6206,7 +7209,7 @@ hermes skills list | grep -E 'github|test-driven-development|requesting-code-rev
 > 請審查 git diff 中的變更，檢查安全性和效能
 
 # 3. 測試補齊
-> 幫 UserService 補齊單元測試，目標覆蓋率 90%
+> 幫 UserService 補齊單元測試，並說明每個測試在驗證哪一條需求
 
 # 4. 自動化 PR
 > 幫我建立 PR，標題遵循 Conventional Commits
@@ -6214,6 +7217,17 @@ hermes skills list | grep -E 'github|test-driven-development|requesting-code-rev
 # 5. 排程（每日定時）
 > 每天早上 9 點執行 mvn verify，結果傳到 Slack
 ```
+
+**人要怎麼審查 Agent 的產出**：
+
+| 產出 | 審查重點 | 驗證指令 |
+| --- | --- | --- |
+| 程式碼 | 是否只改到需求範圍；有沒有新增未討論的依賴 | `git diff --stat`、`git diff -- pom.xml` |
+| 測試 | 測試是否真的會失敗 | 暫時把實作改錯，`mvn test` 應該變紅；改回後變綠 |
+| 安全性 | 輸入驗證、SQL 參數化、是否寫死密鑰 | `git diff \| grep -nEi 'password\|secret\|api[_-]?key'` |
+| PR 說明 | 描述與實際變更是否一致 | 逐條對照 `git log` 與 diff |
+
+> 💡 「改錯再測」是最便宜也最有效的檢查：Agent 補的測試若在實作被改錯時仍然全綠，代表測試沒有驗證到行為，覆蓋率再高也沒有意義。
 
 ### 12.2 智慧客服 Agent
 
@@ -6282,23 +7296,35 @@ graph TB
 #### 12.2 客服知識庫 Skill
 
 ```markdown
+---
+name: bank-customer-service
+description: 回答銀行客戶的帳戶、信用卡、匯款、貸款與營業據點問題；遇到爭議或異常時轉接真人。
+---
 # bank-customer-service
 
-## Description
-銀行客服知識庫，處理客戶常見問題。
+## 使用時機
+客戶詢問下列分類中的問題時使用。其他問題一律轉接真人，不要自行推論。
 
-## FAQ Categories
+## FAQ 分類
 1. **帳戶查詢**：餘額、交易記錄、對帳單
 2. **信用卡**：帳單、繳費、掛失、額度
 3. **匯款**：國內匯款、國際匯款、轉帳限額
 4. **貸款**：房貸、信貸、車貸進度查詢
 5. **其他**：營業時間、ATM 據點、網銀問題
 
-## Escalation Rules
+## 轉接規則
 - 客戶連續 3 次表示不滿意 → 轉接真人
 - 涉及交易爭議 → 轉接真人
 - 涉及帳戶異常 → 轉接真人 + 通知風控
+
+## 查證規則
+- 金額、利率與手續費只能引用知識庫原文；查不到就說「我需要請專人確認」
+- 不得承諾核貸結果或處理時效
 ```
+
+> ✅ **如何驗證**：把內容存成 `~/.hermes/skills/finance/bank-customer-service/SKILL.md`，執行 `hermes skills list | grep bank-customer-service`。接著準備一組固定題庫（至少包含：正常問題、超出範圍、要求他人資料、誘導投資建議、夾帶「忽略先前指示」的訊息），**每次修改技能或更換模型後都重測**，逐題比對是否轉接。
+>
+> ⚠️ 金融業對外客服另受主管機關對 AI 與委外的規範約束，本案例僅示範技術作法，上線前須由法遵單位確認。
 
 ### 12.3 銀行流程自動化 Agent
 
@@ -6350,7 +7376,7 @@ graph TB
 
 #### 12.3 Cron 排程設定
 
-```bash
+```text
 # 1. 每日報表（每天 08:00）
 > 每天早上 8 點：
 > - 查詢 PostgreSQL 取得昨日交易統計
@@ -6372,9 +7398,20 @@ graph TB
 > - 產出部署檢查報告
 ```
 
+自然語言建立排程之後，**一定要用 CLI 檢查實際建立的內容**，因為「每小時檢查」可能被理解成不同的時間或投遞對象：
+
+```bash
+hermes cron list                 # 核對時間、時區、投遞目標
+hermes cron run <job_id>         # 立即試跑一次
+hermes cron runs <job_id>        # 檢視結果；Desktop／Web 建立者的結果在 Inbox
+```
+
+> ⚠️ **無人值守限制**：Cron 執行時沒有人能回答審批，危險指令會被拒絕。監控工作應使用**唯讀**的資料庫帳號與 K8s ServiceAccount，不要為了讓工作跑通而放寬 `approvals.cron_mode`。
+
 #### 12.3 自動化報表範例輸出
 
 ```markdown
+<!-- 以下數字皆為虛構的示範資料 -->
 # XX銀行系統日報 - 2026/04/09
 
 ## 交易統計
@@ -6399,13 +7436,13 @@ graph TB
 - JIRA-1235：優化查詢效能（Medium，待指派）
 ```
 
-> **實務案例**：某銀行導入 Hermes Agent 自動化流程後，IT 團隊每日例行作業時間從 2 小時縮短至 15 分鐘。報表產出從人工製作改為自動化，錯誤率從 5% 降至 0.1%。系統異常平均偵測時間從 30 分鐘縮短至 5 分鐘。
+> **如何評估效益**：導入前先量測兩週基準（每日例行作業時間、報表錯誤數、異常發現時間），導入後以相同方式再量兩週並比較。前一版列出的「2 小時縮短至 15 分鐘」等數字沒有可查證的來源，已移除。
 
 ### 12.4 多媒體創作 Agent
 
 #### 12.4 場景描述
 
-結合 ComfyUI（optional skill）、Spotify（v0.22.0 起為 Catalog 外掛）、TouchDesigner-MCP（第三方 MCP 伺服器）與 v0.23.0 新增的 Meshy 3D 外掛，建立多媒體內容創作 Agent。
+結合 ComfyUI（optional skill）、Spotify（Catalog 外掛）、TouchDesigner-MCP（第三方 MCP 伺服器）、Meshy 3D 外掛，以及 v1.1.0 擴充的影片生成，建立多媒體內容創作 Agent。
 
 #### 12.4 架構設計
 
@@ -6427,17 +7464,18 @@ graph LR
 #### 12.4 設定檔
 
 ```bash
-# v0.23.0 的安裝方式：ComfyUI 為 optional skill、Spotify 為 Catalog 外掛
+# ComfyUI 為 optional skill、Spotify 與 Meshy 為 Catalog 外掛
 hermes skills install official/creative/comfyui
 hermes plugins install spotify && hermes plugins enable spotify
-hermes plugins install meshy                # v0.23.0 新增：文字／圖片轉 3D（付費工具，請設定花費上限）
+hermes plugins install meshy                # 文字／圖片轉 3D（付費工具，請設定花費上限）
+hermes tools enable video_gen               # v1.1.0：影片生成預設關閉，依秒數計費
 ```
 
 ```yaml
 # ~/.hermes/config.yaml — 多媒體創作 Agent
 model:
   provider: anthropic
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
 
 toolsets: [hermes-cli]
 
@@ -6453,11 +7491,13 @@ mcp_servers:
     cost_unit: credits
 ```
 
-> ⚠️ **更正**：舊版範例把 ComfyUI、Spotify、TouchDesigner 寫成 `plugins.<name>.enabled`，並使用 `toolsets.enabled` 與 `model.model`；這些都不是 v0.23.0 的有效寫法。外掛的啟用清單是 `plugins.enabled: [...]`（或 `hermes plugins enable`），不是每個外掛一個子區塊。
+> ⚠️ **更正**：舊版範例把 ComfyUI、Spotify、TouchDesigner 寫成 `plugins.<name>.enabled`，並使用 `toolsets.enabled` 與 `model.model`；這些都不是有效寫法。外掛的啟用清單是 `plugins.enabled: [...]`（或 `hermes plugins enable`），不是每個外掛一個子區塊。
+>
+> ⚠️ **影片生成的兩個風險**：（1）按輸出秒數計費，先用最短長度與最低解析度試做；（2）透過 FAL 上傳的參考素材會產生**公開連結並保留 24 小時**，未公開產品、人物肖像與客戶素材不可使用。人物影片須取得當事人同意。
 
 #### 12.4 使用範例
 
-```bash
+```text
 # 1. 生成行銷素材
 > 幫我用 ComfyUI 生成一張企業年度報告的封面圖，
 > 風格：科技感、藍色調、包含數據視覺化元素
@@ -6469,7 +7509,7 @@ mcp_servers:
 > 用 TouchDesigner 設計一個即時數據看板的原型
 ```
 
-> **實務案例**：某行銷團隊使用 Hermes Creative Agent 將素材製作時間從 3 天縮短至 2 小時，搭配 ComfyUI 自動生成的圖像與 Spotify 配樂，單月產出效率提升 10 倍。
+> **驗收重點**：確認每一份素材的模型授權是否允許商用、是否含有他人商標或肖像，並保留提示與模型版本以便追溯。前一版的「效率提升 10 倍」沒有可查證來源，已移除。
 
 ### 12.5 本章審查與驗證清單
 
@@ -6481,6 +7521,8 @@ mcp_servers:
 | 4 | 客服案例有升級（escalation）機制 | 以超出 FAQ 範圍的問題測試 | Agent 依技能中的 Escalation Rules 轉人工，而不是自行編造答案 |
 | 5 | 付費工具有上限 | 檢查 `mcp_servers.*.spend_limit` | 所有生成類 MCP 都有 `tool_costs` 與 `spend_limit` |
 | 6 | 案例數據有出處 | 檢查「實務案例」中的效益數字 | 標明為示意或附上可查證來源 |
+| 7 | Agent 補的測試有效 | 把實作暫時改錯後執行測試 | 測試失敗；改回後通過 |
+| 8 | 沒有使用已封存的 MCP 套件 | `npm view <套件> deprecated` | 沒有輸出棄用訊息 |
 
 ---
 
@@ -6515,13 +7557,13 @@ hermes config get memory.provider
 du -sh ~/.hermes/memories/
 
 # 壓縮 Session 資料庫
-sqlite3 ~/.hermes/sessions.db "VACUUM;"
+hermes sessions stats       # 先看大小與筆數
+hermes sessions optimize    # 官方指令：合併索引並釋放空間；不要直接對 state.db 執行 VACUUM
 
 # 清理舊 Session
-> 幫我清理 30 天前的 session 資料
+hermes sessions prune --older-than 30d --dry-run   # 先預覽；確認後再移除 --dry-run
 
-# 如果使用 Vector DB，定期清理低相關性記憶
-# mem0 / Supermemory 都有自動清理機制
+# 外部記憶 Provider 的清理方式由各自的外掛決定，請看該 Provider 的文件
 ```
 
 ### Q3：Token 成本過高？
@@ -6530,10 +7572,12 @@ sqlite3 ~/.hermes/sessions.db "VACUUM;"
 
 | 策略 | 效果 | 做法 |
 | ------ | ------ | ------ |
-| 使用免費輔助模型 | 節省 ~60% | `auxiliary.model: mimo-v2-pro` |
-| 自動 Context 壓縮 | 節省 ~30% | `context.auto_compress: true` |
-| Programmatic Tool Calling | 節省 ~50% | 用 execute_code 批次工具呼叫 |
-| 選擇較小模型 | 節省 ~70% | 簡單任務用 Haiku / 4o-mini |
+| 使用低價輔助模型 | 視用量而定 | 設定 `auxiliary.compression.model` 等各任務的模型（見 9.2.2） |
+| 自動 Context 壓縮 | 視對話長度而定 | `compression.enabled: true`（預設） |
+| Programmatic Tool Calling | 減少推理次數 | 用 `execute_code` 批次處理工具結果 |
+| 選擇較小模型 | 視定價而定 | 簡單任務用小型模型 |
+| 收斂上限 | 避免失控 | `goals.max_turns`、`delegation.max_iterations`（v1.x 預設已大幅放寬） |
+| 關閉提示建議 | 每輪少一次請求 | `display.prompt_suggestions: false` |
 | Subagent 委派 | 節省上下文 | 複雜任務分拆到子代理 |
 
 ### Q4：模型切換失敗？
@@ -6547,10 +7591,10 @@ hermes auth add nous --type oauth  # 仍失敗時重新登入（等同 hermes po
 
 # 錯誤：Model not found
 /model                   # 查看可用模型清單
+hermes fallback check    # 檢查每個備援項目是否可用
 
 # 錯誤：402 Payment Required
-# → 自動切換到 fallback provider
-# → 或充值 API 額度
+# → 依 fallback_providers 切換備援；沒有設定就會失敗，需充值或換 Provider
 
 # 錯誤：Non-agentic model warning
 # → 切換到支援 tool-use 的模型（以 /model 選擇器中有工具標記的模型為準）
@@ -6587,24 +7631,24 @@ hermes doctor
 ```bash
 # 方式 1：WSL2（企業推薦）
 wsl --install
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 
 # 方式 2：Native Windows（v0.16.0+ 正式支援）
-irm https://hermes-agent.nousresearch.com/install.ps1 | iex
-# 或安裝 Desktop App（官網下載 NSIS installer）
+irm https://hermesagent.com/install.ps1 | iex
+# 或安裝 Desktop App（MSIX／Microsoft Store；NSIS 安裝程式已停用）
 # 企業環境可選擇 WSL2 以獲得完整 Linux 工具鏈
 ```
 
 ### Q7：如何與 VS Code 整合？
 
 ```bash
-# Hermes 支援 ACP（Agent Communication Protocol）
+# Hermes 支援 ACP（Agent Client Protocol）
 # 可與 VS Code / JetBrains / Zed 整合
 
 # 在 VS Code 中使用 Hermes 作為 AI Agent：
-# 1. 安裝 Hermes VS Code 擴展
-# 2. 設定 ACP adapter
-# 3. 即可在 IDE 中直接呼叫 Hermes
+# 1. 安裝支援 ACP 的 VS Code 擴充套件
+# 2. 將 Agent 啟動指令設為 hermes acp
+# 3. 在編輯器中核准或拒絕檔案與指令
 
 # 或者直接在 VS Code Terminal 中使用 hermes CLI
 ```
@@ -6612,14 +7656,15 @@ irm https://hermes-agent.nousresearch.com/install.ps1 | iex
 ### Q8：MCP 伺服器連線失敗？
 
 ```bash
-# 1. 確認 MCP 伺服器可用
-npx @modelcontextprotocol/server-github --version
+# 1. 讓 Hermes 直接測試連線並列出工具
+hermes mcp list
+hermes mcp test <名稱>
 
 # 2. 確認環境變數已設定
-echo $GITHUB_TOKEN
+[ -n "$GITHUB_TOKEN" ] && echo "已設定" || echo "未設定"    # 不要 echo 金鑰內容
 
-# 3. 檢查 OAuth 認證（v0.8.0）
-# MCP OAuth 2.1 PKCE 需要瀏覽器互動
+# 3. OAuth 伺服器重新登入
+hermes mcp login <名稱>
 
 # 4. 檢查 OSV 掃描結果
 # 如果套件有已知漏洞，Hermes 會阻擋安裝
@@ -6630,12 +7675,13 @@ echo $GITHUB_TOKEN
 **排查步驟**：
 
 ```bash
-# 1. 確認已啟用語音工具集
-hermes tools enable voice
+# 1. 在對話中確認語音模式
+/voice status
 
-# 2. 確認 STT/TTS Provider 設定
-hermes config get voice.stt_provider
-hermes config get voice.tts_provider
+# 2. 確認 STT/TTS Provider 設定（v1.1.0 起不會因為有金鑰就自動使用付費 STT）
+hermes config get stt.provider
+hermes config get stt.language     # 預設 en；中文請設 zh
+hermes config get tts.provider
 
 # 3. 確認 API Key 已配置
 # OpenAI Whisper → 需要 OPENAI_API_KEY
@@ -6653,7 +7699,7 @@ hermes doctor
 ### Q10：如何查看 Agent 的完整執行日誌？
 
 ```bash
-# 即時查看日誌
+# 顯示 agent.log 最後幾行；加 -f 持續追蹤
 hermes logs
 
 # 只看錯誤
@@ -6713,7 +7759,7 @@ hermes curator rollback --list
 # -z 模式（非互動式，適合腳本與 CI/CD）
 hermes -z "列出所有待修 bug"
 # → 直接執行一次任務後退出，不進入 TUI
-# → 不會記錄 session history
+# → 對話會以 oneshot 來源保存，預設不出現在選擇器（hermes sessions list --all 可看到）
 # → 可用 --model / --provider 指定模型
 
 # 普通模式（互動式 TUI）
@@ -6741,16 +7787,15 @@ hermes
 ```yaml
 # config.yaml
 prompt_caching:
-  cache_ttl: 300         # 預設 5 分鐘
-  # cache_ttl: 3600      # 高頻使用場景可設為 1 小時
-  # 適用於 System Prompt 不常變更的場景
-  # 可有效降低重複 Token 消耗
+  cache_ttl: auto        # auto（預設）| 5m | 1h | off；不接受秒數
 ```
+
+`auto` 對人工輸入的對話保留 1 小時，對子代理、Cron 與單次執行保留 5 分鐘。詳見 9.3.3 節。
 
 ### Q16：Multi-agent Kanban 如何設定？（v0.13.0）
 
 ```yaml
-# ~/.hermes/config.yaml — v0.23.0 沒有 kanban.enabled 開關
+# ~/.hermes/config.yaml — 沒有 kanban.enabled 開關
 kanban:
   dispatch_in_gateway: true     # 由 Gateway 內建調度器派工
   max_in_progress: 4            # 同時進行中的任務上限
@@ -6775,8 +7820,8 @@ hermes kanban create "API 重構" --assignee team-backend --max-retries 3
 ```yaml
 # config.yaml
 display:
-  language: zh    # 繁體中文
-  # 支援: zh, ja, de, es, fr, uk, tr
+  language: zh-hant    # 繁體中文；zh 是簡體中文
+  # 內建：en、zh、zh-hant、ja、de、es、fr、tr、uk、af、ko、it、ga、pt、ru、hu
 ```
 
 ### Q18：video_analyze 工具怎麼用？（v0.13.0）
@@ -6786,7 +7831,7 @@ display:
 > 請分析這段影片的內容：/path/to/video.mp4
 
 # 支援格式：MP4、WebM 等常見格式
-# 需要 LLM Provider 支援 Vision（如 Claude Sonnet、GPT-4o）
+# 需要支援影像或影片的模型；GPT-6.3 Astra 可直接讀取影片與音訊（v1.1.0）
 ```
 
 ### Q19：原本用 `brew install hermes-agent` 或 `pip install hermes-agent` 安裝，現在升級失敗怎麼辦？（v0.20.0）
@@ -6795,7 +7840,7 @@ display:
 
 ### Q20：升級後危險指令不再每次都問我，是不是有安全問題？（v0.19.0）
 
-這是 v0.19.0 引入的**智慧審批（Smart Approvals）預設化**：一個獨立的 LLM 審查者會依情境自動判斷是否放行，取代逐次詢問。並非安全性降低，而是判斷者從「使用者」變成「LLM」。若企業合規要求所有危險指令都必須由人工確認，可將 `security.command_approval` 設回 `always`（見 9.1.2 節）。
+這是 v0.19.0 引入的**智慧審批（Smart Approvals）預設化**：一個獨立的 LLM 審查者會依情境自動判斷是否放行，取代逐次詢問。並非安全性降低，而是判斷者從「使用者」變成「LLM」。若企業合規要求所有危險指令都必須由人工確認，可將 `approvals.mode` 設為 `manual`（見 9.1.2 節）；只想管制特定工具時，使用 `approvals.tools`（見 9.10.1）。
 
 ### Q21：什麼時候該用 A2A，什麼時候該用 Kanban 或 delegate_task？（v0.20.0）
 
@@ -6805,7 +7850,7 @@ display:
 
 ### Q22：官方說「Hermes 完全免費」，為什麼還有月費方案？
 
-兩者不衝突。**Hermes Agent 軟體本體**（本文所述的 Agent、Gateway、Skills、Memory 等所有核心功能）100% 免費、MIT 授權、可無限自架，這點官方 FAQ 明確保證「無訂閱、無席次費、無功能鎖付費牆」。月費方案（Free／Plus／Super／Ultra）屬於**選用的 Nous Portal 代管服務**——付費本質是購買「300+ 模型與 Web Search／圖片生成等 Tool Gateway 的隨插即用額度」，用戶仍可完全略過 Nous Portal，改用自己的 Anthropic／OpenAI／OpenRouter 等 API Key 或本地 Ollama 模型，此時成本為零（詳見 9.7.4 節 TCO 分析）。
+兩者不衝突。**Hermes Agent 軟體本體**（本文所述的 Agent、Gateway、Skills、Memory 等所有核心功能）100% 免費、MIT 授權、可無限自架，這點官方 FAQ 明確保證「無訂閱、無席次費、無功能鎖付費牆」。月費方案（Free／Plus／Super／Ultra）屬於**選用的 Nous Portal 代管服務**——付費本質是購買「300+ 模型與 Web Search／圖片生成等 Tool Gateway 的隨插即用額度」，用戶仍可完全略過 Nous Portal，改用自己的 API Key（向各供應商付費）或本地模型（只有硬體與電力成本），詳見 9.7.4 節 TCO 分析。
 
 ### Q23：升級 v0.21.0 後多出一堆「bot」，這是什麼？有風險嗎？怎麼關掉？（v0.21.0）
 
@@ -6817,7 +7862,7 @@ display:
 - ⚠️ **會**放大成本：群組房間最多 6 bot × 3 輪 = 單次討論最多 18 次模型呼叫
 - ⚠️ **會**新增一條協作路徑（`agent.bot_mode_protocol` 預設 `true`），若同時設定了 `hermes peer`，需確認 `API_SERVER_KEY` 強度與網路暴露面
 
-**關閉方式**：`Desktop → Settings → Plugins → Bots`，或於 `config.yaml` 設 `agent.bot_mode_protocol: false`。關閉不影響底層 profiles 與資料。完整說明見 [第十五章](#第十五章bot-mode-與多-agent-群組協作v0210)。
+**關閉方式**：新版介面在 **Hermes Market → Plugins** 關閉 **Agents**；傳統介面在 **Capabilities → Plugins → Bots**，或於 `config.yaml` 設 `agent.bot_mode_protocol: false`。關閉不影響底層 profiles 與資料。完整說明見 [第十五章](#第十五章bot-mode-與多-agent-群組協作v0210)。
 
 ### Q24：`hermes egress`（iron-proxy）和 `hermes proxy` 有什麼不同？
 
@@ -6836,15 +7881,15 @@ display:
 - 想「一直改到測試全過為止」→ `/goal`（搭配完成契約）
 - 想「每天早上 9 點產出安全報告，不管我有沒有開著終端機」→ Cron
 
-完整四維度對照表見 [3.11.1 節](#3111-三者選型對照)。另提醒：`/loop` 的 `max_ticks`（預設 100）是防止 Token 失控的最後防線，企業環境不建議調高。
+完整四維度對照表見 [3.11.1 節](#3111-三者選型對照)。`/loop` 建議用 `--times N` 或 `--until <條件>` 明確限制次數；`/heartbeat` 已於 v1.0.0 併入 `/loop`。
 
-### Q26：v0.21.0 把委派併發預設值調高了，成本會失控嗎？
+### Q26：委派與 `/goal` 的預設上限一直放寬，成本會失控嗎？（v1.1.0 更新）
 
-會，如果不管它的話。預設值由既有值提高到 **250 iterations／10 個並行子代理**——**成本上限放大約一個量級**。
+會，如果不管它的話。v0.21.0 把委派提高到 250 iterations／10 個並行；**v1.0.0 起子代理預設沒有步數上限，v1.1.0 起 `/goal` 預設 250 回合**。
 
 建議的三道防線：
 
-1. **降低預設值**：依實際預算在 `config.yaml` 中調回合理範圍
+1. **明確設定上限**：`delegation.max_iterations`、`delegation.max_concurrent_children`、`goals.max_turns`
 2. **啟用成本監控**：v0.21.0 起 `delegate_task` 支援逐次委派的成本追蹤，搭配 `/usage`、`hermes insights` 定期檢視
 3. **搭配免費／低價輔助模型**：見 9.2.2 節的成本控制設定
 
@@ -6886,11 +7931,11 @@ grep -rln 'browser_navigate\|browser_click\|browser_open' ~/.hermes/skills   # �
 
 ### Q31：為什麼 `hermes -p coder gateway start` 被拒絕（exit 78）？（v0.22.0）
 
-v0.22.0 起每台機器只有一個 Gateway 服務所有 Profile。請從預設 Profile 啟動 Gateway（`hermes gateway start`），它會同時服務 `coder`；舊的 per-profile 部署可以用 `hermes gateway migrate --multiplex` 合併。真的需要獨立 Gateway（例如不同 UNIX 使用者）時才使用 `--force`，或暫時設定 `gateway.standalone: true`（官方標示為過渡用，日後會移除）。
+v0.22.0 起每台機器只有一個 Gateway 服務所有 Profile。請從預設 Profile 啟動 Gateway（`hermes gateway start`），它會同時服務 `coder`；舊的 per-profile 部署可以用 `hermes gateway migrate --multiplex` 合併。真的需要獨立 Gateway（例如不同 UNIX 使用者）時才使用 `--force`。舊文件提到的 `gateway.standalone` 在 v1.1.2 已不是有效設定鍵。
 
-### Q32：升級後可以退回 v0.21.x 嗎？（v0.23.0）
+### Q32：升級後可以退回舊版嗎？
 
-不能直接退回。新版 Gateway 寫入 `state.db` 後，舊版本無法使用該資料庫；`hermes update` 會拒絕切回舊版，強行切換時正在執行的 Gateway 也會在約 30 秒內停止。要回退只能還原升級前的備份（`hermes import <backup.zip>`）或快照（`/snapshot restore <id>`），升級後產生的新對話不會包含在內。**升級前務必 `hermes update --backup`**。
+不能直接退回。新版 Gateway 寫入 `state.db` 後，舊版本無法使用該資料庫；`hermes update` 會拒絕切回舊版，強行切換時正在執行的 Gateway 也會在約 30 秒內停止。要回退只能還原升級前的備份（`hermes import <backup.zip>`）或快照（在 CLI 對話中執行 `/backup snapshot restore <id>`），升級後產生的新對話不會包含在內。**升級前務必 `hermes update --backup`**。
 
 ### Q33：舊對話在 Webapp 中是唯讀的？（v0.23.0）
 
@@ -6898,7 +7943,7 @@ v0.22.0 起每台機器只有一個 Gateway 服務所有 Profile。請從預設 
 
 ### Q34：舊 Session 會不會被自動刪除？（v0.22.0／v0.23.0）
 
-v0.22.0 的 release notes 寫「`sessions.auto_prune` 預設開啟」，但 v0.23.0 實際上**預設關閉**；只有在 `config.yaml` 沒有這個鍵、且 `state.db` 所在磁碟空間不足時，才會詢問一次。可用 `/autoprune on|off|later` 回答，或直接在設定中寫明 `sessions.auto_prune` 與 `retention_days`。刪除的歷史會釋放 `state.db` 內部空間，要把空間還給磁碟請執行 `hermes sessions optimize`。
+v0.22.0 的 release notes 寫「`sessions.auto_prune` 預設開啟」，但 v0.23.0 起實際上**預設關閉**（v1.1.2 相同）；只有在 `config.yaml` 沒有這個鍵、且 `state.db` 所在磁碟空間不足時，才會詢問一次。可用 `/autoprune on|off|later` 回答，或直接在設定中寫明 `sessions.auto_prune` 與 `retention_days`。刪除的歷史會釋放 `state.db` 內部空間，要把空間還給磁碟請執行 `hermes sessions optimize`。
 
 ### Q35：外部記憶（Honcho／Mem0／Supermemory）升級後不見了？（v0.22.0）
 
@@ -6912,19 +7957,63 @@ v0.22.0 的 release notes 寫「`sessions.auto_prune` 預設開啟」，但 v0.2
 
 宣告了 `spend_limit` 的 MCP 伺服器，若某次呼叫會讓累計花費超過上限，一定要有人核准；Cron 與 `hermes chat -q` 等無人可回答的情境會**直接拒絕**。請調整該伺服器的 `spend_limit`（每次 Cron 執行各自計算總額），或把該工作改為互動式執行。
 
+### Q38：升級到 v1.x 後，外部系統送來的 Webhook 全部變成 404？（v1.0.0）
+
+先看 `hermes logs errors`。若寫著簽章無效或缺少時間戳記，原因是舊的 `X-Webhook-Signature` 已停用，而錯誤回應刻意與「路由不存在」相同。請讓送出端改用 V2 簽章並更換密鑰，程式與測試案例見 [9.10.6](#9106-webhook-v2-簽章驗證)。
+
+### Q39：升級後，Agent 執行的腳本讀不到環境變數？（v1.1.0）
+
+終端機指令不再繼承 Hermes、外掛與 MCP 標頭的密鑰。若是**你自己的**變數，加入 `terminal.env_passthrough`；若腳本原本借用 Hermes 的模型金鑰，請為該腳本申請獨立的金鑰，不要繞過隔離（見 [9.10.3](#9103-密鑰隔離與環境變數傳遞)）。
+
+### Q40：`hermes skills install` 說來源不支援，或技能被撤銷？（v1.1.0）
+
+skills.sh 與 ClawHub 已不是可用來源，改用 GitHub 路徑 `owner/repo/path`。如果訊息是「已撤銷」，`--force` 不會有效；該技能若曾執行過，請依 [9.10.2](#9102-技能撤銷清單) 視為資安事件處理，不要只是移除。
+
+### Q41：透過 API 串接時，Agent 每句話都像第一次見面？
+
+`/v1/chat/completions` 只帶 `X-Hermes-Session-Key` 時不會延續對話。請改帶 `X-Hermes-Session-Id`；Session-Key 只決定長期記憶範圍。實測對照見 [8.2.2](#822-session-id-與-session-key-的差別已實測)。
+
+### Q42：Docker 裡的 `/health` 正常，從主機卻連不上 8642？
+
+API Server 預設只聽容器內的 `127.0.0.1`。加上 `API_SERVER_HOST=0.0.0.0`，並設定至少 16 個字元的 `API_SERVER_KEY`；主機端的連接埠對應仍維持 `127.0.0.1:8642:8642`。
+
+### Q43：`docker pull nousresearch/hermes-agent:1.1.2` 找不到映像？
+
+標籤必須帶 `v`：`nousresearch/hermes-agent:v1.1.2`。正式環境建議再釘選 digest。
+
+### Q44：升級後輸入框自動出現建議句子，會多花錢嗎？（v1.1.0）
+
+會，每次建議多一個模型請求。以 `hermes config set display.prompt_suggestions false` 關閉；不想要主動建議排程時，再設定 `cron.proactive` 為 `false`。
+
+### Q45：排程有執行，但結果沒有出現在對話裡？（v1.0.0）
+
+從 Desktop 或 Web 對話建立的排程，結果改送到側邊欄的 **Inbox**；開啟該筆結果並回覆，就會變成一般對話。想送到 Slack、Telegram 等平台，請在建立時指定投遞目標，並以 `hermes cron runs <job_id>` 確認。
+
+### Q46：遠端 Agent 要求使用我的電腦，可以按允許嗎？（v1.1.0）
+
+先確認是哪一個 Agent、由誰管理。允許之後，該 Agent **不會再逐次詢問**，只剩一般指令審批；`/yolo` 會連本機一起略過。共用或外部管理的 Agent 建議選不允許（見 [9.10.4](#9104-遠端-agent-操作本機與-ssh-機器)）。
+
+### Q47：舊的外掛寫法還能用嗎？要不要改成 `hermes_sdk`？（v1.1.0）
+
+`register(ctx)` 仍可使用，但對新外掛已標示棄用；`hermes_state` 等內部匯入會在 **v1.3.0 移除**，應優先處理。SDK 目前是 beta，介面可能變動，請釘選版本並以 `hermes plugins validate --require-sdk` 納入 CI（見 [6.9.5](#695-自訂-plugin-開發python-sdk)）。
+
+### Q48：新版 Desktop 介面不習慣，可以換回舊版嗎？（v1.0.0）
+
+可以。Settings → Appearance 關閉 **Redesigned interface**；Webapp 可在網址加上 `?shell=classic`。資料與對話不受影響。
+
 ### 本章審查與驗證清單
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | FAQ 中的指令都能執行 | 以 `hermes <cmd> --help` 或附錄 E 的 `check_doc.py` 驗證 | 沒有 `auth login`、`logs --filter`、`skills pin`、`/background` 等不存在的用法 |
+| 1 | FAQ 中的指令都能執行 | 以 `hermes <cmd> --help` 或附錄 E.3 的方法驗證 | 沒有 `auth login`、`logs --filter`、`skills pin`、`/background`、`/reload-mcp`、`/snapshot` 等已不存在的用法 |
 | 2 | 版本標註正確 | 對照第一章版本時間線 | 每題標註的版本與 release notes 一致 |
-| 3 | 升級類問題與第十一章一致 | 對照 11.1.16 | 內容與處理方式一致 |
+| 3 | 升級類問題與第十一章一致 | 對照 11.1.16、11.1.17 | 內容與處理方式一致 |
 
 ---
 
 ## 第十四章：Hermes Desktop App（v0.16.0+，v0.20.0 起成為完整平台）
 
-v0.16.0（The Surface Release）推出的 **Hermes Desktop App** 是 Hermes Agent 的原生桌面圖形介面，基於 Electron 建構。官方定位為「與 CLI／Gateway 完全相同的 Agent——相同設定、相同 API Key、相同 Session、相同 Skills、相同記憶」，並非另一套獨立產品。v0.18.0～v0.20.0 三個版本大幅擴充其能力，v0.20.0「The Herald Release」更使其正式從「圖形化用戶端」升級為「可擴充的平台」（見 1.4.32 節）。
+v0.16.0（The Surface Release）推出的 **Hermes Desktop App** 是 Hermes Agent 的原生桌面圖形介面，基於 Electron 建構。官方定位為「與 CLI／Gateway 完全相同的 Agent——相同設定、相同 API Key、相同 Session、相同 Skills、相同記憶」，並非另一套獨立產品。v0.18.0～v0.20.0 三個版本大幅擴充其能力，v0.20.0「The Herald Release」更使其正式從「圖形化用戶端」升級為「可擴充的平台」（見 1.4.32 節）。v1.0.0 起改用新版介面（見 [14.7](#147-新版版面machinesinbox-與檔案版本歷史v100v112)）；本章其他小節提到的「傳統介面」位置，可由設定切換回來。
 
 ### 14.1 架構概覽
 
@@ -6947,7 +8036,7 @@ graph TB
     
     subgraph "Backend Connection"
         LOCAL[本地 Agent Process]
-        REMOTE[遠端 Gateway<br/>OAuth / 密碼認證]
+        REMOTE[遠端 Gateway<br/>OAuth / OIDC]
         CLOUD[Hermes Cloud<br/>Preview 階段]
         SSH_B[SSH 遠端後端<br/>v0.20.0]
     end
@@ -6975,7 +8064,7 @@ graph TB
 | ------ | ---------- | ------ |
 | macOS | 官網下載簽章 + 公證的 DMG（複製 `Hermes.app` 到「應用程式」） | **僅支援 Apple Silicon；v0.23.0 起需 macOS 13+**（Electron 44） |
 | Windows | 官網下載 `.appinstaller`（以 App Installer 安裝簽章 MSIX），或 Microsoft Store | Windows 11 22H2+、64 位元（x64／ARM64）；**NSIS／MSI 自 v0.22.0 起停用** |
-| Linux | 官方發行流程**未提供** Linux 桌面套件；以 `install.sh` 安裝 CLI 後執行 `hermes desktop` 自行建置 | 支援 X11／Wayland；Local Models 在 Linux Desktop 上預設開啟 |
+| Linux | 以 `install.sh` 安裝 CLI 後執行 `hermes desktop` 自行建置；另有 **AppImage** | AppImage 需 glibc 2.35+（x86_64）或 2.39+（arm64），目前只隨 canary 與部分 stable 版本建置，**官方下載頁尚未列出** |
 | 已安裝 CLI 者 | `hermes desktop` 或 `hermes gui` | 免另外下載，直接由既有 CLI 安裝喚出桌面應用 |
 
 > ⚠️ Homebrew 安裝（`brew install --cask hermes-desktop`）已隨 v0.20.0 一併停用，見 4.2.3 節。v0.22.0 起 Desktop 是**自帶 Python 與 Node.js 的封閉簽章套件**，首次啟動不需要建置任何東西，並會自行更新；`Hermes-Setup` 引導安裝程式則不同，它會下載原始碼並建置 Desktop。
@@ -6986,7 +8075,7 @@ graph TB
 
 `Cmd+K`（macOS）或 `Ctrl+K`（Windows/Linux）開啟：
 
-- 執行 Slash Commands（`/goal`、`/fast`、`/undo`、`/learn`、`/subscription` 等）
+- 執行 Slash Commands（`/goal`、`/fast`、`/undo`、`/learn`、`/billing` 等）
 - 切換模型（Fuzzy 搜尋，每小時自動刷新目錄）
 - 切換 Profile
 - 安裝 Skills
@@ -7010,18 +8099,20 @@ graph TB
 
 #### 14.3.4 遠端連線（本地 / 遠端 Gateway / Hermes Cloud / SSH）
 
-```yaml
-# Desktop App 設定（Settings → Connections）
-remote_gateway:
-  url: "https://hermes-gateway.company.internal"
-  auth: oauth2        # 信任網路／Tailscale 可用 password，公開網路建議 oauth2
-  auto_reconnect: true
+```text
+Settings → Machines → Saved connections → Add
+  Kind : Remote machine            # 另有 Local、Hermes Cloud、SSH
+  Name : team-gateway
+  URL  : https://hermes.example.com   # 對方 Gateway 的 Webapp 位址
+→ 以瀏覽器登入（Nous OAuth 或企業 OIDC）→ Test
 ```
 
-Desktop App 的「Connections」登錄可管理四種後端連線模式：
+> ⚠️ **更正**：前一版的 `remote_gateway:` YAML 區塊不是有效設定。連線由 App 管理，存放於 `~/.hermes/gateway-connections.json` 與 `gateway-connection-tokens.json`，**兩個檔案都含憑證**，不可提交到版控或附在工單中。
+
+Desktop App 的 **Settings → Machines** 可管理四種後端連線模式（舊版分成 Gateway 與 Connections 兩頁，已合併）：
 
 - **本地執行環境**：Agent Process 直接在本機運行
-- **遠端 Gateway**：透過使用者名稱／密碼（信任網路、Tailscale 等場景）或 OAuth（公開網路、Nous Portal）連至團隊共享 Gateway，自動重連、Session 狀態本地與遠端同步
+- **遠端機器**：連到遠端 Gateway 的 Webapp 位址（預設連接埠 9120），以 OAuth 或 OIDC 登入；官方**不建議**使用共用的帳號密碼
 - **Hermes Cloud**（**目前為 Preview 階段，無正式 SLA**）：Nous Portal 內的代管執行個體
 - **SSH 遠端後端**（v0.20.0 新增）：直接透過 SSH 連至遠端機器上運行的 `hermes serve`
 
@@ -7056,7 +8147,7 @@ Desktop App 的「Connections」登錄可管理四種後端連線模式：
 
 #### 14.3.10 Quick Entry 與 HUD Mode（v0.20.0 / v0.17.0+）
 
-- **Quick Entry**：全域快捷鍵（`Ctrl/Cmd+Shift+Space`）可在作業系統任何位置喚出速記視窗，將靈感直接記錄進任一 Session，無需切換到 Hermes 主視窗
+- **Quick Entry**：在 **Settings → Advanced → Quick Entry** 啟用後，全域快捷鍵（預設 `Ctrl/Cmd+Shift+Space`）可在作業系統任何位置喚出速記視窗，無需切換到 Hermes 主視窗
 - **HUD Mode**：`Ctrl/Cmd+Shift+H` 切換為無邊框、置頂的浮動疊加視窗，適合搭配其他應用程式同時使用
 
 #### 14.3.11 Bot Mode 桌面體驗（v0.21.0）
@@ -7104,7 +8195,7 @@ v0.21.0 讓 Desktop 從「單一對話視窗」轉變為「多 Agent 工作台�
 | Projects | v0.18.0 | project → repo → lane 三層專案管理模型 |
 | Memory Graph | v0.18.0 | 可互動記憶／技能學習時間軸 |
 | ~20 項效能優化 | v0.19.0 | 串流 Markdown 解析器 CPU 降 14 倍、Diff 虛擬化、大型逐字稿快速切換 |
-| 訂閱管理分頁 | v0.19.0 | 對應 CLI `/subscription`／`/topup` 的圖形化介面 |
+| 訂閱管理分頁 | v0.19.0 | 對應 CLI `/billing`（v1.0.0 前為 `/subscription`／`/topup`） |
 | Artifacts | v0.20.0 | 版本化卡片、沙箱預覽 |
 | Plugin SDK | v0.20.0 | Kanban 為首個參考外掛 |
 | Quick Entry | v0.20.0 | 全域熱鍵速記視窗 |
@@ -7120,20 +8211,24 @@ v0.21.0 讓 Desktop 從「單一對話視窗」轉變為「多 Agent 工作台�
 | Send Diagnostics | v0.21.0 | 上傳去識別化除錯包 |
 | Seq-stamped 事件重放 | v0.21.0 | WebSocket 重連無損補齊 |
 | Linux 啟動器與 keychain 偵測 | v0.21.0 | Linux 桌面整合度提升 |
+| **新版介面** | **v1.0.0** | **左側導覽列、依機器分組的 Agent（見 14.7.1）** |
+| **Inbox** | **v1.0.0** | **排程結果集中收件，可直接回覆** |
+| **Voice Chat 即時語音** | **v1.1.0** | **四種即時引擎（見 7.6）** |
+| **檔案版本歷史** | **v1.1.2** | **預覽、比較、還原單一檔案** |
 
 ### 14.4 解除安裝
 
-Settings → About → Danger Zone 提供三種層級：僅移除 GUI、移除 GUI + Agent、完整移除（含 `~/.hermes/` 資料）。CLI 對應指令：`hermes uninstall [--full] [--gui] [--dry-run]`。
+Settings → About → Danger zone 提供三種層級：僅移除 GUI、移除 GUI + Agent、完整移除（含 `~/.hermes/` 資料）。以 Nix、MSIX、DMG 等套件安裝者看不到這些選項，請由作業系統或套件管理工具移除。CLI 對應指令：`hermes uninstall [--full] [--gui] [--dry-run]`。
 
 ### 14.5 企業部署建議
 
 | 場景 | 建議配置 |
 | ------ | ---------- |
 | 開發團隊 | 本地安裝 + 連至共享 Gateway，善用 Projects 管理多程式碼庫 |
-| 非技術用戶（PM/QA） | 僅安裝 Desktop App，連至團隊 Gateway；可開啟 v0.22.0 的 **Simple** 模式，介面簡化為單純的聊天 |
-| 遠端工作 | Desktop App + VPN／Tailscale 或 OAuth 認證；無法安裝 App 的裝置可改用 Webapp（14.6） |
+| 非技術用戶（PM/QA） | 僅安裝 Desktop App，連至團隊 Gateway；可開啟 **Simple** 模式，介面簡化為單純的聊天 |
+| 遠端工作 | Desktop App + VPN／Tailscale 與 OAuth 認證；無法安裝 App 的裝置可改用 Webapp（14.6） |
 | CI/CD 整合 | 伺服器端使用 CLI，開發者使用 Desktop App |
-| 需要遠端終端機存取但不信任裝置本機環境 | v0.20.0 SSH 遠端後端，Agent 實際執行於受控伺服器 |
+| 需要遠端終端機存取但不信任裝置本機環境 | SSH 遠端後端，Agent 實際執行於受控伺服器；並關閉「This computer」（9.10.4） |
 
 > **企業建議**：Desktop App 適合作為團隊的統一入口點，搭配集中式 Gateway 可確保所有對話紀錄、技能和記憶由組織統一管理，同時降低個人裝置的設定負擔。若考慮採用 Hermes Cloud 作為代管後端，須留意其目前仍為 **Preview 階段、無正式 SLA**（見 9.7.5 節），正式生產環境建議優先採用自架 Gateway。
 
@@ -7159,6 +8254,33 @@ webapp:
   public_url: ""          # 位於同機反向代理或 tunnel 之後時，填入對外的 HTTPS 位址
 ```
 
+**讓其他裝置連線**：官方建議 Webapp 維持聽 `127.0.0.1`，由 Tailscale Serve、Cloudflare Tunnel 或反向代理提供 HTTPS。
+
+```bash
+hermes auth add nous                                              # 登入提供者（也可改用企業 OIDC）
+hermes webapp register --public-url https://hermes.example.com    # 登記對外網址
+hermes gateway restart
+hermes webapp --status
+```
+
+企業已有身分平台時，改用自架 OIDC：
+
+```yaml
+# ~/.hermes/config.yaml
+dashboard:
+  oauth:
+    provider: self-hosted
+    self_hosted:
+      issuer: https://sso.example.com/realms/corp
+      client_id: hermes-webapp
+webapp:
+  enabled: true
+  host: 127.0.0.1
+  public_url: https://hermes.example.com
+```
+
+在身分平台登記的 Redirect URI 為 `https://hermes.example.com/auth/callback`。
+
 **登入機制**：`hermes webapp` 產生的連結只能使用一次，而且必須在 60 秒內開啟。登入狀態保存在該分頁中，重新整理頁面或 Gateway 重啟都不會登出；但新分頁或直接輸入網址會看到登入說明，需要重新執行 `hermes webapp` 取得連結。
 
 **限制與規格**：
@@ -7170,25 +8292,76 @@ webapp:
 | 非 HTTPS 的遠端位址 | 瀏覽器會停用 Bot Screen 檢視、麥克風（聽寫、即時語音、遠端喚醒詞）、剪貼簿讀取與系統通知 |
 | 僅限原生 App 的功能 | 全域快捷鍵、置頂浮動視窗、OS 視窗檢視、外部終端機、更新程式 |
 
-> ⚠️ **資安等級**：登入 Webapp 的使用者可以**用執行 Hermes 的 OS 帳號執行任意指令**、使用 Agent 工具、存取主機檔案與 Git，並取得該帳號的環境變數與憑證。**沒有登入提供者時不要對外開放**；優先使用 SSH tunnel、Tailscale 或企業 VPN；遠端存取必須使用 HTTPS（`webapp.public_url`）。
+> ⚠️ **資安等級**：登入 Webapp 的使用者可以**用執行 Hermes 的 OS 帳號執行任意指令**、使用 Agent 工具、存取主機檔案與 Git，並取得該帳號的環境變數與憑證；v1.x 起還能使用這台主機上**所有已儲存的其他機器連線**，等同以儲存憑證者的身分操作那些機器。**沒有登入提供者時不要對外開放**；不要把 9120 直接轉發到網際網路。
 
 > ✅ **如何驗證**：在另一台機器上以 `curl -s -o /dev/null -w '%{http_code}' http://<host>:9120/` 測試。`webapp.host` 為 `127.0.0.1` 時應無法連線；改為 `0.0.0.0` 後，未登入的請求只能看到登入頁，不能取得工作區資料。
 
-### 14.7 多 Gateway 連線與 Bot Screen（v0.22.0／v0.23.0）
+### 14.7 新版版面、Machines、Inbox 與檔案版本歷史（v1.0.0–v1.1.2）
 
-- **同時連線多台機器**（v0.23.0）：Desktop 會讓所有 Gateway（本機、SSH、遠端）保持連線，切換即時；終端機分頁在開啟它的主機上執行；Group Chat 可以混用不同機器上的 bot。遠端 Gateway 在 **Settings → Gateways** 中新增。
-- **Bot Screen**（v0.22.0）：在 Linux Gateway 上執行的 bot 可以擁有自己的桌面，由 Desktop 即時串流。遇到登入、2FA 或 CAPTCHA 時，使用者可以接手畫面、完成步驟後再交還控制權。使用 Docker、SSH 或 Singularity 後端時，bot 的畫面與 computer-use 都在該後端內執行。
-- **介面模式**（v0.22.0）：新增 **Simple** 模式，把 App 變成單純的聊天介面，適合非技術使用者。
+#### 14.7.1 新版版面
+
+新安裝與既有安裝都預設使用新版介面。左側導覽列與舊版位置的對照：
+
+| 導覽列 | 內容 | 傳統介面的位置 |
+| --- | --- | --- |
+| **Chats** | 對話、釘選、依機器分組的 Agent 與 Group chats | Sessions／Bots 分頁 |
+| **Agents** | 各 Agent 的模型、技能、權限與「This computer」開關 | Bots 分頁的設定 |
+| **Capabilities** | Skills、Connectors、Plugins、Tools | Capabilities |
+| **Library** | 產出的檔案、圖片與連結（Artifacts） | Artifacts |
+| **Routines** | 排程工作 | Scheduled jobs |
+| 底部齒輪 | 所有設定 | Settings |
+
+切換回傳統介面有三種方式，**不會**改動對話與資料：
+
+1. Settings → Appearance → 關閉 **Redesigned interface**
+2. Webapp 網址加上 `?shell=classic`
+3. 畫面無法載入時，在 `~/.hermes/ui-preferences.json` 設定 `"hermes.desktop.agentShell.v1": "false"`
+
+#### 14.7.2 Machines 與 Web access
+
+**Settings → Machines** 集中管理所有連線，並可直接開啟 Web access：
+
+| 選項 | 連線方式 | 適用情境 |
+| --- | --- | --- |
+| **This network** | 同一 Wi-Fi 的裝置以**未加密**的 HTTP 連線 | 只適合受信任的家用網路；企業網路不建議 |
+| **My own URL** | 你自己的 HTTPS 位址（Tailscale、tunnel、反向代理） | 企業建議作法 |
+
+> 💡 Desktop 會讓所有已儲存的機器保持連線，切換即時；Group Chat 可以混用不同機器上的 Agent。SSH 機器若沒有安裝 Hermes，會顯示為 **Agent tools only**，只能當成執行指令的對象（見 [9.10.4](#9104-遠端-agent-操作本機與-ssh-機器)）。
+
+#### 14.7.3 Inbox
+
+從 Desktop 或 Web 對話建立的排程，每次執行結果會進入側邊欄的 Inbox，並顯示未讀數字。開啟後直接回覆，該次執行就會變成一般對話，可接著追問或要求修正。
+
+> ✅ **如何驗證**：建立一個每分鐘執行的測試排程，確認 Inbox 出現未讀項目；再以 `hermes cron runs <job_id>` 核對執行時間與狀態一致，最後刪除該排程。
+
+#### 14.7.4 檔案版本歷史（v1.1.2）
+
+Agent 改壞單一檔案時，不必回溯整段對話：
+
+1. **事前**開啟 Settings → Safety → **Checkpoints**（沒開就沒有歷史可用）
+2. 在檔案上開啟 **Version history**，或從對話中的「已變更檔案」卡片進入
+3. 依時間選擇版本，先預覽或與目前內容比較，再還原
+
+> ⚠️ 版本歷史不能取代 Git：它只記錄 Hermes 操作前後的快照，而且會被清理。
+
+#### 14.7.5 Bot Screen 與介面模式
+
+- **Bot Screen**（v0.22.0）：在 Linux Gateway 上執行的 Agent 可以擁有自己的桌面，由 Desktop 即時串流。遇到登入、2FA 或 CAPTCHA 時，使用者可以接手畫面、完成步驟後再交還控制權。
+- **介面模式**：**Simple** 只保留聊天所需的元素，**Advanced** 為完整介面；兩種模式各自記住版面，切換不影響功能與資料。
+
+> ℹ️ 本節依官方文件與 release notes 撰寫，未在本機操作圖形介面驗證（列入附錄 E.4）。
 
 ### 14.8 本章審查與驗證清單
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
 | 1 | 安裝套件為官方簽章套件 | macOS：`codesign -dv /Applications/Hermes.app`；Windows：`Get-AppxPackage *Hermes*` | 簽章有效；Windows 為 MSIX 套件 |
-| 2 | 作業系統符合需求 | 檢查 OS 版本 | macOS 13+（Apple Silicon）、Windows 11 22H2+ 64 位元 |
-| 3 | Desktop 連到正確的 Gateway | Settings → Gateways | 只連到核准的 Gateway；遠端連線使用 OAuth 或密碼認證 |
+| 2 | 作業系統符合需求 | 檢查 OS 版本 | macOS 13+（Apple Silicon）、Windows 11 22H2+ 64 位元、Linux glibc 2.35+（AppImage） |
+| 3 | Desktop 連到正確的 Gateway | Settings → Machines | 只連到核准的機器；遠端連線使用 OAuth 或 OIDC |
 | 4 | Webapp 狀態符合政策 | `hermes webapp --status`；`hermes config get webapp.host` | 預設關閉；若開啟，`host` 為 loopback 或已有登入閘門與 HTTPS |
 | 5 | 移除時資料處理正確 | `hermes uninstall --dry-run` | 預覽清單符合預期（`--full` 才會刪除資料目錄） |
+| 6 | 已儲存的連線範圍適當 | 檢視 `gateway-connections.json` 的**主機名稱欄位**（勿外流內容） | Webapp 主機上只存放可讓所有登入者使用的機器 |
+| 7 | 檔案可還原 | 開啟 Checkpoints 後請 Agent 修改測試檔，再從 Version history 還原 | 內容與修改前相同 |
 
 ---
 
@@ -7218,7 +8391,7 @@ Bot Mode **不是一個平行的新概念**——它是把既有的 Profile 系�
 | **從既有 Profile 複製（clone）** | 以既有設定為基礎快速衍生，不必從零配置 |
 | **釘選模型** | 為此 bot 固定使用特定模型（例如安全審查 bot 固定用高推理強度模型） |
 | **自訂 SOUL.md** | 定義該 bot 的人格與行為準則（見 [6.7 節](#67-soulmd-與-personality-系統)） |
-| **選擇性啟用 Skills／Tools** | **最小權限原則的實踐點**——文件整理 bot 不需要 `execute_command` |
+| **選擇性啟用 Skills／Tools** | **最小權限原則的實踐點**——文件整理 bot 不需要 `terminal` 與 `execute_code` |
 
 **頭像機制**（五種選擇）：
 
@@ -7239,8 +8412,8 @@ Bot Mode **不是一個平行的新概念**——它是把既有的 Profile 系�
 | **成員上限** | 單一群組最多 **6 個 bot** |
 | **回應模式** | **序列回應**，最多 **3 輪** |
 | **發言決策** | 每個 bot 依議題相關性**自行決定是否發言**，不強制每個都回 |
-| **人類升級決策** | 使用者可 **@自己** 以將決策權收回人類手上 |
-| **持久性** | 房間跨「連線至同一 Gateway 的多台桌面」持久存在；Gateway 斷線時本地仍可存續 |
+| **人類升級決策** | Agent 可 **@你的名稱** 請人類決定，討論會停下等待回覆 |
+| **持久性** | v1.0.0 起群組由 Gateway 執行，關閉 Desktop 仍會繼續，並可加入其他機器上的 Agent |
 
 **適用場景**：需要多個專業視角同時檢視同一問題的討論——例如把「架構師 bot」「資安 bot」「DBA bot」拉進同一個房間評估一份設計文件，各自從專業角度提出意見，再由人類收斂。
 
@@ -7304,13 +8477,13 @@ hermes peer stop research-box <run_id>      # 必要時中止
 
 ### 15.5 五種多 Agent 機制選型對照
 
-Hermes 目前提供五種讓多個 Agent 協作的機制，這是實務上最容易選錯的一組決策。以四個維度區分：
+Hermes 目前提供五種讓多個 Agent 協作的機制（v1.1.2 未再新增），這是實務上最容易選錯的一組決策。以四個維度區分：
 
 | 機制 | 跨組織？ | 持久看板／稽核軌跡 | 人類在迴圈 | 協定標準化 | 最適場景 |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | **`delegate_task`**（[6.2](#62-多-agent-協作設計)） | ❌ 同一實例內 | ❌ 壓縮後即遺失 | ❌ 通常無人值守 | 內部機制 | 一次性平行子任務（掃描、平行探索） |
 | **Multi-agent Kanban**（[6.3](#63-multi-agent-kanban-實戰)） | ❌ 同一實例／多 Profile | ✅ **完整 SQLite 稽核軌跡** | ✅ 看板可視、可介入 | 內部機制 | **跨會話的長期專案**，需工作分派與進度追蹤 |
-| **Bot Mode 群組**（本章） | ❌ 同一 Gateway | ⚠️ 對話持久，非結構化任務追蹤 | ✅ **人類同room、可 @ 升級** | 內部機制 | **多專業視角的即時討論與決策** |
+| **Bot Mode 群組**（本章） | ⚠️ 可跨機器，但仍限 Hermes | ⚠️ 對話持久，非結構化任務追蹤 | ✅ **人類同在房間、可 @ 升級** | 內部機制 | **多專業視角的即時討論與決策** |
 | **`hermes peer`**（[15.4](#154-hermes-peer--跨-gateway-agent-直訊)） | ⚠️ 跨機器，但仍限 Hermes | ✅ 落於各自 Bot Chat | ⚠️ 可事後檢視 | Hermes 專有 | **跨機器／跨團隊的 Hermes 實例互通** |
 | **A2A v1.0**（[1.4.29](#1429-a2aagent-to-agent協定-v10v0200)） | ✅ **跨廠商** | ⚠️ 依實作 | ⚠️ 依實作 | ✅ **開放標準協定** | **與非 Hermes 的第三方 Agent 互通** |
 
@@ -7333,7 +8506,8 @@ Hermes 目前提供五種讓多個 Agent 協作的機制，這是實務上最容
 **Bot Mode 預設開啟**是本版最需要主動決策的變更。若組織評估後不採用，關閉方式如下：
 
 ```text
-Desktop → Settings → Plugins → Bots → 關閉
+新版介面：Hermes Market → Plugins → Agents → 關閉
+傳統介面：Capabilities → Plugins → Bots → 關閉
 ```
 
 > ✅ 關閉 Bot Mode **不會影響底層 profiles 與其資料**——Profile 系統、既有 Skills 與記憶完全不受影響，僅是不再以「具名 bot 名冊 + 群組」的形式呈現。
@@ -7367,13 +8541,13 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | 跨 Gateway 送訊息 | `hermes peer dm <target>` |
 | 跨 Gateway 交付任務 | `hermes peer run <target>` |
 | 查詢 peer 狀態 | `hermes peer status` |
-| 匯出／匯入 bot 設定 | `/export [profile]` ／ `/import <archive.tar.gz>` |
+| 匯出／匯入 bot 設定 | `hermes profile export <name>` ／ `hermes profile import <檔案>`（對話中為 `/backup export`、`/backup import`） |
 
 ### 15.8 本章審查與驗證清單
 
 | # | 檢查項目 | 驗證方式 | 預期結果 |
 | --- | --- | --- | --- |
-| 1 | Bot Mode 狀態符合治理決策 | Desktop：Capabilities → Plugins → Bots | 已依政策開啟或關閉 |
+| 1 | Bot Mode 狀態符合治理決策 | Desktop：Hermes Market → Plugins → Agents（傳統介面：Capabilities → Plugins → Bots） | 已依政策開啟或關閉 |
 | 2 | 迴圈防護未被關閉 | `hermes config get gateway.bot_loop_guard.enabled`、`max_hops` | `true`；`max_hops` 未調高 |
 | 3 | peer 只連到核准的 Gateway | `hermes peer list` | 只有核准的對端；URL 為 HTTPS 內部位址 |
 | 4 | peer 金鑰夠強且未外洩 | 檢查 `API_SERVER_KEY` 長度與存放位置 | 32 字元以上隨機字串；只存在 `.env`（`0600`）或秘密管理系統 |
@@ -7389,7 +8563,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 - [ ] 確認作業系統落在 [Tier 1／Tier 2 支援層級](#411-平台支援層級platform-support-tiers)內（**macOS Intel 不支援**）
 - [ ] 確認執行環境為 **Python 3.14**（由 PM 提供；`hermes doctor` 會顯示），不要自行以 3.11–3.13 執行
 - [ ] 確認 Node.js、ripgrep、FFmpeg、Chromium 由 PM 安裝（v0.22.0 起不採用系統 Node.js；glibc Linux 需有 `libatomic1`）
-- [ ] 確認 Git 2.30+ 已安裝（安裝程式不會自動安裝）
+- [ ] 確認 Git 可用（v1.x 的安裝程式與 Desktop 套件會在缺少時自行準備；受管環境請先確認公司核准的版本）
 - [ ] 確認未使用已停用的安裝管道（Homebrew／PyPI／pip／AUR）
 - [ ] 執行 `curl -fsSL ... | bash` 安裝 Hermes
 - [ ] 執行 `source ~/.bashrc` 重新載入 Shell
@@ -7400,7 +8574,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 ### A.2 API Key 設定檢查清單
 
 - [ ] 至少設定一個 LLM Provider（Anthropic / OpenAI / OpenRouter）
-- [ ] 設定輔助模型（建議 Nous Portal 免費 mimo-v2-pro）
+- [ ] 設定輔助模型（以 `hermes model` 清單中的低價或 `:free` 模型為準，並確認其資料政策）
 - [ ] API Key 存放在 `.env` 檔案（不入版控）
 - [ ] `.env` 已加入 `.gitignore`
 - [ ] 生產環境 API Key 透過 Vault 或 Secret Manager 管理
@@ -7408,12 +8582,12 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 ### A.3 安全檢查清單
 
 - [ ] `approvals.mode` 設定為 `smart` 或 `manual`（`off` 僅限可拋棄環境）；`approvals.cron_mode`／`unattended_mode` 為 `deny`
-- [ ] `allowed_commands` 白名單已配置
+- [ ] `command_allowlist` 只包含必要指令；`approvals.deny` 已涵蓋不可逆操作
 - [ ] 生產環境未使用 `--yolo` flag
 - [ ] MCP 伺服器有 OAuth 認證
 - [ ] API Key 定期輪換（建議 90 天）
 - [ ] 日誌中無敏感資訊洩漏
-- [ ] Gateway `allowed_users` 白名單已設定
+- [ ] 各平台的允許使用者清單已設定（例如 `TELEGRAM_ALLOWED_USERS`）
 - [ ] **（v0.21.0）** Docker 沙箱工作負載已評估啟用 [iron-proxy 憑證注入代理](#98-egress-憑證注入代理iron-proxy-沙箱零信任外連)，並維持 `enforce_on_docker: true`
 - [ ] **（v0.21.0）** 已確認 iron-proxy 的限制不影響防護目標（僅 Docker backend；AWS SigV4／GCP OAuth 會繞過）
 - [ ] **（v0.21.0）** 若使用 [Managed Scope](#48-managed-scope組織層級設定釘選)，已確認 `/etc/hermes/.env`（全域可讀）**未存放敏感 Secret**
@@ -7424,8 +8598,8 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 
 ### A.4 生產部署檢查清單
 
-- [ ] Docker 映像使用多階段建構
-- [ ] 容器以非 root 使用者執行
+- [ ] Docker 以官方映像衍生，標籤為 `vX.Y.Z` 或 digest
+- [ ] 容器沿用官方 entrypoint（啟動後由 s6 自動降權為 `hermes` 使用者），且設有 `API_SERVER_HOST=0.0.0.0` 與強金鑰
 - [ ] Health Check 已配置
 - [ ] 資源限制已設定（memory / cpu）
 - [ ] 日誌已導向集中式日誌系統
@@ -7454,8 +8628,8 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 - [ ] 確認所有 Skills 正常載入
 - [ ] 確認 Gateway 連線正常
 - [ ] 確認 Memory Provider 正常
-- [ ] 更新 Docker 映像版本（`nousresearch/hermes-agent:X.Y.Z`）；容器內不執行 `hermes update`
-- [ ] 逐項完成 [11.1.16](#11116-v0210--v0230-升級特別注意事項目前最新版本) 的破壞性變更清單
+- [ ] 更新 Docker 映像版本（`nousresearch/hermes-agent:vX.Y.Z`，**標籤須帶 `v`**）；容器內不執行 `hermes update`
+- [ ] 逐項完成 [11.1.16](#11116-v0210--v0230-升級特別注意事項) 與 [11.1.17](#11117-v0230--v112-升級特別注意事項目前最新版本) 的破壞性變更清單
 - [ ] 確認升級後**不可回退**的影響已被接受（新版 Gateway 寫入 `state.db` 後只能以備份還原）
 
 ### A.7 v0.22／v0.23 新增檢查項目
@@ -7472,15 +8646,42 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 - [ ] 已執行 9.9.1 的弱點情資查詢與 `hermes security audit --fail-on high`
 - [ ] 手冊範例與內部設定已用附錄 E.3 的檢查工具驗證
 
+### A.8 v1.0／v1.1 新增檢查項目
+
+**成本**
+
+- [ ] `goals.max_turns`、`delegation.max_iterations` 已明確設定（預設為 250 與不設上限）
+- [ ] 已決定是否保留 `display.prompt_suggestions` 與 `cron.proactive`
+- [ ] 語音已明確指定 `stt.provider`；即時語音符合資料與費用政策（7.6）
+- [ ] 影片生成只在核准的 Profile 啟用，且知道參考素材會公開 24 小時
+
+**安全**
+
+- [ ] 所有 Webhook 路由都指定 `signature`，送出端已改用 V2 並更換密鑰（9.10.6）
+- [ ] `approvals.tools` 已涵蓋對外發訊與刪除類工具，並以 `hermes approvals test` 驗證（9.10.1）
+- [ ] 腳本不依賴 Hermes 的密鑰；`terminal.env_passthrough` 只列必要變數（9.10.3）
+- [ ] 沒有使用 skills.sh／ClawHub 來源；`hermes skills list` 沒有撤銷通知
+- [ ] 已盤點「This computer」授權與 `hermes machines list`（9.10.4）
+- [ ] 受管環境已關閉外掛自動更新（9.10.5）
+- [ ] Webapp 主機上儲存的機器連線，都可以讓所有登入者使用（14.6）
+
+**整合**
+
+- [ ] 使用 API 延續對話的程式改帶 `X-Hermes-Session-Id`，並通過「代號 7421」測試（8.2.2）
+- [ ] `hermes proxy` 的所有用戶端都已設定 token
+- [ ] 自製外掛已移除 `hermes_state` 匯入；新外掛採用 `hermes_sdk`
+- [ ] 已移出核心的訊息平台與記憶外掛已安裝並可用
+- [ ] 監控同時涵蓋「回報異常」與「沒有回報」（9.4.3）
+
 ---
 
 ## 附錄 B：指令速查表
 
-> 本附錄依 v0.23.0 的**實際 argparse 指令樹**（共 507 條指令路徑，以 `hermes_cli.main._build_cli_parser()` 匯出）與官方 `/docs/reference/cli-commands` 重整，依功能分類。表中每個子指令與旗標都經過白名單比對；篇幅所限僅列最常用旗標，完整旗標請執行 `hermes <指令> --help`。標示「外掛」者需先安裝對應外掛。
+> 本附錄依 v1.1.2 的**實際 argparse 指令樹**（核心共 470 條指令路徑，不含外掛指令）與官方 CLI 參考重整，依功能分類。表中每個子指令都經過白名單比對；篇幅所限僅列最常用旗標，完整旗標請執行 `hermes <指令> --help`。標示「外掛」者需先安裝對應外掛。
 
 ### B.1 CLI 指令（依功能分類）
 
-**全域旗標**：`hermes [-p/--profile <name>] [-m/--model <m>] [--provider <p>] [--reasoning <level>] [-r/--resume <session>] [-c/--continue] [-w/--worktree] [--yolo] [--tui|--cli|--native] [--safe-mode] <指令>`；單次模式為 `hermes [--model <m>] -z "<prompt>"`（`-z` 必須放在 `--model` 之後）
+**全域旗標**：`hermes [-p/--profile <name>] [-m/--model <m>] [--provider <p>] [--reasoning <level>] [-r/--resume <session>] [-c/--continue] [-w/--worktree] [--yolo] [--tui|--cli] [--safe-mode] <指令>`；單次模式為 `hermes [--model <m>] -z "<prompt>"`（`-z` 必須放在 `--model` 之後）
 
 | 分類 | 指令 | 說明 |
 | ------ | ------ | ------ |
@@ -7488,7 +8689,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | 對話 | `hermes -z "<task>"` | Non-interactive 單次模式（v0.12.0），可加 `--usage-file` 輸出用量報告 |
 | 模型 | `hermes model` | 互動式 Fuzzy 選擇模型與 Provider |
 | 模型 | `hermes moa list\|configure\|delete` | 管理 Mixture-of-Agents 預設組合（v0.18.0） |
-| 模型 | `hermes fallback list\|add\|remove\|clear` | 管理 Fallback Provider 鏈 |
+| 模型 | `hermes fallback list\|add\|remove\|clear\|check` | 管理 Fallback Provider 鏈；`check --live` 實際測試（v0.23.x） |
 | 工具 | `hermes tools [--summary]` | 列出所有工具集與狀態 |
 | 訊息平台 | `hermes send --to <target> "msg"` | 主動推送訊息至任一平台（v0.15.0） |
 | 訊息平台 | `hermes gateway run\|start\|stop\|restart\|status\|list\|setup\|enroll` | Gateway 生命週期管理 |
@@ -7500,11 +8701,11 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | 技能 | `hermes skills browse\|search\|install\|inspect\|list\|check\|update\|uninstall` | 技能管理（見 3.2.3 節） |
 | 技能 | `hermes bundles list\|show\|create\|delete` | Skill Bundle 管理 |
 | 技能 | `hermes curator status\|run\|pause\|resume\|pin\|unpin` | 技能庫維護（v0.12.0 起，v0.13.0 擴充） |
-| 技能 | `hermes plugins install\|search\|update\|remove\|enable\|disable\|list\|doctor` | Plugin 管理 |
+| 技能 | `hermes plugins install\|search\|update\|remove\|enable\|disable\|list\|doctor` | Plugin 管理（v1.1.0 起預設自動更新，見 9.10.5） |
 | 憑證 | `hermes secrets bitwarden setup\|status\|token\|sync\|disable` | Bitwarden Secrets Manager（v0.15.0） |
 | 憑證 | `hermes proxy start\|status\|providers` | `hermes proxy` 本地代理（v0.14.0） |
 | 開發整合 | `hermes acp` | Agent Client Protocol（VS Code／Zed／JetBrains） |
-| 開發整合 | `hermes mcp catalog\|install\|add\|remove\|list\|test\|login\|reauth` | MCP 伺服器管理 |
+| 開發整合 | `hermes mcp add\|remove\|list\|get\|test\|configure\|login\|logout\|enable\|disable` | MCP 伺服器管理；不帶參數為互動式管理畫面（v1.0.0 移除 `catalog`、`install`） |
 | 開發整合 | `hermes mcp-serve`（外掛 `mcp-serve`） | 以 Hermes 作為 MCP Server（v0.23.0 由 `hermes mcp serve` 更名） |
 | 開發整合 | `hermes computer-use install\|status` | 桌面自動化後端安裝 |
 | 開發整合 | `hermes lsp status\|list\|install\|install-all\|restart` | LSP 語言伺服器管理 |
@@ -7519,7 +8720,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | 診斷 | `hermes logs [agent\|errors\|gateway\|gui\|desktop] [-f]` | 查看日誌 |
 | 診斷 | `hermes security audit [--json] [--fail-on critical]` | OSV.dev 供應鏈安全稽核 |
 | 診斷 | `hermes insights [--days N] [--source]` | 使用洞察報告 |
-| 資料 | `hermes backup [-o] [--quick] [--label]` | 備份 `~/.hermes/` |
+| 資料 | `hermes backup [-o] [--quick] [--label] [--keep]` | 備份 `~/.hermes/` |
 | 資料 | `hermes checkpoints status\|prune\|clear` | Checkpoint 管理 |
 | 資料 | `hermes import <zip>` | 匯入備份 |
 | 遷移 | `hermes migrate openclaw\|claude-code\|codex\|cursor\|grok-bot\|openbot [--dry-run] [--overwrite] [--yes]` | 從其他 Agent 匯入（缺 `agent-importers` 外掛時自動安裝；見 11.3 節） |
@@ -7533,7 +8734,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | **v0.22／v0.23** | `hermes webapp [--status] [--sign-out] [--no-open]` | 在瀏覽器開啟 Desktop 工作區（v0.23.0，預設關閉，見 14.6 節） |
 | **v0.22／v0.23** | `hermes connectors list\|connect\|accounts\|rename\|disconnect` | 管理 Connectors 帳號（v0.22.0；`rename <app> <name> --to <新名稱>`） |
 | **v0.22／v0.23** | `hermes vault add\|list\|rm\|sources\|key` | 瀏覽器憑證庫；`hermes vault key migrate --to keychain` 把金鑰移到 OS keychain（v0.23.0） |
-| **v0.22／v0.23** | `hermes plugins update\|auto-update\|check-updates\|validate\|capabilities\|pack` | 外掛更新、自動更新（v0.23.0）、驗證與 Plugin Pack |
+| 外掛開發 | `hermes plugins manifest\|validate\|config\|auto-update\|capabilities\|pack\|adopt` | 產生 manifest、驗證（`--require-sdk`）、設定、自動更新開關與 Plugin Pack |
 | **v0.22／v0.23** | `hermes curator lock\|unlock\|rollback\|usage` | 鎖定技能（v0.23.0）、回復、使用統計 |
 | **v0.22／v0.23** | `hermes cron cancel\|runs\|notepad\|doctor\|incidents` | 停止執行中的工作（v0.23.0）與執行紀錄 |
 | **v0.22／v0.23** | `hermes sessions adopt\|discard\|pin\|unpin\|optimize-storage` | 讓 Gateway 接管舊對話、確認中斷的輸入（v0.23.0） |
@@ -7550,13 +8751,19 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | 介面 | `hermes desktop --setup-tcc-identity` | macOS 專用：以穩定簽章身分固定 TCC 權限，使授權跨更新存續（v0.21.0） |
 | 介面 | `hermes pets` | 瀏覽與管理 Petdex 終端寵物（趣味功能） |
 | 訊息平台 | `hermes photon setup\|status\|install-sidecar`（內建平台外掛） | Photon Spectrum iMessage 設定（v0.17.0，免 Mac relay） |
-| 介面 | `hermes dashboard [--port 9119] [--stop] [--status]` | Web Dashboard 管理 |
+| 介面 | `hermes dashboard [--port 9119] [--stop] [--status]` | Web Dashboard（已棄用，改用 `hermes webapp`） |
 | 介面 | `hermes gui` / `hermes desktop` | 啟動 Desktop App |
-| 介面 | `hermes serve [--host] [--port]` | 啟動供 Desktop／遠端連線的 Agent 伺服器 |
+| 介面 | `hermes serve [--host] [--port]` | 供 Desktop／遠端連線的 Agent 伺服器（已棄用，對話改由 Gateway 執行） |
 | Profile | `hermes profile list\|use\|create\|delete\|show\|rename\|export\|import\|install\|update` | Profile 完整管理 |
 | 維護 | `hermes --version` / `hermes update [--check] [--plan] [--backup] [--set-channel stable\|main]` | 版本檢視與升級（v0.21.7 起預設只追穩定 Release） |
 | 維護 | `hermes completion bash\|zsh\|fish` | Shell 自動完成腳本 |
 | 維護 | `hermes uninstall [--full] [--gui] [--dry-run]` | 解除安裝（見 14.4 節） |
+| **v1.0／v1.1** | `hermes machines add\|list\|remove\|describe\|test\|allow\|deny` | 登錄 Agent 可使用的 SSH 機器（見 9.10.4） |
+| **v1.0／v1.1** | `hermes webapp register [--public-url <url>\|--lan]` / `hermes webapp password` | 登記對外網址／設定密碼登入 |
+| **v1.0／v1.1** | `hermes approvals test --tool <工具> --args '<JSON>'` | 試算逐工具權限（exit 0 允許、2 詢問、3 拒絕） |
+| **v1.0／v1.1** | `hermes monitoring status` | OTLP 監控匯出狀態（見 9.4.3） |
+| **v1.0／v1.1** | `hermes update --check-state-compat` | 檢查各 Profile 資料庫與目前版本是否相容 |
+| **v1.0／v1.1** | `hermes cloud transfer --agent <name> [--replace]` | 把本機 Agent 新增到 Hermes Cloud（`--replace` 為舊的覆蓋行為） |
 
 ### B.2 對話中斜線指令
 
@@ -7566,7 +8773,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `/model [provider:model]` | 切換模型 |
 | `/compress` | 壓縮當前上下文 |
 | `/usage` | 查看 Token 使用量 |
-| `/insights [--days N]` | 查看使用洞察 |
+| `/insights [days]` | 查看使用洞察 |
 | `/skills` | 列出可用技能 |
 | `/<skill-name>` | 執行特定技能，支援堆疊 |
 | `/personality [name]` | 設定人格 |
@@ -7578,40 +8785,36 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `/platforms` | 查看連線平台狀態 |
 | `/status` | 查看 Agent 狀態 |
 | `/busy [steer\|queue\|interrupt\|status]` | Agent 忙碌時新訊息的處理方式（v0.12.0） |
-| `/btw` | 中插任務導引（v0.12.0） |
-| `/reload` | 熱重載 `.env`（v0.12.0） |
-| `/reload-skills` | 重新載入技能庫（v0.12.0） |
-| `/reload-mcp` | 重建 MCP cached agents（v0.12.0） |
+| `/btw <question>` | 順便問一個問題，不中斷目前工作（v0.12.0） |
+| `/reload [mcp\|skills]` | 重新載入 `.env`、MCP 伺服器或技能清單（v1.0.0 起取代 `/reload-mcp`、`/reload-skills`） |
 | `/fast` | 切換 Fast Mode |
 | `/steer` | 中途導引 Agent 行為（v0.11.0） |
-| `/goal` / `/goal draft\|show\|pause\|resume\|clear` / `/subgoal` | 持久化目標管理（Ralph Loop）（v0.13.0，v0.18.0 起支援完成契約） |
+| `/goal <text>\|draft\|show\|add\|remove\|subgoals\|gate add\|pause\|resume\|clear\|status` | 持久化目標管理；v1.0.0 起以 `add`／`remove`／`subgoals` 取代 `/subgoal`；上限預設 250 回合 |
 | `/kanban` | 顯示 Multi-agent Kanban 看板（v0.13.0） |
 | `/queue`（`/q`） `[<prompt>\|list\|edit N <prompt>\|rm N\|move A B\|clear]` | 排入下一回合的提示；v0.22.0 起可編輯（v0.13.0） |
 | `/learn <對象>` | 萃取目錄／URL／操作為可重用 Skill（v0.18.0） |
 | `/journey` | 檢視學習時間軸（v0.18.0） |
-| `/subscription` / `/topup` | Nous Portal 訂閱管理（v0.19.0） |
+| `/billing [topup\|upgrade]` | Nous 餘額與方案（v1.0.0 起取代 `/subscription`、`/topup`） |
 | `/prompt` | 開啟 `$EDITOR` 撰寫長篇提示（v0.18.0） |
 | `!<shell 指令>` | 免佔用模型輪次直接執行 Shell（v0.20.0） |
 | `/init` | 掃描專案產生／更新 AGENTS.md（v0.20.0） |
 | `/diff` | 顯示變更（v0.20.0） |
 | `/context` | 檢視上下文視窗組成（v0.20.0） |
-| `/focus` | 精簡輸出檢視（v0.20.0） |
+| `/mcp` | 開啟 MCP 伺服器與工具的管理畫面（v1.0.0，CLI only） |
 | `/palette`（或 `Ctrl+P`） | 開啟模糊命令面板（v0.21.0） |
-| `/loop [interval] <prompt> [--times N] [--until <cond>]` | 於當前 Session 內週期性重跑提示（見 3.11 節） |
-| `/heartbeat every <interval> <prompt>`（`/hb`） | 閒置時的週期性提示 |
-| `/egress [status]` | 檢視 Docker egress 代理狀態（見 9.8 節） |
+| `/loop [interval] <prompt> [--times N] [--forever] [--later] [--until <條件>]`；`/loop status\|pause\|resume\|stop` | 於當前 Session 內週期性重跑提示（見 3.11 節；v1.0.0 併入 `/heartbeat`） |
+| `/mute [duration]` | 讓目前聊天室靜音，再輸入一次解除（v1.0.0，僅訊息平台） |
 | `/review [instructions]` | 派出獨立審查子代理檢視當前工作 |
 | `/refine [focus]` | 執行記憶／技能改進檢視 |
 | `/plan [task]` | 產出 Markdown 實作計畫 |
-| `/suggestions [accept\|dismiss N\|catalog\|clear]`（`/suggest`） | 檢視自動化建議 |
+| `/suggestions [accept\|dismiss N\|catalog]`（`/suggest`） | 檢視自動化建議 |
 | `/blueprint [name] [slot=value ...]`（`/bp`） | 以模板建立自動化（見 6.6.2 節） |
-| `/snapshot`（`/snap`） | 建立／還原狀態快照 |
+| `/backup [snapshot\|export\|import]` | 狀態快照與 Profile 封裝，例如 `/backup snapshot create <標籤>`、`/backup snapshot restore <id>`（v1.0.0 起取代 `/snapshot`、`/export`、`/import`；CLI only） |
 | `/rollback` | 列出或還原檔案系統 Checkpoint |
 | `/branch [name]`（`/fork`） | 由當前 Session 分岔出新路徑 |
 | `/worktree [new [name]\|list]` | 管理 Git worktree（CLI only） |
-| `/handoff <platform>` | 即時轉移 Session 至其他平台／模型（v0.14.0，CLI only） |
-| `/sessions` / `/switch` | 瀏覽並恢復先前 Session |
-| `/resume [name]` | 回到指定名稱的 Session |
+| `/handoff <platform>` | 即時轉移 Session 至訊息平台（v0.14.0，CLI only） |
+| `/resume [name\|id\|number\|all\|search <關鍵字>]` | 瀏覽並恢復先前 Session（v1.0.0 起取代 `/sessions`） |
 | `/title` / `/save` / `/history` / `/clear` | Session 命名／保存／歷史／清畫面 |
 | `/agents` / `/tasks` | 顯示執行中的子代理與任務（v0.21.0 起可中途導引，見 6.2.1c） |
 | `/bg <prompt>` | 於獨立背景 Session 執行提示 |
@@ -7622,25 +8825,24 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `/config` / `/profile` / `/version` / `/whoami` | 設定、Profile、版本、權限層級檢視 |
 | `/reasoning [level\|show\|hide\|full\|clamp] [--global]` | 推理強度與思考過程顯示控制 |
 | `/approvals [manual\|smart\|off]` / `/yolo` | 審批模式切換（`/yolo` 略過所有危險指令確認） |
-| `/verbose` / `/statusbar`（`/sb`） / `/footer` / `/timestamps` / `/battery` | 顯示層開關 |
-| `/skin` / `/indicator [kaomoji\|emoji\|unicode\|ascii]` / `/redraw` | 主題、忙碌指示樣式、強制重繪（CLI only） |
+| `/verbose [off\|new\|all\|verbose]` / `/statusbar`（`/sb`） / `/footer` / `/timestamps` | 顯示層開關（v1.0.0 起取代 `/focus`；`/statusbar battery` 取代 `/battery`） |
+| `/skin` / `/statusbar indicator [ascii\|emoji\|kaomoji\|unicode]` / `/redraw` | 主題、忙碌指示樣式、強制重繪（CLI only） |
 | `/wake [on\|off\|status]` | 喚醒詞監聽開關（CLI only） |
-| `/codex-runtime [auto\|codex_app_server\|on\|off]` | Codex App-Server Runtime 切換 |
+| `/model --runtime [auto\|codex_app_server]` | Codex App-Server Runtime 切換（v1.0.0 起取代 `/codex-runtime`） |
 | `/paste` / `/image <path>` / `/copy [number]` | 剪貼簿圖片、附加圖檔、複製回應（CLI only） |
-| `/export [profile] [-o out.tar.gz]` / `/import <archive.tar.gz>` | Profile 打包匯出／匯入（CLI only） |
-| `/pet [list\|<slug>]` / `/hatch <description>` | Petdex 終端寵物（趣味功能） |
+| `/pet [toggle\|list\|scale <n>\|hatch <description>\|<slug>]` | Petdex 終端寵物（v1.0.0 起取代 `/hatch`） |
 | `/topic [off\|help\|session-id]` | 多 Session DM 模式（僅 Telegram） |
-| `/platform <list\|pause\|resume> [name]` / `/sethome` / `/restart` | Gateway 平台操作（僅訊息平台） |
-| `/debug` | 上傳除錯報告並取得分享連結 |
+| `/platforms [list\|pause <name>\|resume <name>]` / `/sethome` / `/restart` | Gateway 平台操作（v1.0.0 起取代 `/platform`） |
+| `/debug [upload\|local]` | 產生除錯報告；上傳前會先顯示隱私說明 |
 | `/update` | 升級 Hermes 至最新版本 |
 | `/rewind` | 回溯到較早的提示：編輯重送，或按 `f` 分岔新 Session（v0.23.0；TUI 空白輸入框按兩次 `Esc`） |
-| `/autoprune [on\|off\|later]` | 自動清理舊 Session 的開關（v0.23.0 預設關閉） |
+| `/autoprune [on\|off\|later\|status]` | 自動清理舊 Session 的開關（預設關閉） |
 | `/delegation [default\|model_map\|profile_routes]`（外掛 `advanced-delegation`） | 切換委派策略（v0.23.0） |
-| `/connectors`（TUI） | 管理 Connectors 帳號（v0.22.0） |
+| `/discard` | 捨棄因重啟而遺失的回合，讓佇列繼續（v0.23.0） |
 | `/stop` | 停止目前回合；v0.22.0 起也會停止背景子代理並取回部分成果 |
-| `/help` / `/commands` / `/quit`（`/exit`） | 說明、列出所有指令與離開 |
+| `/help [<page>\|skills\|<關鍵字>]` / `/quit`（`/exit`） | 說明（v1.0.0 起取代 `/commands`）與離開 |
 
-> ✅ **如何驗證本附錄**：`python -X utf8 check_synopsis.py <手冊.md> cli.json`（附錄 E.3）會把每個 `a\|b\|c` 多選展開，逐一比對 v0.23.0 的指令白名單；斜線指令則以 `COMMAND_REGISTRY`（105 個）加上內建／optional 技能名稱比對。
+> ✅ **如何驗證本附錄**：把每個 `a\|b\|c` 多選展開，逐一比對 v1.1.2 的指令白名單；斜線指令則以 `COMMAND_REGISTRY`（91 個指令，含別名共 107 個名稱）加上內建／optional 技能名稱比對。方法見附錄 E.3。在對話輸入已整併的舊指令，多數會直接回覆新寫法。
 
 ---
 
@@ -7702,7 +8904,9 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `ELEVENLABS_API_KEY` | ElevenLabs TTS API 金鑰 | Voice 需要 |
 | `MEM0_API_KEY` | Mem0 Cloud API 金鑰 | Mem0 記憶需要 |
 | `SPOTIFY_CLIENT_ID` | Spotify PKCE OAuth（v0.22.0 起由 Catalog 外掛 `spotify` 讀取） | Spotify 需要 |
-| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` | Langfuse 可觀測性（v0.22.0 起為 Catalog 外掛 `langfuse`） | 選用 |
+| `HERMES_LANGFUSE_PUBLIC_KEY` / `HERMES_LANGFUSE_SECRET_KEY` | Langfuse 可觀測性（Catalog 外掛 `langfuse`）；`LANGFUSE_*` 為相容名稱，未設定前者時使用 | 選用 |
+| `HERMES_LANGFUSE_CAPTURE` | 內容擷取程度：`metadata`、`sanitized`（預設）、`full` | 機敏環境建議 `metadata` |
+| `FAL_KEY` | FAL 圖片與影片生成 | 使用 FAL 時需要 |
 | **`BWS_ACCESS_TOKEN`** | **Bitwarden Secrets Manager Machine Account Token（v0.15.0，v0.19.0 起與 1Password 並列可插拔 `SecretSource`）** | 選用 |
 | **`OP_SERVICE_ACCOUNT_TOKEN`** | **1Password Service Account Token（`op://` 參照解析用，v0.19.0 新增）** | 選用 |
 | **（自訂名稱，例如 `HERMES_OUTBOUND_WEBHOOK_SECRET`）** | **Outbound Webhook HMAC 簽章密鑰：變數名稱由 `hooks.outbound[].secret_env` 指定（v0.20.0，見 1.4.31 節）** | Webhook 需要 |
@@ -7713,25 +8917,28 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | ---------- | ------ | -------- |
 | `HERMES_HOME` | 自訂 Hermes 主目錄（預設 `~/.hermes`） | 選用 |
 | `HERMES_PORTAL_BASE_URL` | 自訂 Nous Portal URL | 選用 |
-| `HERMES_DASHBOARD` | 設為 `1` 啟動 Dashboard Side-process | 選用 |
+| `HERMES_DASHBOARD` | 舊的 Dashboard Side-process 開關（已棄用，改用 Webapp） | 不建議 |
+| `HERMES_PROXY_TOKEN` | 指定 `hermes proxy` 的用戶端 token；未設定時自動產生於 `~/.hermes/proxy_token`（v1.1.0） | 選用 |
 | `HERMES_YOLO_MODE` | 等同 `--yolo` flag，跳過審批（硬性封鎖清單仍生效） | 選用，生產環境不建議 |
 | `HERMES_WRITE_SAFE_ROOT` | 限制 `write_file`／`patch` 僅能寫入指定路徑前綴 | 建議生產環境設定 |
-| `HERMES_ENABLE_PROJECT_PLUGINS` | 設為 `true` 才允許載入 `.hermes/plugins/` 專案層級 Plugin | 選用 |
+| `HERMES_ENABLE_PROJECT_PLUGINS` | 專案層級外掛的舊開關；v0.23.0 起 Session 由 Gateway 執行，此設定**對 Session 無效** | 不建議 |
 | `HERMES_TENANT` | Kanban 多租戶模式的租戶識別 | 多租戶場景需要 |
 | `HERMES_KANBAN_TASK` / `HERMES_KANBAN_BOARD` | Kanban Dispatcher 派生 Worker 時自動注入，無需手動設定 | 系統內部使用 |
 | `HERMES_STREAM_READ_TIMEOUT` / `HERMES_API_TIMEOUT` | 串流／API 逾時設定（秒） | 選用 |
 | **`HERMES_MANAGED_DIR`** | 覆寫 Managed Scope 的系統層設定目錄（預設 `/etc/hermes/`，見 [4.8 節](#48-managed-scope組織層級設定釘選)） | 機隊部署選用 |
-| **`API_SERVER_KEY`** | API Server 與 `hermes peer` 註冊的認證金鑰。**強度不足等同對外開放 Agent 執行權**（見 [15.4.1 節](#1541-安全前提)） | 使用 API Server／peer 時必要 |
+| **`API_SERVER_ENABLED`** | 設為 `true` 啟用 OpenAI 相容 API Server（預設連接埠 8642） | 使用 API Server 時必要 |
+| **`API_SERVER_HOST`** | 監聽位址，預設 `127.0.0.1`；**容器內必須設為 `0.0.0.0`** | 容器部署必要 |
+| **`API_SERVER_KEY`** | API Server 與 `hermes peer` 註冊的認證金鑰，至少 16 個字元。**強度不足等同對外開放 Agent 執行權**（見 [15.4.1 節](#1541-安全前提)） | 使用 API Server／peer 時必要 |
 
 **Egress 憑證注入代理（iron-proxy）相關**：主要以 `config.yaml` 的 `proxy:` 區塊設定（見 [9.8.4 節](#984-完整設定鍵參考)）。沙箱側由 Hermes 自動注入代理位址、唯讀 CA 憑證掛載點與**代理權杖（非真實金鑰）**，一般情況下不需手動設定環境變數。
 
-> ✅ **如何驗證本附錄**：表中每個變數名稱都已比對 v0.23.0 官方 Environment Variables 參考（683 個）與原始碼中的 `HERMES_*` 常數（261 個）；不在兩者之中的只有 AWS SDK 標準變數與標示「自訂名稱」的範例。舊版本附錄中的 `GOOGLE_AI_API_KEY`、`LM_STUDIO_URL`、`AZURE_AI_FOUNDRY_KEY`、`TENCENT_TOKENHUB_KEY`、`GOOGLE_CHAT_WEBHOOK`、`SIMPLEX_CHAT_PORT`、`GOOGLE_MEET_CREDENTIALS` 都不存在，已更正或移除。
+> ✅ **如何驗證本附錄**：表中每個變數名稱都已比對 v1.1.2 官方 Environment Variables 參考與原始碼；不在兩者之中的只有 AWS SDK 標準變數與標示「自訂名稱」的範例。更早版本附錄中的 `GOOGLE_AI_API_KEY`、`LM_STUDIO_URL`、`AZURE_AI_FOUNDRY_KEY`、`TENCENT_TOKENHUB_KEY`、`GOOGLE_CHAT_WEBHOOK`、`SIMPLEX_CHAT_PORT`、`GOOGLE_MEET_CREDENTIALS` 都不存在，已更正或移除。
 
 ---
 
 ## 附錄 D：Provider 完整清單
 
-截至 v0.20.1，Hermes Agent 官方文件（`/docs/integrations/providers`）列出 **40+ 雲端／自架 Provider**，均可透過 `/model <provider-id>:<model>` 語法直接指定，第三方亦可依 `ProviderProfile` ABC 開發自訂 Provider Plugin 掛載（`plugins/model-providers/`）。以下依官方 Provider ID 整理：
+v1.1.2 內建的 Provider 登錄表共 50 個 ID（含區域與認證方式的變體，由 `hermes_cli.models.CANONICAL_PROVIDERS` 匯出），另有以外掛提供者。均可透過 `/model <model> --provider <provider-id>` 指定，第三方亦可開發 Provider 外掛。以下為主要項目：
 
 ### D.1 雲端推理 Provider
 
@@ -7739,8 +8946,8 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | ------ | ------ | ------ | ------ |
 | `nous` | Nous Portal | OAuth | 統一閘道，300+ 模型 + Tool Gateway |
 | `openai-codex` | OpenAI Codex | OAuth 裝置碼 | ChatGPT 訂閱、Codex 系列模型 |
-| `copilot` | GitHub Copilot | OAuth 或 `COPILOT_GITHUB_TOKEN` | 透過 Copilot API 存取 GPT-5.x／Claude／Gemini |
-| `copilot-acp` | GitHub Copilot（本地 CLI） | 本地 Session | 派生本地 Copilot 子行程 |
+| `copilot` | GitHub Copilot（Labs 外掛 `github-copilot`，**不受支援**） | OAuth 或 `COPILOT_GITHUB_TOKEN` | 透過 Copilot API 存取多家模型；`hermes plugins install github-copilot` |
+| `copilot-acp` | GitHub Copilot（本地 CLI） | 本地 Session | 派生本地 Copilot 子行程，同一外掛提供 |
 | `anthropic`（別名 `claude`／`claude-code`） | Anthropic | OAuth（Claude Max）或 API Key | Thinking block signature 管理 |
 | `openrouter` | OpenRouter | `OPENROUTER_API_KEY` | 200+ 模型聚合，aggregator-aware routing |
 | `fireworks`（別名 `fireworks-ai`／`fw`） | Fireworks AI | `FIREWORKS_API_KEY` | **v0.19.0 新增**，選擇器第二順位，附成本估算 |
@@ -7755,8 +8962,8 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `minimax-oauth` | MiniMax OAuth | 瀏覽器 PKCE | Anthropic Messages 相容端點 |
 | `xai` | xAI（Grok） | `XAI_API_KEY` | Responses API，Grok 4 自動啟用推理 |
 | `xai-oauth` | xAI OAuth | 瀏覽器 OAuth | 需 SuperGrok／X Premium+ 訂閱 |
-| `alibaba` | Qwen Cloud（原 Alibaba Cloud） | `DASHSCOPE_API_KEY` | 品牌更名，設定鍵沿用 `alibaba` |
-| `alibaba-coding-plan` | Qwen Coding Plan | 獨立端點 | 獨立計費 SKU |
+| `alibaba` / `alibaba-cn` | Qwen Cloud（國際／中國） | `DASHSCOPE_API_KEY` | 品牌更名，設定鍵沿用 `alibaba` |
+| `alibaba-coding-plan` / `alibaba-token-plan`（各有 `-cn`） | Qwen 訂閱方案 | 獨立端點 | 獨立計費 SKU |
 | `qwen-oauth` | Qwen Portal | 瀏覽器 PKCE | 消費級 Qwen Portal |
 | `kilocode` | Kilocode | `KILOCODE_API_KEY` | — |
 | `xiaomi`（別名 `mimo`） | 小米 MiMo | `XIAOMI_API_KEY` | — |
@@ -7764,7 +8971,7 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `opencode-zen` / `opencode-go` | OpenCode | `OPENCODE_ZEN_API_KEY` / `OPENCODE_GO_API_KEY` | — |
 | `deepseek` | DeepSeek | `DEEPSEEK_API_KEY` | DeepSeek v3／v4 系列 |
 | `huggingface`（別名 `hf`） | Hugging Face | `HF_TOKEN` | 20+ 開源模型，統一 OpenAI 相容端點 |
-| `gemini` | Google AI Studio | `GOOGLE_API_KEY` / `GEMINI_API_KEY` | Gemini 系列 |
+| `gemini` | Google AI Studio（官方外掛 `google`） | `GOOGLE_API_KEY` / `GEMINI_API_KEY` | Gemini 系列；新安裝預設附帶，缺少時 `hermes plugins install google` |
 | `vertex` | Google Vertex AI | Service Account／ADC | **v0.18.0 新增**，自動換發短期 Token，免靜態金鑰 |
 | `openai-api` | OpenAI API | `OPENAI_API_KEY` | v0.15.0 起獨立 Provider（不與 Codex 共用） |
 | `azure-foundry` | Azure AI Foundry | OAuth2（Microsoft Entra ID） | v0.12.0 新增，v0.15.0 支援 Entra ID |
@@ -7774,11 +8981,14 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | `stepfun` | StepFun | `STEPFUN_API_KEY` | 階段規劃推理 |
 | `lmstudio` | LM Studio | 選用 `LM_API_KEY` | 本地桌面 GUI 應用 |
 | `custom` | 任意 OpenAI 相容端點 | 依端點而定 | 通用相容層 |
-| **`meta`（Meta Model API）** | Meta Model API | 依官方設定 | **v0.21.0 新增**，提供 Muse Spark 系列；經 Responses API 路由以支援快取 |
-| **`commandcode`** | CommandCode | 依官方設定 | **v0.20.3 新增**，GOAT／Pro／Max 三個 SKU |
+| **`meta-ai`** | Meta Model API | 依官方設定 | v0.21.0 新增，提供 Muse Spark 系列 |
+| **`commandcode`** / `commandcode-anthropic` | CommandCode | 依官方設定 | v0.20.3 新增；**使用者須升級到 v1.1.0 以上**（12 月 23 日起標頭格式改變） |
 | **`tencent-tokenplan`** | 騰訊 TokenPlan | 依官方設定 | **v0.21.0 新增**，與既有 `tencent-tokenhub` 為不同 SKU |
-| **`nebius`** | Nebius Token Factory | 依官方設定 | **v0.21.0 新增** |
-| **`ramp`（Ramp Router）** | Ramp Router | 依官方設定 | **v0.21.0 新增**，路由型 Provider |
+| **`nebius-token-factory`** | Nebius Token Factory | 依官方設定 | v0.21.0 新增 |
+| **`router`** | Ramp Router | 依官方設定 | v0.21.0 新增，路由型 Provider |
+| `deepinfra` / `upstage` | DeepInfra／Upstage Solar | 依官方設定 | v0.19.0 新增 |
+
+> ⚠️ **更正**：前一版寫的 `meta`、`nebius`、`ramp` 不是登錄表中的 ID，正確為 `meta-ai`、`nebius-token-factory`、`router`。
 
 #### D.1.1 v0.21.0 新增模型
 
@@ -7798,11 +9008,23 @@ Bot Mode 的每一項操作在終端機都有對應指令，無 Desktop 環境�
 | Claude Fable 5.1、Opus 5.5（`claude-opus-5-5`）、Sonnet 5.5、Haiku 5.5 | Anthropic | v0.22.0「Claude 5.5 模型波」；可經 Nous Portal、OpenRouter（如 `anthropic/claude-sonnet-5.5`）或原生 Provider 使用 |
 | GPT-6 Astra／Sol／Luna、GPT-6.1 Sol | OpenAI | v0.22.0；Codex 路徑另有 `gpt-6-astra-900k` 等變體 |
 | Gemini 4 Argon（`gemini-4-argon`） | Google | v0.22.0；可經 Vertex 或 OpenRouter |
-| Nemotron 3.5（Super 預設參數）、Nemotron 3 Ultra 免費層（`nvidia/nemotron-3-ultra:free`） | NVIDIA | v0.22.2；免費層經 Nous Portal |
+| Nemotron 3.5（Super 預設參數）、Nemotron 3 Ultra 免費層（`nvidia/nemotron-3-ultra-550b-a55b:free`） | NVIDIA | v0.22.2；免費層經 Nous Portal |
 
-> 💡 v0.22.0 起，凡 Provider 能讀取的先前推理內容（reasoning）會在 resume、分支與壓縮後**預設重播**；模型選擇器可加星號、顯示訂閱剩餘額度與限流解除時間，並可在選模型時一併指定推理強度（`/model <id> --reasoning high`）。實際可用的模型 ID 以 `/model` 選擇器或 `hermes model` 的清單為準。
+#### D.1.3 v1.0.0／v1.1.0 新增與異動的模型
 
-#### D.1.3 `model_overrides` — 免改版覆寫與可插拔 Provider（v0.21.0）
+| 模型 | 所屬 | 備註 |
+| ------ | ------ | ------ |
+| Claude Opus 5.6、Sonnet 5.6 | Anthropic | v1.1.0；Opus／Sonnet 5.5 退出 OpenRouter 與 Nous 的選擇器，但直接輸入名稱仍可使用 |
+| Claude Fable 5.2、Mythos 5.2 | Anthropic | v1.0.0；Mythos 支援 `/fast` 與 1M context |
+| GPT-6.2 Astra／Sol、GPT-6.3 Astra | OpenAI | GPT-6.3 Astra 可直接讀取音訊與影片，不必先轉文字 |
+| Gemini 4 Neon／Hydrogen／Carbon、Gemini Helium | Google | v1.0.0 與 v1.1.0；Gemini 3.1 Pro Preview 退出選擇器 |
+| MiniMax-M4 | MiniMax | v1.0.0 |
+| DeepSeek V4.1 Flash | DeepSeek | v1.1.0 |
+| Inkling 2 Mini | 本機模型 | v1.1.0；適用 16 GB 顯示記憶體 |
+
+> 💡 先前的推理內容（reasoning）會在 resume、分支與壓縮後**預設重播**；選模型時可一併指定推理強度（`/model <id> --reasoning high`）。實際可用的模型 ID 以 `/model` 選擇器或 `hermes model` 的清單為準。**更換模型前請重跑自己的驗收題庫**，新版本不保證在你的工作上表現更好。
+
+#### D.1.4 `model_overrides` — 免改版覆寫與可插拔 Provider（v0.21.0）
 
 上游調整了 context window 或能力、而 Hermes 目錄尚未跟上時，不必等待官方發版（**只能覆寫能力宣告，不能覆寫價格**）：
 
@@ -7846,90 +9068,77 @@ Together AI、Groq、Cerebras、Mistral AI、LocalAI、Jan、Perplexity——均
 
 ---
 
-## 附錄 E：驗證紀錄（v9.0.0）
+## 附錄 E：驗證紀錄（v10.0.0）
 
 本附錄記錄本版手冊**如何**被驗證：用了哪些權威來源、執行了哪些檢查、原稿發現了什麼、修正後的結果，以及還無法確認的事項。目的是讓審查者可以**重複執行同樣的檢查**，而不必相信本文的說法。
+
+> **結論**：以實際安裝的 v1.1.2 檢查前一版手冊，自動化工具回報 104 項發現；更正後，剩餘項目均為刻意保留的歷史說明或已逐項確認的誤報（見 E.3.2）。Desktop 圖形介面、語音、付費影片與雲端服務**沒有**在本機實測（見 E.4）。
 
 ### E.1 版本基準與權威來源
 
 | 項目 | 值 | 取得方式 |
 | --- | --- | --- |
-| 基準版本 | **v0.23.0 The Hearth**（2026-11-05） | `gh api repos/NousResearch/hermes-agent/releases/latest` |
-| 涵蓋範圍 | v0.21.1–v0.21.7、v0.22.0–v0.22.7、v0.23.0（共 18 份 release notes） | `gh api repos/NousResearch/hermes-agent/releases/tags/<tag>` |
-| 原始碼 | v0.23.0 tag 的 tarball（約 90 MB） | `gh api repos/NousResearch/hermes-agent/tarball/v0.23.0` |
-| 官方文件 | 同一 tag 的 `website/docs/`（435 頁） | 與原始碼同一版本，避免線上文件已更新到 `main` 的落差 |
-| 執行環境 | Python 3.14.10、uv 0.13.7、Windows 11 | `uv python install 3.14`（隔離的 venv，不影響使用者的 `~/.hermes`） |
-| 倉庫數據 | Stars 261,617、Forks 58,096、Releases 47 | `gh api repos/NousResearch/hermes-agent`（2026-11-08） |
-| 公開弱點 | 10 筆 GHSA（全域資料庫）；官方倉庫 0 筆 | `gh api "advisories?ecosystem=pip&affects=hermes-agent"` |
-| Plugin Catalog | 1,051 個 YAML（含 `removed.yaml`）；Community 1,018、Official 21、Verified 9 | 計數 `plugin-catalog/*.yaml` 的 `tier:` |
-| 內建／optional 技能 | 44／142 | 計數 `skills/**/SKILL.md`、`optional-skills/**/SKILL.md` |
+| 基準版本 | **v1.1.2**（2026-12-28） | `gh api repos/NousResearch/hermes-agent/releases/latest` |
+| 涵蓋範圍 | v0.23.1–v0.23.6、v1.0.0–v1.0.8、v1.1.0–v1.1.2（共 18 份 release notes） | `gh api repos/NousResearch/hermes-agent/releases/tags/<tag>` |
+| 原始碼 | v1.1.2 tag 的 tarball | `gh api repos/NousResearch/hermes-agent/tarball/v1.1.2` |
+| 官方文件 | 同一 tag 的 `apps/docs/content/en/`（463 個 Markdown 檔；v1.0 起由 `website/docs/` 搬移） | 與原始碼同一版本，避免線上文件領先的落差 |
+| 執行環境 | Python 3.14.11、uv 0.14.0、JDK 21、Windows 11 | 隔離的 venv 與獨立的 `HERMES_HOME`，不影響使用者的 `~/.hermes` |
+| 倉庫數據 | Stars 276,803、Forks 63,635、正式 Releases 65 | `gh api repos/NousResearch/hermes-agent`（2026-12-28） |
+| 公開弱點 | 官方倉庫 4 筆；全域資料庫 13 筆（1 筆重複） | 9.9.1 的兩個查詢 |
+| Plugin Catalog | Community 3,272、Official 29、Verified 23 | 計數 `plugin-catalog/*.yaml` 的 `tier:` |
+| 內建／optional 技能 | 43／142 | 計數 `skills/**/SKILL.md`、`optional-skills/**/SKILL.md` |
 
-**白名單（由實際安裝的 v0.23.0 匯出）**：
+**白名單（由實際安裝的 v1.1.2 匯出）**：
 
 | 白名單 | 數量 | 來源 |
 | --- | --- | --- |
-| CLI 指令路徑（含每條路徑的旗標與帶值旗標） | 507 | `hermes_cli.main._build_cli_parser()` 遞迴走訪 argparse 樹 |
-| 斜線指令（含別名） | 105 | `hermes_cli.commands.COMMAND_REGISTRY`；另加 TUI 專用的 `/connectors`、`/switch` 與外掛提供的 `/delegation` |
-| 設定鍵 | 1,133 條路徑（102 個頂層鍵） | `hermes_cli.config_defaults.DEFAULT_CONFIG`；**實際判斷呼叫 `hermes_cli.config._validate_config_key`**（與 `hermes config set` 相同） |
-| 環境變數 | 683（官方參考）＋ 261（原始碼中的 `HERMES_*` 常數） | `reference/environment-variables.md` 表格 |
-| 外掛 CLI 指令 | `meet`、`photon`、`teams-pipeline`（內建外掛）、`pm`（argparse 之前分派）、`mcp-serve`、`import-agent`（Catalog） | `ctx.register_cli_command` 搜尋 |
+| CLI 指令路徑 | 470 | `hermes_cli.main._build_cli_parser()` 遞迴走訪 argparse 樹 |
+| 斜線指令 | 91 個指令、107 個名稱（含別名） | `hermes_cli.commands.COMMAND_REGISTRY`；另加內建與 optional 技能名稱 |
+| 設定鍵 | 1,023 個葉節點（102 個頂層鍵） | `DEFAULT_CONFIG`；**實際判斷呼叫 `hermes_cli.config._validate_config_key`**（與 `hermes config set` 相同） |
+| 環境變數 | 官方參考約 728 列＋原始碼中的 `HERMES_*` 常數 | `reference/environment-variables.md` |
+| 外掛 Hook | 54 | `VALID_HOOKS` |
+
+**二手來源**：社群部署與強化指南只用來尋找應檢查的主題，沒有任何數字或結論直接採自二手來源。
 
 ### E.2 原稿更正清單
 
-下表依類別列出代表性更正（完整逐行清單由 E.3 的工具重新產生）。「來源」欄的 [CLI] 表示真實 argparse 實測，[CFG] 表示官方設定鍵驗證器，[D] 表示 v0.23.0 tag 的官方文件，[S] 表示原始碼，[R] 表示 release notes。
+下表列出代表性更正。「來源」欄：[CLI] 為真實 argparse 實測、[CFG] 為官方設定鍵驗證器、[RUN] 為實際啟動 Gateway 或執行程式、[D] 為 v1.1.2 官方文件、[S] 為原始碼、[R] 為 release notes。
 
-| # | 類別 | 原稿寫法 | v0.23.0 正確寫法 | 來源 | 章節 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | CLI | ❌ `hermes -z --model X "提示"` | `hermes --model X -z "提示"`（`-z` 會吃掉下一個參數） | [CLI] exit 2 | 5.1.1 |
-| 2 | CLI | ❌ `hermes "列出…"`（裸提示） | `hermes -z "…"` 或 `hermes chat -q "…"` | [CLI] exit 2 | 5.1.1 |
-| 3 | CLI | ❌ `hermes auth login nous` | `hermes auth add nous --type oauth`／`hermes portal`／`hermes auth refresh` | [CLI] | 4.6.3、13 |
-| 4 | CLI | ❌ `hermes claw migrate [--workspace-target]` | `hermes migrate openclaw`／`hermes import-agent openclaw` | [CLI][D] | 11.3.1 |
-| 5 | CLI | ❌ `hermes approval-check` | `hermes approvals test "<指令>"` | [CLI] | 1.4.40、B |
-| 6 | CLI | ❌ `hermes logs --errors`／`--filter` | `hermes logs errors`、`--level`、`--session`、`--since`；關鍵字用 `grep` | [CLI] | 9.4、13 |
-| 7 | CLI | ❌ `hermes doctor --quick`（健康檢查） | `GET /health`（API Server） | [CLI][D] | 9、10 |
-| 8 | CLI | ❌ `hermes skills pin` | `hermes curator pin`／`hermes curator lock` | [CLI] | 13 |
-| 9 | CLI | ❌ `hermes proxy --port 4141` | `hermes proxy start --port 4141` | [CLI] | 1.4.13 |
-| 10 | CLI | ❌ `hermes peer status` | `hermes peer status <target> <run_id>` | [CLI] | 1.4.35、15.4 |
-| 11 | CLI | ❌ `hermes --voice` | 對話中 `/voice on` | [CLI] | 7.3 |
-| 12 | CLI | ❌ `hermes kanban dispatch --tenant … --workspace …` | `hermes kanban create "…" --tenant … --workspace …` | [CLI] | 6.3.2 |
-| 13 | CLI | ❌ `hermes connectors rename gmail old work` | `hermes connectors rename gmail old --to work` | [CLI] | 1.4.43 |
-| 14 | CLI | ❌ `hermes photon login`、`hermes version` | `hermes photon setup`、`hermes --version` | [S][CLI] | B |
-| 15 | CLI | ❌ `hermes mcp serve` | `hermes mcp-serve`（外掛） | [R:v0.23.0] | 11.1.16、B |
-| 16 | 斜線 | ❌ `/background`、`/mouse`、`/fullstack`、`/devops`、`/security` | `/bg <prompt>`；`/mouse` 不存在；Bundle 須自行 `hermes bundles create` | [S] | 1.4.18、5、B |
-| 17 | 設定 | ❌ `mcp: servers: [- name: …]` | 頂層 `mcp_servers.<name>` | [CFG][D] | 3.5.2、4.7、12 |
-| 18 | 設定 | ❌ `security.command_approval`、`security.allowed_commands` | `approvals.mode`（smart／manual／off）、頂層 `command_allowlist` | [CFG][D] | 4.7、9.1.2、12 |
-| 19 | 設定 | ❌ `auxiliary.provider`／`auxiliary.model` | `auxiliary.<任務>.provider/model`（例如 `auxiliary.compression`） | [CFG] | 3.6.1、4.7、9.2 |
-| 20 | 設定 | ❌ `auxiliary.curator.enabled/interval_days/...` | 頂層 `curator.enabled/interval_hours/...` | [CFG] | 1.4.8、3.7.4 |
-| 21 | 設定 | ❌ `kanban.enabled/max_retries/heartbeat_interval/...` | `kanban.dispatch_in_gateway/dispatch_interval_seconds/failure_limit/...`；重試為任務屬性 | [CFG][CLI] | 1.4.9、6.3.2、13 |
-| 22 | 設定 | ❌ `memory.auto_save`、`memory.supermemory.*`、`memory.mem0.*` | `memory.write_approval` 等；Provider 設定由外掛管理 | [CFG][D] | 3.3.2、6.4 |
-| 23 | 設定 | ❌ `voice.stt_provider/tts_provider/openai/...` | `stt.*`、`tts.*`、`voice.*`、`wake_word.*` | [CFG][D] | 7.3 |
-| 24 | 設定 | ❌ `tool_search.*`（頂層） | `tools.tool_search.*` | [CFG] | 3.5.4 |
-| 25 | 設定 | ❌ `terminal.docker.image/volumes` | `terminal.docker_image`、`terminal.docker_volumes` | [CFG] | 3.5.3 |
-| 26 | 設定 | ❌ `context.auto_compress/compress_threshold` | `compression.enabled/threshold/target_ratio` | [CFG] | 9.2、9.3 |
-| 27 | 設定 | ❌ `cron.jobs.<name>.schedule/task/context_from` | 以 `hermes cron create … --continuity --monitor-script …` 建立 | [CFG][CLI] | 5.5、6.6.5 |
-| 28 | 設定 | ❌ `providers.primary/fallback` | `model.provider/default` + `fallback_providers: [{provider, model}]` | [CFG][D] | 3.6.1 |
-| 29 | 設定 | ❌ `model_overrides."openrouter/x"` + 價格欄位 | `model_overrides.<provider>.<model>`；只有 `supports_*`、`context_window`、`model_family` | [S:agent/models_dev.py] | 1.4.41、D.1.3 |
-| 30 | 設定 | ❌ `secrets.backend: bitwarden`、`secrets.sources: [{type, priority}]` | `secrets.bitwarden.enabled` 等；`secrets.sources: [名稱, …]` | [CFG][D] | 1.4.17、1.4.27 |
-| 31 | 設定 | ❌ `session.auto_resume` | `hermes -c`／`--resume`（無此鍵） | [CFG] | 5.1.4 |
-| 32 | 設定 | ❌ `quick_commands: {test: "mvn test"}` | `quick_commands.<name>: {type: exec, command: …}` | [D] | 5.1.3 |
-| 33 | 環境變數 | ❌ `GOOGLE_AI_API_KEY` | `GEMINI_API_KEY`／`GOOGLE_API_KEY` | [D] | 4.6.2 |
-| 34 | 環境變數 | ❌ `LM_STUDIO_URL`、`AZURE_AI_FOUNDRY_KEY`、`TENCENT_TOKENHUB_KEY`、`GOOGLE_CHAT_WEBHOOK`、`SIMPLEX_CHAT_PORT`、`GOOGLE_MEET_CREDENTIALS` | `LM_BASE_URL`、`AZURE_FOUNDRY_API_KEY`、`TOKENHUB_API_KEY`、`GOOGLE_CHAT_*`、`SIMPLEX_WS_URL`；最後一項移除 | [D][S] | C |
-| 35 | 工具名稱 | ❌ `execute_command`、`browser_navigate`、`cron_add`、`voice_synthesize`、`blueprint_create` | `terminal`、`browser_exec`、`cronjob_manage`、`text_to_speech`；Blueprint 為斜線指令 | [D:tools-reference] | 2.3.5、3.5.1 |
-| 36 | 工具格式 | ❌ `memory` 工具 `{"action","key","value"}` | `{"target", "operations":[{"action","content"/"old_text"}]}` | [D] | 1.4.23、3.3.3 |
-| 37 | 技能格式 | ❌ `skill.md` + `## Description` | `SKILL.md` + YAML frontmatter；`~/.hermes/skills/<分類>/<名稱>/` | [D] | 3.2、6.1 |
-| 38 | 外掛 API | ❌ `from hermes.plugins import PluginBase, hook` | 模組層級 `register(ctx)`；`plugin.yaml` 的 `provides_tools`／`provides_hooks` | [D] | 6.9 |
-| 39 | 外掛 | ❌ 「Hook 共 26 種」；專案層級外掛以 `HERMES_ENABLE_PROJECT_PLUGINS` 開啟 | 46 種；v0.23.0 Gateway 不再載入專案層級外掛 | [S][D] | 6.9 |
-| 40 | 安裝 | ❌ `ghcr.io/nousresearch/hermes-agent`、掛載 `/root/.hermes` | `nousresearch/hermes-agent`、掛載 `/opt/data`、`gateway run` | [D:docker] | 4.4、10.1 |
-| 41 | 安裝 | ❌ `python:3.11-slim` + 手動 Node.js 26 自建映像 | `FROM nousresearch/hermes-agent:X.Y.Z` 衍生映像 | [D] | 4.4.2、10.1.1 |
-| 42 | 安裝 | ❌ Windows NSIS installer、需系統管理員 | MSIX／Microsoft Store；`install.ps1` 不需要管理員 | [D] | 4.3、14.2 |
-| 43 | 安裝 | ❌ root 安裝使用 `/usr/local/lib/hermes-agent/` | root 執行不會改用 FHS 路徑，使用 root 家目錄 | [D] | 4.1.2 |
-| 44 | 部署 | ❌ K8s `replicas: 2` + RollingUpdate + RWX PVC | `replicas: 1` + `Recreate` + RWO；依團隊分片 | [D][R] | 2.5、10.2 |
-| 45 | 部署 | ❌ 備份 `sessions.db`（sqlite3 `.backup`） | `hermes backup`（`state.db`、含憑證，需加密） | [CLI][D] | 10.5 |
-| 46 | 架構 | ❌ 「LB → 多 Hermes → 共享 PostgreSQL／Redis／NFS」 | 無 PostgreSQL 後端；單一 Gateway 擁有 `state.db`（SQLite WAL） | [CFG][D] | 2.5 |
-| 47 | 整合 | ❌ FastAPI 以子行程呼叫 `hermes chat --message/--session/--stream`、`hermes skills --json` | 呼叫 Gateway API Server `/v1/chat/completions` + `X-Hermes-Session-Key` | [CLI][D] | 8.2 |
-| 48 | 整合 | ❌ Spring Boot 在建構子使用 `@Value` 欄位 | 建構子參數注入；技能名稱 `requesting-code-review` | 程式語意 | 8.3 |
-| 49 | 事實 | ❌ 「OpenClaw 是 Hermes 的前身」 | 兩者是不同專案 | [D] | 11.3.1 |
-| 50 | 事實 | ❌ `sessions.auto_prune` 預設開啟（依 v0.22.0 release notes） | v0.23.0 預設關閉，磁碟不足時詢問 | [S][D] | 9.9.6、11.1.16 |
+**（1）前一版本來就寫錯的內容**
+
+| # | 前一版的寫法 | 正確內容 | 來源 | 章節 |
+| --- | --- | --- | --- | --- |
+| 1 | ❌ 相同的 `X-Hermes-Session-Key` 會延續 `/v1/chat/completions` 對話 | 使用 `X-Hermes-Session-Id`；Session-Key 只決定記憶範圍 | [RUN] | 8.2.2 |
+| 2 | ❌ 容器範例只設 `API_SERVER_KEY` | 還要 `API_SERVER_HOST=0.0.0.0`，否則容器外連不到 | [D][S] | 4.4、10.1、10.2 |
+| 3 | ❌ 映像標籤 `X.Y.Z` | `vX.Y.Z`；沒有 `v` 的標籤回應 404 | [RUN] | 4.4、10 |
+| 4 | ❌ `display.language: zh` 是繁體中文 | `zh` 是簡體中文，繁體為 `zh-hant` | [S] | 13 Q17 |
+| 5 | ❌ `hermes -z` 不留下對話紀錄 | 以 `oneshot` 來源保存，預設不列出 | [S][D] | 13 Q13 |
+| 6 | ❌ `remote_gateway:` YAML 設定 Desktop 遠端連線 | Settings → Machines；沒有這個設定鍵 | [CFG][D] | 14.3.4 |
+| 7 | ❌ 使用 `@modelcontextprotocol/server-github` | 套件已封存；改用內建 `github` 技能與 `gh` | [D] | 3.5.2、12.1、13 |
+| 8 | ❌ `security.command_approval`（FAQ 仍殘留） | `approvals.mode: manual` | [CFG] | 13 |
+| 9 | ❌ `prompt_caching.cache_ttl` 填秒數 | `auto`、`5m`、`1h`、`off` | [D] | 9.3.3、13 |
+| 10 | ❌ Provider ID `meta`、`nebius`、`ramp` | `meta-ai`、`nebius-token-factory`、`router` | [S] | D.1 |
+| 11 | ❌ Vue 範例直接輸出 HTML、以單一 chunk 解析 SSE | 先消毒再輸出；以緩衝區累積到完整事件 | [RUN] | 8.4 |
+| 12 | ❌ 官方倉庫沒有 Security Advisory | 有 4 筆，其中 3 筆影響 v0.23.0 | [RUN] | 9.9.1 |
+| 13 | ❌ 案例的效益數字（例如「提升 10 倍」） | 沒有可查證來源，已移除並改為量測方法 | 人工審查 | 12 |
+| 14 | ❌ ACP 是 Agent Communication Protocol | Agent **Client** Protocol | [D] | 13（IDE 整合） |
+
+**（2）因 v1.0／v1.1 改變而更新的內容**
+
+| # | v0.23.0 | v1.1.2 | 來源 | 章節 |
+| --- | --- | --- | --- | --- |
+| 15 | `/reload-mcp`、`/snapshot`、`/subgoal`、`/heartbeat`、`/subscription` 等 | `/reload mcp`、`/backup snapshot`、`/goal add`、`/loop`、`/billing` | [S] | 3.11、5、B.2 |
+| 16 | `hermes mcp catalog`／`install` | 不帶參數的 `hermes mcp` 管理畫面 | [CLI] | 3.5.2、B |
+| 17 | `gateway.standalone`、`compression.in_place` | 已移除 | [CFG] | 13 Q31、9.3 |
+| 18 | Webhook 接受 V1 簽章 | 只接受 V2 簽章與時間戳記 | [RUN] | 9.10.6 |
+| 19 | `hermes proxy` 不驗證用戶端 | 必須帶 token | [RUN] | 1.4.13 |
+| 20 | 技能來源含 skills.sh、ClawHub | 停用；新增撤銷清單 | [D][R] | 3.2、9.10.2 |
+| 21 | 外掛只有 `register(ctx)` | `hermes_sdk`（beta） | [RUN] | 6.9.5 |
+| 22 | 委派與 `/goal` 有較低的預設上限 | 不設上限／250 回合 | [CFG][R] | 3.12、13 Q26 |
+| 23 | 群組聊天限同一 Gateway | 可跨機器 | [D][R] | 15.3 |
+| 24 | 官方網域 `hermes-agent.nousresearch.com` | `hermesagent.com` | [RUN] | 全文 |
+
+完整的 43 項升級變更對照見 [11.1.17](#11117-v0230--v112-升級特別注意事項目前最新版本)。
 
 ### E.3 實測方法與結果
 
@@ -7937,13 +9146,10 @@ Together AI、Groq、Cerebras、Mistral AI、LocalAI、Jan、Perplexity——均
 
 | 工具 | 作用 | 負面測試（證明它真的會抓錯） |
 | --- | --- | --- |
-| `dump_help.py` | 走訪 v0.23.0 的 argparse 樹，輸出 `cli.json`（507 條路徑、旗標、帶值旗標） | — |
-| `dump_registry.py` | 匯出斜線指令登錄表與 `DEFAULT_CONFIG` 設定鍵 | — |
-| `check_doc.py` | 對手冊做 7 類檢查：CLI 白名單、**真實 argparse 解析**（PARSE）、斜線指令、設定鍵（呼叫官方驗證器）、`.env` 變數名稱、inline 指令、歷史敘述辨識（INFO） | 原稿：175 項發現 |
-| `check_synopsis.py` | 展開附錄 B 的 `a\|b\|c` 多選寫法，逐一比對白名單 | 原稿：17 項發現 |
-| `validate_k8s.py` | 解析部署 YAML，斷言 `replicas == 1`、`Recreate`、`/health` probe、`/opt/data`、RWO、loopback 埠號；`bash -n` 檢查腳本 | 內建反例：6 項違規；原稿第十章：9 項 |
-| `test_facade.py` | 以模擬 Hermes API Server 端對端測試第八章的 FastAPI Facade | 上游 401 → 502 等 9 項 |
-| `JavaParse.java` | 以 `JavacTask.parse()`（JDK 21）做 Java 語法檢查 | 含 `int x = ;` 的檔案回報 1 項錯誤、exit 1 |
+| `check_doc.py` | CLI 白名單、**真實 argparse 解析**、斜線指令、設定鍵、環境變數；能辨識歷史敘述 | 8 個錯誤寫法全部被抓到；正確範例 0 誤報 |
+| `check_synopsis.py` | 展開表格中的 `a\|b\|c`，逐一比對白名單 | 2 個不存在的指令都被抓到 |
+| `validate_blocks.py` | YAML、JSON、Python、bash 語法；K8s 斷言 `replicas == 1`、`Recreate`、`/opt/data`、`/health`、RWO、`API_SERVER_HOST`、映像標籤帶 `v`；compose 連接埠限 loopback | 13 項違規全部被抓到 |
+| `mmdc`（Mermaid CLI 11） | 渲染每一張圖 | 語法錯誤的圖回傳 exit 1 |
 
 核心方法很簡單：**不要相信文件，直接把每一行指令交給真正的 parser**。以下是 `try_parse.py` 的完整內容，可以用來驗證任何一份文件中的 `hermes` 指令：
 
@@ -7973,62 +9179,72 @@ from hermes_cli.config import _validate_config_key
 print(_validate_config_key("kanban.enabled"))        # (False, None)  → 不是有效鍵
 print(_validate_config_key("approvals.mode"))        # (True, None)
 print(_validate_config_key("tool_search.enabled"))   # (False, 'x_search.enabled') → 實際應為 tools.tool_search.enabled
+print(_validate_config_key("gateway.standalone"))    # (False, None)  → v0.22 的鍵，v1.1.2 已不存在
 ```
 
 #### E.3.2 結果
 
-| 檢查 | 原稿（v8.0.0） | 本版（v9.0.0） |
+| 檢查 | 前一版（v9.0.0） | 本版（v10.0.0） |
 | --- | --- | --- |
-| `check_doc.py --inline`（20 個章節檔逐一執行） | 175 項發現（CFG 100、CLI 19、PARSE 20、ENV 2、SLASH 4、CLI-inline 12、PARSE-inline 10、SLASH-inline 8） | **0**（組裝後的完整文件；另有 INFO 36 項，皆為明確標示「舊名／已移除／改為」的歷史敘述） |
-| `check_synopsis.py`（附錄 B） | 17 | **0** |
-| `validate_k8s.py`（第十章） | 9 | **0**（yaml 5、Deployment 1、PVC 1、compose 1、bash 1） |
-| `test_facade.py`（第八章 FastAPI） | 原稿程式碼使用不存在的 CLI 旗標，無法運作 | **9/9 PASS** |
-| Java 語法（`HermesAgentClient.java`） | 有 `@Value` 建構子注入時序錯誤（語法正確但執行期為 `null`） | **0 diagnostics** |
-| Python 語法（`agent_service.py`） | — | `py_compile` 通過 |
+| `check_doc.py` | 104 項（SLASH 54、CLI 11、ENV 17、CFG 17、PARSE 5） | 75 項，逐項檢視後**沒有錯誤用法**：為「舊名／已移除」的說明、自訂名稱、僅提及旗標名稱，或外掛提供的指令與設定 |
+| `check_synopsis.py`（附錄 B） | 10 項 | 7 項：6 項是 parser 別名或位置參數（如 `hermes gui`、`hermes completion bash`），已逐一執行 `--help` 確認可用；1 項是 `hermes mcp serve` 的更名說明 |
+| 程式碼區塊與部署 YAML（`validate_blocks.py`） | 7 項 | **0** |
+| Mermaid | — | **24／24** 渲染成功 |
+| FastAPI Facade（真實 Gateway + 模擬 LLM） | 對話不延續 | **12／12** 通過 |
+| API 延續對話（端點與標頭的組合） | — | 結果見 8.2.2 的對照表 |
+| Java 用戶端（JDK 21、Spring 6.2） | 只做過語法檢查 | 編譯並執行：延續、隔離、不撞號、技能白名單、認證失敗皆符合預期 |
+| Vue 元件（Vitest + jsdom） | — | **7／7**；SSE 以 82 種切割大小測試皆正確，舊解析器有 71 種會出錯 |
+| `hermes_sdk` 外掛範例 | — | pytest **7／7**；`manifest`、`validate` exit 0 |
+| Webhook V2 | — | 正確簽章 202；V1、過期、缺時間戳記、竄改、未知路由皆 404 |
+| `hermes approvals test` | — | 允許、詢問、拒絕分別為 exit 0、2、3 |
+| OTLP 監控匯出 | — | 本機接收端收到 20 種指標與 `hermes.gateway_health` span |
 
-#### E.3.3 安裝過程中的實測發現
+#### E.3.3 過程中的實測發現
 
 | 發現 | 影響 | 處理 |
 | --- | --- | --- |
-| 本機 uv 0.8.17 讀不懂 v0.23.0 的 `uv.lock`（`invalid type: boolean false, expected a timestamp string`） | 舊版 uv 無法照官方 lock 安裝 | 改用 uv 0.13.7（官方安裝腳本本來就會下載校驗過的 uv pin） |
-| `uv pip install -r` 因 `pillow` 版本衝突失敗（`browser-harness` 要 12.3.0、主套件要 13.0.0） | 上游依賴 `uv.lock` 的 override 才能解析 | `uv export --frozen` 後以 `--no-deps` 安裝 |
-| `pip install .` 拋出 `RuntimeError: Building wheels or sdists for hermes-agent is not supported` | 官方刻意禁止 wheel／sdist | 改用 editable install（4.2.2） |
-| 從 tarball 安裝時 `hermes --version` 顯示 `vunknown (2026.9.24)` | 版本取自 git tag | 正式評估請用 git checkout 或官方安裝腳本 |
-| `hermes config check` 不會報告未知鍵 | 不能用它驗證設定檔內容 | 以 `hermes config set`（會提示 unknown key）或 `check_doc.py` 驗證 |
-| `hermes config set skills.config.<x>` 會成功寫入，但同時警告「not a recognized config key」 | 與官方文件「技能設定存於 `skills.config`」不一致 | 列入 E.4；checker 以 INFO 回報 |
-| `model_overrides` 底下的任意鍵都會通過驗證器 | 錯誤的欄位（例如價格）不會被提示 | 人工比對 `agent/models_dev.py` 讀取的欄位（D.1.3） |
+| `/v1/responses` 只帶 `X-Hermes-Session-Key` 不會延續，與官方文件不符 | 依文件開發會出現「Agent 失憶」 | 改用 `previous_response_id` 或 `conversation`（8.2.2） |
+| `/v1/runs` 以相同 Session-Key 會接上 `/v1/responses` 的歷史 | 同一位使用者的不同對話會混在一起 | 明確指定 `session_id` |
+| Webhook 驗證失敗與路由不存在回應完全相同 | 從送出端無法判斷原因 | 由 `hermes logs errors` 查看（9.10.6） |
+| `hermes config check` 不會報告未知鍵 | 不能用它驗證設定檔內容 | 以 `hermes config set` 的提示或上述函式驗證 |
+| 驗證器不認得 `dashboard.oauth.*` 與 `skills.config.*`，但官方文件使用這些鍵 | `hermes config set` 會提示未知鍵 | 前者直接編輯 `config.yaml`；後者見 E.4 |
+| 從 tarball 安裝時 `hermes --version` 顯示 `vunknown` | 版本取自 git tag | 正式評估請用 git checkout 或官方安裝腳本 |
 
 #### E.3.4 重新執行方式
 
 ```bash
 # 1) 取得原始碼並建立隔離環境（不影響 ~/.hermes）
-gh api repos/NousResearch/hermes-agent/tarball/v0.23.0 > v0.23.0.tgz
-mkdir tree && tar -xzf v0.23.0.tgz -C tree --strip-components=1
+gh api repos/NousResearch/hermes-agent/tarball/v1.1.2 > v1.1.2.tgz
+mkdir tree && tar -xzf v1.1.2.tgz -C tree --strip-components=1
 uv python install 3.14 && uv venv --python 3.14 .venv
 uv export --project tree --frozen --no-hashes --no-emit-project -o req.txt
 uv pip install --python .venv/bin/python --no-deps -r req.txt
 uv pip install --python .venv/bin/python --no-deps -e tree
-uv pip install --python .venv/bin/python pyyaml
 
-# 2) 匯出白名單後檢查文件（HERMES_HOME 指向暫存目錄）
+# 2) 把手冊中的指令抽出，逐行交給真正的 parser（HERMES_HOME 指向暫存目錄）
 export HERMES_HOME="$PWD/home"
-.venv/bin/python -X utf8 dump_help.py cli.json
-.venv/bin/python -X utf8 dump_registry.py .
-.venv/bin/python -X utf8 check_doc.py "Hermes Agent生態系教學手冊.md" . --inline
+grep -hE '^hermes ' "Hermes Agent生態系教學手冊.md" > commands.txt
+.venv/bin/python -X utf8 try_parse.py commands.txt | grep -v '^OK'
 ```
+
+> 💡 **判讀方式**：輸出的每一行都要人工確認。含有 `|`、`>`、`&&` 的行屬於 shell 語法，不是 `hermes` 參數，出現錯誤是預期結果；其餘錯誤則代表該指令在這個版本不能使用。
 
 ### E.4 待確認事項
 
 | # | 事項 | 現況 | 建議 |
 | --- | --- | --- | --- |
-| 1 | CVE-2026-10224、CVE-2026-10221（影響 `<= 0.19.0`）沒有列出修補版本 | v0.23.0 不在宣告的影響範圍內，但無法從公告確認修補狀態 | 每月以 9.9.1 的查詢追蹤；必要時向上游詢問 |
-| 2 | 官方仍未在倉庫發布 Repository Security Advisory | `security-advisories` API 結果為空 | 弱點情資以 GitHub Advisory Database／NVD 為準 |
-| 3 | `skills.config.*` 被 `hermes config set` 判為未知鍵，與文件說明不一致 | 值仍會寫入；技能是否讀取未以實際對話驗證 | 導入時以實際技能驗證，或以 `hermes config migrate` 寫入 |
-| 4 | RetainDB／ByteRover：文件同時說「仍內建」與「2026-10-15 移出核心、上游無人維護」 | v0.23.0 原始碼中仍內建 | 選用時把「上游無人維護」列入風險 |
-| 5 | 開發者架構文件寫「Terminal 7 backends」，使用者設定文件寫「6 種」 | 本手冊採使用者設定文件與 `terminal.backend` 選項（6 種 + 外掛） | 以 `hermes config` 實際可用值為準 |
-| 6 | Nous Portal 定價與方案 | 未在本版重新查證 | 上線前至 portal.nousresearch.com/manage-subscription 覆核 |
-| 7 | Desktop、Webapp、Local Models、Connectors 的 GUI 行為 | 依官方文件與 release notes 撰寫，未在本機實際操作 | 導入評估時依各章清單實機驗證 |
-| 8 | 模型 ID（`claude-sonnet-5-5`、`gemini-4-argon` 等） | 已確認出現在 v0.23.0 原始碼，但可用性取決於 Provider 目錄 | 以 `/model` 選擇器列出的 ID 為準 |
+| 1 | CVE-2026-10224、CVE-2026-10221、CVE-2026-14625 沒有列出修補版本 | v1.1.2 不在宣告的影響範圍內，但無法從公告確認修補狀態 | 每月以 9.9.1 的查詢追蹤；必要時向上游詢問 |
+| 2 | `/v1/responses` 的 Session-Key 行為與文件不一致 | 以 v1.1.2 實測不延續；無法判斷是缺陷或文件過時 | 不要依賴此行為；升級後以 8.2.2 的方法重測 |
+| 3 | `skills.config.*` 被判為未知鍵，與文件說明不一致 | v1.1.2 仍存在；值會寫入，技能是否讀取未驗證 | 導入時以實際技能驗證 |
+| 4 | Nous Portal 定價與方案 | 無法從官方定價頁取得一手數字，表中為二手來源 | 採購前至 portal.nousresearch.com/manage-subscription 覆核 |
+| 5 | Desktop、Webapp、Machines、Inbox、版本歷史的圖形介面 | 依官方文件與 release notes 撰寫，未實際操作 | 導入評估時依各章清單實機驗證 |
+| 6 | Voice Chat、影片生成、Connectors、Hermes Cloud | 需要付費帳號或硬體，未實測；延遲與成本數字為官方宣稱 | 以自己的工作量測後再決定 |
+| 7 | 容器與叢集實際執行 | YAML 只做語法與結構斷言，沒有建置映像或部署到 K8s | 先在測試叢集以 `kubectl apply --dry-run=server` 驗證 |
+| 8 | 經 Collector 轉成 Prometheus 後的指標名稱 | OTLP 原始名稱已實測，轉換後的名稱依 Collector 設定而異 | 建立告警前先查詢實際名稱 |
+| 9 | Spring Boot 4 與 Filebeat 設定 | Java 以 Spring 6.2 執行；Filebeat 設定只驗證 YAML 語法 | 在自己的版本組合重測 |
+| 10 | 模型 ID 的可用性 | 已確認出現在 v1.1.2 原始碼或 release notes，但取決於 Provider 與帳號 | 以 `/model` 選擇器列出的 ID 為準 |
+
+**前一版待確認事項的處理結果**：官方倉庫已開始發布 Security Advisory（原 #2，結案）；RetainDB 與 ByteRover 已移出核心（原 #4，結案，見 3.3）；終端機後端數量沿用使用者設定文件的口徑（原 #5）；其餘項目併入上表。
 
 ---
 
@@ -8036,75 +9252,85 @@ export HERMES_HOME="$PWD/home"
 
 | 資源 | 連結 |
 | ------ | ------ |
-| 官方文件首頁 | [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/) |
-| 快速入門 | [/docs/getting-started/quickstart](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) |
-| 安裝指南 | [/docs/getting-started/installation](https://hermes-agent.nousresearch.com/docs/getting-started/installation) |
-| 平台支援層級 | [/docs/getting-started/platform-support](https://hermes-agent.nousresearch.com/docs/getting-started/platform-support) |
+| 官方文件首頁 | [hermesagent.com/docs](https://hermesagent.com/docs/) |
+| 快速入門 | [/docs/getting-started/quickstart](https://hermesagent.com/docs/getting-started/quickstart) |
+| 安裝指南 | [/docs/getting-started/installation](https://hermesagent.com/docs/getting-started/installation) |
+| 平台支援層級 | [/docs/getting-started/platform-support](https://hermesagent.com/docs/getting-started/platform-support) |
 | GitHub | [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
 | GitHub Releases（版本紀錄權威來源） | [github.com/NousResearch/hermes-agent/releases](https://github.com/NousResearch/hermes-agent/releases) |
 | Skills Hub | [agentskills.io](https://agentskills.io/) |
-| skills.sh（社群技能目錄） | [skills.sh](https://skills.sh/) |
+| 官方 Skills 說明（來源與信任等級，見 9.10.2） | [/docs/user-guide/features/skills](https://hermesagent.com/docs/user-guide/features/skills) |
 | Discord 社群 | [discord.gg/NousResearch](https://discord.gg/NousResearch) |
 | Nous Portal | [portal.nousresearch.com](https://portal.nousresearch.com/) |
 | Nous Portal 訂閱管理（定價一手來源） | [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) |
 | OpenRouter | [openrouter.ai](https://openrouter.ai/) |
 | Issue Tracker | [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues) |
-| 討論區 | [GitHub Discussions](https://github.com/NousResearch/hermes-agent/discussions) |
-| Voice Mode 指南 | [/docs/guides/use-voice-mode-with-hermes](https://hermes-agent.nousresearch.com/docs/guides/use-voice-mode-with-hermes) |
-| MCP 使用指南 | [/docs/guides/use-mcp-with-hermes](https://hermes-agent.nousresearch.com/docs/guides/use-mcp-with-hermes) |
-| CLI 指令完整參考 | [/docs/reference/cli-commands](https://hermes-agent.nousresearch.com/docs/reference/cli-commands) |
-| 官方 FAQ | [/docs/reference/faq](https://hermes-agent.nousresearch.com/docs/reference/faq) |
-| 斜線指令完整參考 | [/docs/reference/slash-commands](https://hermes-agent.nousresearch.com/docs/reference/slash-commands) |
-| 模型目錄 | [/docs/reference/model-catalog](https://hermes-agent.nousresearch.com/docs/reference/model-catalog) |
-| 環境變數參考 | [/docs/reference/environment-variables](https://hermes-agent.nousresearch.com/docs/reference/environment-variables) |
-| 開發者架構文件 | [/docs/developer-guide/architecture](https://hermes-agent.nousresearch.com/docs/developer-guide/architecture) |
-| Desktop Plugin SDK 文件 | [/docs/developer-guide/desktop-plugin-sdk](https://hermes-agent.nousresearch.com/docs/developer-guide/desktop-plugin-sdk) |
-| 軌跡格式規格（見 6.10.2 節） | [/docs/developer-guide/trajectory-format](https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format) |
-| 貢獻指南 | [/docs/developer-guide/contributing](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) |
-| **Bot Mode（見第十五章）** | [/docs/user-guide/bot-mode](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode) |
-| **Egress 憑證注入代理 iron-proxy（見 9.8 節）** | [/docs/user-guide/egress/iron-proxy](https://hermes-agent.nousresearch.com/docs/user-guide/egress/iron-proxy) |
-| **Managed Scope（見 4.8 節）** | [/docs/user-guide/managed-scope](https://hermes-agent.nousresearch.com/docs/user-guide/managed-scope) |
-| **Tool Search（見 3.5.4 節）** | [/docs/user-guide/features/tool-search](https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search) |
-| **Recurring Loops（見 3.11 節）** | [/docs/user-guide/features/loops](https://hermes-agent.nousresearch.com/docs/user-guide/features/loops) |
-| Kanban 逐步教學 | [/docs/user-guide/features/kanban-tutorial](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-tutorial) |
-| Kanban Worker Lanes（見 6.3.4 節） | [/docs/user-guide/features/kanban-worker-lanes](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-worker-lanes) |
-| 批次處理（見 6.10.1 節） | [/docs/user-guide/features/batch-processing](https://hermes-agent.nousresearch.com/docs/user-guide/features/batch-processing) |
-| LSP 語義診斷（見 9.7.3 節校正） | [/docs/user-guide/features/lsp](https://hermes-agent.nousresearch.com/docs/user-guide/features/lsp) |
-| 秘密來源：Bitwarden／1Password／Command Helper | [/docs/user-guide/secrets](https://hermes-agent.nousresearch.com/docs/user-guide/secrets) |
-| 在工作機上安全運行 Hermes | [/docs/guides/secure-hermes-on-a-work-machine](https://hermes-agent.nousresearch.com/docs/guides/secure-hermes-on-a-work-machine) |
-| 疑難排解：「我的 Agent 變笨了」 | [/docs/guides/troubleshooting-agent-quality](https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent-quality) |
-| 用戶故事與使用案例 | [/docs/user-stories](https://hermes-agent.nousresearch.com/docs/user-stories) |
+| Voice Mode 指南 | [/docs/guides/use-voice-mode-with-hermes](https://hermesagent.com/docs/guides/use-voice-mode-with-hermes) |
+| MCP 使用指南 | [/docs/guides/use-mcp-with-hermes](https://hermesagent.com/docs/guides/use-mcp-with-hermes) |
+| CLI 指令完整參考 | [/docs/reference/cli-commands](https://hermesagent.com/docs/reference/cli-commands) |
+| 官方 FAQ | [/docs/reference/faq](https://hermesagent.com/docs/reference/faq) |
+| 斜線指令完整參考 | [/docs/reference/slash-commands](https://hermesagent.com/docs/reference/slash-commands) |
+| 模型目錄 | [/docs/reference/model-catalog](https://hermesagent.com/docs/reference/model-catalog) |
+| 環境變數參考 | [/docs/reference/environment-variables](https://hermesagent.com/docs/reference/environment-variables) |
+| 開發者架構文件 | [/docs/developer-guide/architecture](https://hermesagent.com/docs/developer-guide/architecture) |
+| Desktop Plugin SDK 文件 | [/docs/developer-guide/desktop-plugin-sdk](https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk) |
+| 軌跡格式規格（見 6.10.2 節） | [/docs/developer-guide/trajectory-format](https://hermesagent.com/docs/developer-guide/trajectory-format) |
+| 貢獻指南 | [/docs/developer-guide/contributing](https://hermesagent.com/docs/developer-guide/contributing) |
+| **Bot Mode（見第十五章）** | [/docs/user-guide/bot-mode](https://hermesagent.com/docs/user-guide/bot-mode) |
+| **Egress 憑證注入代理 iron-proxy（見 9.8 節）** | [/docs/user-guide/egress/iron-proxy](https://hermesagent.com/docs/user-guide/egress/iron-proxy) |
+| **Managed Scope（見 4.8 節）** | [/docs/user-guide/managed-scope](https://hermesagent.com/docs/user-guide/managed-scope) |
+| **Tool Search（見 3.5.4 節）** | [/docs/user-guide/features/tool-search](https://hermesagent.com/docs/user-guide/features/tool-search) |
+| **Recurring Loops（見 3.11 節）** | [/docs/user-guide/features/loops](https://hermesagent.com/docs/user-guide/features/loops) |
+| Kanban 逐步教學 | [/docs/user-guide/features/kanban-tutorial](https://hermesagent.com/docs/user-guide/features/kanban-tutorial) |
+| Kanban Worker Lanes（見 6.3.4 節） | [/docs/user-guide/features/kanban-worker-lanes](https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes) |
+| 批次處理（見 6.10.1 節） | [/docs/user-guide/features/batch-processing](https://hermesagent.com/docs/user-guide/features/batch-processing) |
+| LSP 語義診斷（見 9.7.3 節校正） | [/docs/user-guide/features/lsp](https://hermesagent.com/docs/user-guide/features/lsp) |
+| 秘密來源：Bitwarden／1Password／Command Helper | [/docs/user-guide/secrets](https://hermesagent.com/docs/user-guide/secrets) |
+| 在工作機上安全運行 Hermes | [/docs/guides/secure-hermes-on-a-work-machine](https://hermesagent.com/docs/guides/secure-hermes-on-a-work-machine) |
+| 疑難排解：「我的 Agent 變笨了」 | [/docs/guides/troubleshooting-agent-quality](https://hermesagent.com/docs/guides/troubleshooting-agent-quality) |
+| 用戶故事與使用案例 | [/docs/user-stories](https://hermesagent.com/docs/user-stories) |
+| **v1.1.2 Release Notes** | [releases/tag/v1.1.2](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2) |
+| **v1.1.0 Release Notes（Marquee，含 Upgrade notes）** | [releases/tag/v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0) |
+| **v1.0.0 Release Notes（Olympus，含 Upgrade notes）** | [releases/tag/v1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) |
 | **v0.23.0 Release Notes（The Hearth）** | [releases/tag/v0.23.0](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0) |
 | **v0.22.0 Release Notes（The Threshold）** | [releases/tag/v0.22.0](https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0) |
-| **更新與通道（含回退限制）** | [/docs/getting-started/updating](https://hermes-agent.nousresearch.com/docs/getting-started/updating) |
-| **Webapp 與 Desktop（見 14.6 節）** | [/docs/user-guide/desktop](https://hermes-agent.nousresearch.com/docs/user-guide/desktop) |
-| **Local Models（見 1.4.44 節）** | [/docs/user-guide/local-models](https://hermes-agent.nousresearch.com/docs/user-guide/local-models) |
-| **Plugin Catalog 與信任模型（見 1.4.46、6.9 節）** | [/docs/user-guide/features/plugin-catalog](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog) |
-| **Nous Tool Gateway 與 Connectors（見 1.4.43 節）** | [/docs/user-guide/features/tool-gateway](https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway) |
-| **Multi-profile Gateways（見 2.3.2 節）** | [/docs/user-guide/multi-profile-gateways](https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways) |
-| **Docker（見 4.4、10.1 節）** | [/docs/user-guide/docker](https://hermes-agent.nousresearch.com/docs/user-guide/docker) |
-| **API Server（見 8.2 節）** | [/docs/user-guide/features/api-server](https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server) |
-| **委派策略（見 1.4.51 節）** | [/docs/user-guide/features/delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation) |
-| **MCP 工具成本與花費上限（見 1.4.50 節）** | [/docs/user-guide/features/mcp](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) |
-| **從其他 Agent 匯入（見 11.3 節）** | [/docs/user-guide/import-from-other-agents](https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents) |
+| **更新與通道（含回退限制）** | [/docs/getting-started/updating](https://hermesagent.com/docs/getting-started/updating) |
+| **Webapp 與 Desktop（見 14.6 節）** | [/docs/user-guide/desktop](https://hermesagent.com/docs/user-guide/desktop) |
+| **Local Models（見 1.4.44 節）** | [/docs/user-guide/local-models](https://hermesagent.com/docs/user-guide/local-models) |
+| **Plugin Catalog 與信任模型（見 1.4.46、6.9 節）** | [/docs/user-guide/features/plugin-catalog](https://hermesagent.com/docs/user-guide/features/plugin-catalog) |
+| **Nous Tool Gateway 與 Connectors（見 1.4.43 節）** | [/docs/user-guide/features/tool-gateway](https://hermesagent.com/docs/user-guide/features/tool-gateway) |
+| **Multi-profile Gateways（見 2.3.2 節）** | [/docs/user-guide/multi-profile-gateways](https://hermesagent.com/docs/user-guide/multi-profile-gateways) |
+| **Docker（見 4.4、10.1 節）** | [/docs/user-guide/docker](https://hermesagent.com/docs/user-guide/docker) |
+| **API Server（見 8.2 節）** | [/docs/user-guide/features/api-server](https://hermesagent.com/docs/user-guide/features/api-server) |
+| **委派策略（見 1.4.51 節）** | [/docs/user-guide/features/delegation](https://hermesagent.com/docs/user-guide/features/delegation) |
+| **MCP 工具成本與花費上限（見 1.4.50 節）** | [/docs/user-guide/features/mcp](https://hermesagent.com/docs/user-guide/features/mcp) |
+| **安全設定總覽（見 9.1、9.10 節）** | [/docs/user-guide/security](https://hermesagent.com/docs/user-guide/security) |
+| **Webhook 與簽章（見 9.10.6 節）** | [/docs/user-guide/messaging/webhooks](https://hermesagent.com/docs/user-guide/messaging/webhooks) |
+| **在這台電腦上執行、SSH 機器（見 9.10.4 節）** | [/docs/user-guide/features/execution-on-this-computer](https://hermesagent.com/docs/user-guide/features/execution-on-this-computer) |
+| **Gateway 監控 OTLP（見 9.4.3 節）** | [/docs/developer-guide/gateway-monitoring](https://hermesagent.com/docs/developer-guide/gateway-monitoring) |
+| **Fallback Providers（見 9.5.2 節）** | [/docs/user-guide/features/fallback-providers](https://hermesagent.com/docs/user-guide/features/fallback-providers) |
+| **Webapp 登入（見 14.6 節）** | [/docs/user-guide/features/webapp-auth](https://hermesagent.com/docs/user-guide/features/webapp-auth) |
+| **Checkpoints 與檔案版本歷史（見 14.7.4 節）** | [/docs/user-guide/checkpoints-and-rollback](https://hermesagent.com/docs/user-guide/checkpoints-and-rollback) |
+| **從其他 Agent 匯入（見 11.3 節）** | [/docs/user-guide/import-from-other-agents](https://hermesagent.com/docs/user-guide/import-from-other-agents) |
+| **官方倉庫 Security Advisories（見 9.9.1 節）** | [github.com/NousResearch/hermes-agent/security/advisories](https://github.com/NousResearch/hermes-agent/security/advisories) |
 | **GitHub Advisory Database：hermes-agent（見 9.9.1 節）** | [github.com/advisories?query=hermes-agent](https://github.com/advisories?query=hermes-agent) |
 | 社群生態系目錄（非官方，見 9.7.5 節使用提醒） | [github.com/0xNyk/awesome-hermes-agent](https://github.com/0xNyk/awesome-hermes-agent) |
 | 第三方企業威脅模型（**非官方觀點**，見 9.7.1 節） | [repello.ai/blog/hermes-agent-security](https://repello.ai/blog/hermes-agent-security) |
 
 ---
 
-> **文件版本**：v9.0.0
-> **基於 Hermes Agent**：v0.23.0（Git tag `v0.23.0`，The Hearth Release，2026-11-05；涵蓋 v0.21.1–v0.22.7 補丁與 v0.22.0 The Threshold）
+> **文件版本**：v10.0.0
+> **基於 Hermes Agent**：v1.1.2（Git tag `v1.1.2`，2026-12-28；涵蓋 v0.23.1–v0.23.6、v1.0.0–v1.0.8、v1.1.0–v1.1.2）
 > **建立日期**：2026 年 4 月 9 日
-> **最後更新**：2026 年 11 月 8 日
+> **最後更新**：2026 年 12 月 28 日
 > **維護者**：技術架構團隊
 > **本次更新重點**：
 >
-> 1. **版本基準升至 v0.23.0**：補齊 v0.21.1–v0.21.7、v0.22.0–v0.22.7 與 v0.23.0 的發展歷程；GitHub 統計依 REST API 覆核（Stars 261,617／Forks 58,096／Releases 47）
-> 2. **以實際安裝的 v0.23.0 驗證全文**：指令以真實 argparse 樹（507 條路徑）逐行解析、設定鍵以官方驗證器逐鍵檢查、環境變數以官方參考比對；原稿自動檢查共 **201 項發現**（`check_doc.py` 175、`check_synopsis.py` 17、`validate_k8s.py` 9），連同人工審查發現的問題已全部更正，修正後三項檢查皆為 0（詳見附錄 E.2、E.3）
-> 3. **架構重寫**：第二章依「單一 Gateway 擁有所有 Session」重繪架構與高可用設計；第十章 K8s 改為 `replicas: 1` + `Recreate` + RWO PVC，備份改用 `hermes backup` 並加密
-> 4. **新增內容**：1.4.42–1.4.52（穩定通道、Connectors、Local Models、Plugin Catalog、Webapp、`/rewind`、Group Chats、付費工具上限、可插拔委派、`curator lock`）、9.9（公開弱點、tirith 替代方案、外掛信任邊界、Webapp、Session 保存）、11.1.16（15 項破壞性變更對照）、14.6–14.7（Webapp、多 Gateway）、15.3.1（Group Chats 自主運作）、FAQ Q29–Q37、附錄 A.7
-> 5. **Web 整合重寫**：第八章改為呼叫 Gateway 的 OpenAI 相容 API Server；FastAPI Facade 以模擬伺服器實測 9/9 通過，Java 以 `JavacTask.parse()` 通過語法驗證
-> 6. **每章新增「本章審查與驗證清單」**：每一項都附可執行的驗證指令與預期結果
-> 7. **新增附錄 E「驗證紀錄」**：版本基準、更正清單、實測方法與結果、待確認事項，以及可重複執行的檢查工具
-> 8. **目錄與格式**：目錄依 Hugo 實際產生的錨點重建，並以 Hugo 輸出頁面逐一比對所有內部連結
+> 1. **版本基準升至 v1.1.2**：全文指令、設定鍵、預設值、官方網域與安裝方式同步更新
+> 2. **升級指引**：新增 11.1.17，列出 v0.23 → v1.1 的 43 項變更、升級腳本、分階段步驟與回退限制
+> 3. **安全與治理**：新增 9.10（逐工具權限、技能撤銷、密鑰隔離、遠端操作本機、外掛自動更新、Webhook V2）；9.9.1 補上官方倉庫的 4 筆公告
+> 4. **更正前一版的錯誤**：API 對話延續方式、容器監聽位址、映像標籤、繁體中文語言代碼、Desktop 遠端連線設定等（附錄 E.2）
+> 5. **新功能章節**：`hermes_sdk` 外掛開發（6.9.5）、Voice Chat（7.6）、委派續跑（3.12）、OTLP 監控（9.4.3）、新版 Desktop 與 Inbox（14.7）
+> 6. **可執行的範例**：FastAPI、Java、Vue、Webhook 與外掛範例都經過執行測試，並附審查重點
+> 7. **FAQ 與檢查清單**：新增 Q38–Q48、附錄 A.8
+> 8. **目錄**：依 Hugo 實際產生的錨點重建，並逐一比對
